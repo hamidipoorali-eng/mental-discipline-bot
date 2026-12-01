@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه جامع مرور ایستگاه‌های ۱ تا ۳ محاسبه ذهنی ضرب</title>
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ایزوله‌سازی کامل تمام فرمول‌ها و اعداد ریاضی به صورت استاندارد چپ‌به‌راست */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* تنظیمات بهینه برای چاپ و ذخیره PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0.5rem !important;
+      }
+      .quiz-hidden {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* افکت مخفی‌سازی پاسخ در حالت خودآزمایی */
+    .quiz-hidden {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    .quiz-hidden:hover {
+      filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-slate-900 py-4 px-3 sm:px-6">
+
+  <!-- نوار ابزار بالای صفحه (چاپ PDF و حالت خودآزمایی) -->
+  <div class="no-print max-w-5xl mx-auto mb-3 flex flex-wrap items-center justify-between gap-2 bg-white/90 backdrop-blur-xs border border-slate-200 rounded-2xl px-4 py-2.5 shadow-xs">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>نسخه جمع‌بندی پایان هفته اول (ایستگاه ۱ تا ۳)</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- دکمه حالت خودآزمایی -->
+      <button
+        id="toggleQuizBtn"
+        type="button"
+        onclick="toggleQuizMode()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100 active:scale-[0.98] transition cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <span id="toggleQuizText">حالت خودآزمایی (مخفی کردن پاسخ‌ها)</span>
+      </button>
+
+      <!-- دکمه پرینت / ذخیره PDF -->
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] transition shadow-xs cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>چاپ / ذخیره PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- قاب اصلی جزوه -->
+  <main class="print-container max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden p-4 sm:p-7">
+
+    <!-- هدر اصلی -->
+    <header class="relative bg-gradient-to-l from-slate-950 via-slate-900 to-emerald-950 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-md overflow-hidden border border-slate-800">
+      <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-1/3 -bottom-16 w-52 h-52 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>پرونده مرور جامع • تسلط ۱۰۰٪ بر ایستگاه‌های ۱، ۲ و ۳</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+            مرور جامع ایستگاه‌های ۱ تا ۳ + فرمول جدید ضرب در ۱۵
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 font-medium">
+            خلاصه جعبه ابزار سه ایستگاه اول + بانک تمرین‌های مرور ترکیبی همراه با تحلیل ذهنی قدم‌به‌قدم
+          </p>
+        </div>
+
+        <!-- نشان افتخار پایان مرور -->
+        <div class="bg-white/10 backdrop-blur-xs border border-amber-300/35 rounded-xl px-4 py-2.5 text-center shrink-0">
+          <div class="text-[11px] text-amber-300 font-bold">دستاورد کلیدی مرور</div>
+          <div class="text-sm sm:text-base font-black text-white mt-0.5">نصف + ضرب در ۳۰</div>
+          <div class="text-[11px] text-emerald-300 mt-0.5">میان‌بُر فوق‌سریع ×۱۵ برای اعداد زوج</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- بخش ۱: بخش ویژه — فرمول جدید و ارتقایافته ضرب در ۱۵ -->
+    <section class="mb-6 bg-gradient-to-l from-emerald-50 via-teal-50/60 to-amber-50/40 rounded-2xl border-2 border-emerald-300/80 p-4 sm:p-5 shadow-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs">★</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بخش ویژه: فرمول جدید و ارتقایافته ضرب در ۱۵ (کشف امروز)</h2>
+            <p class="text-xs font-semibold text-emerald-800">انتخاب هوشمندانه سریع‌ترین مسیر بر اساس زوج یا فرد بودنِ عدد</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-extrabold bg-emerald-600 text-white px-3 py-1 rounded-full">ارتقای ایستگاه اول</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- کارت ۱: اعداد زوج -->
+        <div class="bg-white rounded-xl border-2 border-emerald-200 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs sm:text-sm font-black text-emerald-900">۱. قانون طلایی برای اعداد زوج:</span>
+              <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">نصف کن و در ۳۰ ضرب کن</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+              عدد زوج را <strong>نصف کن</strong>، حاصل را در <strong class="text-emerald-800">۳ ضرب کن</strong> و یک <strong class="text-emerald-800">صفر</strong> جلویش بگذار (بدون نیاز به جمع اعداد بزرگ در ذهن).
+            </p>
+          </div>
+          <div class="bg-slate-900 text-white rounded-lg px-3.5 py-2.5 text-center">
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold">
+              24 × 15 = (24 ÷ 2) × 30 = 12 × 30 = <span class="text-amber-300 font-black text-base">360</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- کارت ۲: اعداد فرد -->
+        <div class="bg-white rounded-xl border border-amber-200 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs sm:text-sm font-black text-amber-900">۲. قانون اعداد فرد:</span>
+              <span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">ده‌برابر + نصفش</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3">
+              چون نصفِ عدد فرد اعشاری می‌شود، ابتدا <strong>یک صفر</strong> جلوی عدد بگذار (ضرب در ۱۰) و سپس <strong class="text-amber-900">نصفِ آن</strong> را به خودش اضافه کن.
+            </p>
+          </div>
+          <div class="bg-slate-800 text-white rounded-lg px-3.5 py-2.5 text-center">
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold">
+              23 × 15 = 230 + 115 = <span class="text-emerald-300 font-black text-base">345</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش ۲: خلاصه جعبه ابزار ۳ ایستگاه اول (نقشه سریع) -->
+    <section class="mb-6">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-7 h-7 rounded-lg bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0">۲</span>
+        <h2 class="text-base sm:text-lg font-black text-slate-900">خلاصه جعبه ابزار ۳ ایستگاه اول (نقشه سریع)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- ایستگاه اول -->
+        <article class="bg-sky-50/55 border border-sky-200 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black bg-sky-600 text-white px-2.5 py-0.5 rounded-lg">ایستگاه اول</span>
+              <span class="text-xs font-extrabold text-sky-900">اعداد ۵، ۱۵ و ۲۵</span>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-2 leading-relaxed mt-2.5">
+              <li><strong>• ضرب در ۵:</strong> نصف کردن + یک صفر</li>
+              <li><strong>• ضرب در ۱۵:</strong> نصف کردن + ضرب در ۳۰ (برای زوج‌ها)</li>
+              <li><strong>• ضرب در ۲۵:</strong> دوبار نصف کردن + دو صفر</li>
+            </ul>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-sky-200/80 space-y-1 text-center">
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-sky-950 bg-white px-2.5 py-1 rounded-md border border-sky-100 block">
+              48 × 5 = 240
+            </span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-sky-950 bg-white px-2.5 py-1 rounded-md border border-sky-100 block">
+              32 × 25 = 800
+            </span>
+          </div>
+        </article>
+
+        <!-- ایستگاه دوم -->
+        <article class="bg-amber-50/55 border border-amber-200 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black bg-amber-600 text-white px-2.5 py-0.5 rounded-lg">ایستگاه دوم</span>
+              <span class="text-xs font-extrabold text-amber-900">چپ‌به‌راست (۲ در ۱ رقمی)</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed mt-2.5">
+              شکستن عدد دو رقمی به <strong>دهگان (با صفر) + یکان</strong> و استفاده از <strong>تکنیک تکمیل صدگان</strong> هنگام جمع نهایی برای جلوگیری از جاماندن دهگان.
+            </p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-amber-200/80 space-y-1 text-center">
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-amber-950 bg-white px-2.5 py-1 rounded-md border border-amber-100 block">
+              74 × 6 = 420 + 24 = 444
+            </span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-amber-950 bg-white px-2.5 py-1 rounded-md border border-amber-100 block">
+              68 × 7 = 420 + 56 = 476
+            </span>
+          </div>
+        </article>
+
+        <!-- ایستگاه سوم -->
+        <article class="bg-indigo-50/55 border border-indigo-200 rounded-2xl p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-black bg-indigo-600 text-white px-2.5 py-0.5 rounded-lg">ایستگاه سوم</span>
+              <span class="text-xs font-extrabold text-indigo-900">میان‌بُرهای ۹، ۱۱ و ۹۹</span>
+            </div>
+            <ul class="text-xs text-slate-700 space-y-2 leading-relaxed mt-2.5">
+              <li><strong>• ضرب در ۹ و ۹۹:</strong> لنگر ۱۰ یا ۱۰۰ منهای خودِ عدد</li>
+              <li><strong>• ضرب در ۱۱:</strong> جمع ارقام در وسط، انتقال دهگان به چپ و حفظ خودِ یکان در راست</li>
+            </ul>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-indigo-200/80 space-y-1 text-center">
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-indigo-950 bg-white px-2.5 py-1 rounded-md border border-indigo-100 block">
+              47 × 9 = 470 - 47 = 423
+            </span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-indigo-950 bg-white px-2.5 py-1 rounded-md border border-indigo-100 block">
+              38 × 99 = 3762 | 86 × 11 = 946
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش ۳: بانک تمرین‌های مرور امروز (۱۰ سوال همراه با راه‌حل ذهنی قدم‌به‌قدم) -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white font-black text-sm flex items-center justify-center shrink-0">۳</span>
+          <h2 class="text-base sm:text-lg font-black text-slate-900">بانک تمرین‌های مرور امروز (همراه با راه‌حل ذهنی قدم‌به‌قدم)</h2>
+        </div>
+        <span class="text-[11px] font-bold text-slate-500">امتیاز نهایی مرور: ۱۰ از ۱۰ ✅</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <!-- ستون اول: تمرین‌های ایستگاه سوم (۱ تا ۵) -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-1">
+            <h3 class="text-xs sm:text-sm font-black text-indigo-900">بخش اول: تمرین‌های ایستگاه سوم (۹، ۱۱، ۹۹)</h3>
+            <span class="text-[11px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">سوالات ۱ تا ۵</span>
+          </div>
+
+          <!-- تمرین ۱ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۱</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                47 × 9 = <span class="answer-target text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">423</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> لنگر ۱۰ (<span dir="ltr" class="math-ltr font-bold">470</span>) منهای <span dir="ltr" class="math-ltr font-bold">40</span> می‌شود <span dir="ltr" class="math-ltr font-bold">430</span>، سپس <span dir="ltr" class="math-ltr font-bold">430 - 7 = 423</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۲ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۲</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                63 × 11 = <span class="answer-target text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">693</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> جمع دو رقم (<span dir="ltr" class="math-ltr font-bold">6 + 3 = 9</span>) در وسط و حفظ خودِ رقم یکان (<span dir="ltr" class="math-ltr font-bold">3</span>) در سمت راست.
+            </p>
+          </div>
+
+          <!-- تمرین ۳ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۳</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                86 × 11 = <span class="answer-target text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">946</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> <span dir="ltr" class="math-ltr font-bold">8 + 6 = 14</span> ← انتقال <span dir="ltr" class="math-ltr font-bold">1</span> به چپ (<span dir="ltr" class="math-ltr font-bold">8 + 1 = 9</span>)، رقم <span dir="ltr" class="math-ltr font-bold">4</span> در وسط و حفظ <span dir="ltr" class="math-ltr font-bold">6</span> در یکان.
+            </p>
+          </div>
+
+          <!-- تمرین ۴ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۴</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                83 × 9 = <span class="answer-target text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">747</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی (پل صدگان):</strong> اول <span dir="ltr" class="math-ltr font-bold">830 - 30 = 800</span>، سپس باقی‌مانده یعنی <span dir="ltr" class="math-ltr font-bold">53</span> را کم می‌کنیم: <span dir="ltr" class="math-ltr font-bold">800 - 53 = 747</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۵ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۵</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                38 × 99 = <span class="answer-target text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">3762</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> لنگر ۱۰۰ (<span dir="ltr" class="math-ltr font-bold">3800</span>) منهای خودِ عدد (<span dir="ltr" class="math-ltr font-bold">38</span>) می‌شود <span dir="ltr" class="math-ltr font-bold">3762</span> (حفظ هزارگانِ <span dir="ltr" class="math-ltr font-bold">3</span>).
+            </p>
+          </div>
+        </div>
+
+        <!-- ستون دوم: تمرین‌های ترکیبی ایستگاه اول و دوم (۶ تا ۱۰) -->
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-1">
+            <h3 class="text-xs sm:text-sm font-black text-emerald-900">بخش دوم: تمرین‌های ترکیبی ایستگاه اول و دوم</h3>
+            <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">سوالات ۶ تا ۱۰</span>
+          </div>
+
+          <!-- تمرین ۶ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۶</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                48 × 5 = <span class="answer-target text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">240</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> نصفِ <span dir="ltr" class="math-ltr font-bold">48</span> می‌شود <span dir="ltr" class="math-ltr font-bold">24</span> + گذاشتن یک صفر در جلو <span dir="ltr" class="math-ltr font-bold">→ 240</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۷ -->
+          <div class="bg-white border-2 border-emerald-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-emerald-700">تمرین ۷ ★</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                24 × 15 = <span class="answer-target text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">360</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی (با فرمول جدید):</strong> نصفِ <span dir="ltr" class="math-ltr font-bold">24</span> می‌شود <span dir="ltr" class="math-ltr font-bold">12</span> ← <span dir="ltr" class="math-ltr font-bold">12 × 30 = 360</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۸ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۸</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                32 × 25 = <span class="answer-target text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">800</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی:</strong> دوبار نصف کردن (<span dir="ltr" class="math-ltr font-bold">32 → 16 → 8</span>) + گذاشتن دو صفر <span dir="ltr" class="math-ltr font-bold">→ 800</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۹ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۹</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                74 × 6 = <span class="answer-target text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">444</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی (چپ‌به‌راست):</strong> دهگان (<span dir="ltr" class="math-ltr font-bold">70 × 6 = 420</span>) + یکان (<span dir="ltr" class="math-ltr font-bold">4 × 6 = 24</span>) = <span dir="ltr" class="math-ltr font-bold">444</span>.
+            </p>
+          </div>
+
+          <!-- تمرین ۱۰ -->
+          <div class="bg-white border border-slate-200/90 rounded-xl p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-extrabold text-slate-500">تمرین ۱۰</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-sm font-black text-slate-900">
+                68 × 7 = <span class="answer-target text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">476</span>
+              </span>
+            </div>
+            <p class="answer-target text-xs text-slate-600 leading-relaxed">
+              <strong>مسیر ذهنی (چپ‌به‌راست):</strong> دهگان (<span dir="ltr" class="math-ltr font-bold">60 × 7 = 420</span>) + یکان (<span dir="ltr" class="math-ltr font-bold">8 × 7 = 56</span>) = <span dir="ltr" class="math-ltr font-bold">476</span>.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- فوتر پایانی -->
+    <footer class="mt-6 pt-3.5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500 font-medium">
+      <span>جعبه ابزار محاسبه ذهنی ضرب • پایان هفته اول (ایستگاه‌های ۱ تا ۳ تثبیت شد)</span>
+      <span class="text-slate-700 font-bold">فردا (یکشنبه): استراحت کامل | دوشنبه: شروع ایستگاه چهارم</span>
+    </footer>
+
+  </main>
+
+  <!-- اسکریپت ساده برای تغییر حالت خودآزمایی -->
+  <script>
+    let isQuizMode = false;
+
+    function toggleQuizMode() {
+      isQuizMode = !isQuizMode;
+      const targets = document.querySelectorAll('.answer-target');
+      const btnText = document.getElementById('toggleQuizText');
+
+      targets.forEach((el) => {
+        if (isQuizMode) {
+          el.classList.add('quiz-hidden');
+        } else {
+          el.classList.remove('quiz-hidden');
+        }
+      });
+
+      if (btnText) {
+        btnText.textContent = isQuizMode
+          ? 'نمایش پاسخ‌ها و راه‌حل‌ها'
+          : 'حالت خودآزمایی (مخفی کردن پاسخ‌ها)';
+      }
+    }
+  </script>
+
+</body>
+</html>

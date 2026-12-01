@@ -91,6 +91,13 @@
         .action-sheet { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: flex-end; z-index: 60; backdrop-filter: blur(4px); }
         .sheet-content { background: var(--card-bg); width: 100%; max-width: 450px; padding: 30px 25px 40px 25px; border-radius: 30px 30px 0 0; animation: slideUp 0.3s ease-out; display: flex; flex-direction: column; gap: 15px; text-align: center; box-shadow: 0 -5px 20px rgba(0,0,0,0.1); }
     
+        .mult-station-card { width: 100%; max-width: 400px; padding: 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: var(--shadow); }
+        .mult-station-card.active { border-color: var(--blue); }
+        .mult-station-card.locked { opacity: 0.55; }
+        .mult-station-title { font-weight: bold; color: var(--accent); margin-bottom: 5px; }
+        .mult-station-meta { font-size: 0.85rem; opacity: 0.75; line-height: 1.6; margin-bottom: 12px; }
+        .mult-station-actions { display: flex; gap: 10px; }
+        .mult-station-actions .btn { flex: 1; padding: 9px 10px; font-size: 0.9rem; }
 
         /* =====================================================================
            [MODULE: LANGUAGE DEPARTMENT - 36-DAY SYSTEM] START
@@ -173,7 +180,20 @@
                 <div><div class="module-title" style="color: var(--gold);">محاسبه درصدها</div><div class="module-sub">ایستگاه ۱ تا ۷ (پایه تا تعادل مالی)</div></div>
                 <div style="font-size:1.5rem; color:var(--gold);">➔</div>
             </div>
+            <div class="module-card" style="border-color: var(--blue);" onclick="openMultiplicationRoadmap()">
+                <div><div class="module-title" style="color: var(--blue);">ضرب ذهنی</div><div class="module-sub">نقشه راه ۷ ایستگاهی محاسبه سریع ضرب</div></div>
+                <div style="font-size:1.5rem; color:var(--blue);">➔</div>
+            </div>
         </div>
+    </div>
+
+    <div id="screen-multiplication-roadmap" class="screen">
+        <div class="header">
+            <button onclick="nav('screen-math-menu')">➔</button>
+            <div class="header-title">مسیر ضرب ذهنی</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="container" id="multiplicationRoadmap"></div>
     </div>
 
     <div id="screen-phases" class="screen">
@@ -199,7 +219,7 @@
     <!-- محیط آموزش تکنیک‌ها -->
     <div id="screen-slides" class="screen">
         <div class="header">
-            <button onclick="nav('screen-path')">➔</button>
+            <button onclick="backFromSlides()">➔</button>
             <div class="header-title">آموزش تکنیک</div>
             <div style="width:45px"></div>
         </div>
@@ -208,6 +228,7 @@
                 <h3 id="slideTitle" style="color:var(--accent); font-size:1.3rem; margin-bottom:15px; border-bottom: 2px solid var(--border); padding-bottom: 10px;">--</h3>
                 <div id="slideText" style="font-size:1.05rem; line-height:1.9; margin-bottom:20px; text-align:justify;">--</div>
                 <div id="slideEg" style="background:var(--bg-color); padding:15px; border-radius:12px; font-weight:bold; direction:ltr; text-align:right; font-size:1.1rem; border-right: 4px solid var(--gold);">--</div>
+                <a id="multiplicationGuideLink" href="#" target="_blank" rel="noopener noreferrer" class="btn outline-btn" style="display:none; margin-top:15px; font-size:0.9rem;">باز کردن نسخه کامل جزوه</a>
             </div>
             <div style="display:flex; justify-content:space-between; width:100%; max-width:400px; gap:15px; margin-top:10px;">
                 <button class="btn outline-btn" id="btnPrevSlide" onclick="changeSlide(-1)">قبلی</button>
@@ -376,6 +397,7 @@
         let db = {
             addsub: { unlocked: [0, 1], p0Day: 1, p1p1Day: 1, p1p2Day: 1, lastScore: 0 },
             percent: { unlocked: [1,2,3,4,5,6,7], lastScore: 0 },
+            multiplication: { lastScore: 0, stations: {} },
             grand: { lastScore: 0 },
             lang: { eps: { 1: 1 } },
             learned: {} 
@@ -420,6 +442,70 @@
             p2: [ { title: "تفریق: طلبکارم، پس‌می‌گیرم", text: "عدد کسرشونده را به ۱۰ یا ۱۰۰ بعدی گرد کن؛ چون بیش از حد کم کردی، طلبکاری و باید اضافه را پس بگیری.", eg: "۱۷۴ - ۵۸ ➔ ۱۷۴ - ۶۰ = ۱۱۴ ➔ ۱۱۴ + ۲ = ۱۱۶" }, { title: "تفریق: پرش رو به جلو", text: "روی عدد کوچک بایست و قدم‌به‌قدم خودت را به عدد بزرگ برسان.", eg: "۸۳ - ۴۷ ➔ ۴۷ + ۳ = ۵۰ ➔ ۵۰ + ۳۳ = ۸۳ ➔ ۳ + ۳۳ = ۳۶" }, { title: "تفریق: همه از ۹، آخری از ۱۰", text: "برای پایه‌های ۱۰۰۰، ۲۰۰۰ و... : از رقم اول سمت چپ یک واحد کم کن، تمام ارقام دیگر از ۹ کم می‌شوند و فقط آخرین رقم غیرصفر از ۱۰.", eg: "۲۰۰۰ - ۴۳۶ ➔ ۱ (از ۲ یکی کم شد) | ۹-۴=۵ | ۹-۳=۶ | ۱۰-۶=۴ ➔ ۱۵۶۴" } ]
         };
 
+        const multiplicationStations = {
+            station1: {
+                title: "ایستگاه ۱: اعداد جادویی ۵، ۱۵ و ۲۵",
+                guide: "station1.html",
+                techs: [
+                    { title: "قانون ترازو — ضرب در ۵ (عدد زوج)", text: "اگر یک طرف ضرب را نصف و طرف دیگر را دوبرابر کنی، حاصل تغییر نمی‌کند. پس عدد زوج را نصف کن و یک صفر جلوی جواب بگذار.", eg: "۲۴ × ۵: نصف ۲۴ = ۱۲ ➔ ۱۲۰<br>۴۸ × ۵: نصف ۴۸ = ۲۴ ➔ ۲۴۰" },
+                    { title: "ضرب در ۱۵ برای عدد زوج", text: "عدد زوج را نصف کن؛ ۱۵ هم با دوبرابر شدن به ۳۰ تبدیل می‌شود. صفر ۳۰ را موقتاً پارک کن، عدد به‌دست‌آمده را در ۳ ضرب کن و در پایان صفر را برگردان.", eg: "۲۶ × ۱۵: نصف ۲۶ = ۱۳؛ ۱۳ × ۳ = ۳۹ ➔ ۳۹۰<br>فرمول مرور: ۲۴ × ۱۵ = (۲۴ ÷ ۲) × ۳۰ = ۱۲ × ۳۰ = ۳۶۰" },
+                    { title: "ضرب در ۲۵ — یک‌چهارم ۱۰۰", text: "عدد ۲۵ یک‌چهارم ۱۰۰ است. عددی را که بر ۴ بخش‌پذیر است دو بار پیاپی نصف کن و دو صفر جلوی حاصل بگذار.", eg: "۱۲ × ۲۵: ۱۲ ➔ ۶ ➔ ۳؛ دو صفر ➔ ۳۰۰<br>۲۸ × ۲۵: ۲۸ ➔ ۱۴ ➔ ۷؛ دو صفر ➔ ۷۰۰" },
+                    { title: "قانون همسایه زوج — عدد فرد × ۵", text: "یکی از عدد فرد کم کن تا به همسایه زوج برسی؛ همسایه را نصف کن و به‌جای صفر، رقم ۵ را در انتهای جواب بگذار.", eg: "۲۳ × ۵: همسایه ۲۲ ➔ نصف ۱۱ ➔ ۱۱۵<br>۸۷ × ۵: همسایه ۸۶ ➔ نصف ۴۳ ➔ ۴۳۵" }
+                ]
+            },
+            station2: {
+                title: "ایستگاه ۲: ضرب چپ‌به‌راست دو رقمی در یک رقمی",
+                guide: "station2.html",
+                techs: [
+                    { title: "الگوریتم اصلی: دهگان + یکان", text: "عدد دو رقمی را به دهگان و یکان بشکن: دهگان را در عدد یک‌رقمی ضرب کن و صفرش را نگه دار؛ سپس یکان را در همان عدد ضرب کن؛ در پایان دو حاصل را جمع کن.", eg: "۴۳ × ۶ ➔ (۴۰ × ۶ = ۲۴۰) + (۳ × ۶ = ۱۸) = ۲۵۸<br>۷۶ × ۷ ➔ (۷۰ × ۷ = ۴۹۰) + (۶ × ۷ = ۴۲) = ۵۳۲" },
+                    { title: "لنگرهای ضرب‌های درونی", text: "برای ضرب‌های دشوار، از لنگرهای جزوه استفاده کن: ضرب در ۶ = ضرب در ۵ و اضافه‌کردن خود عدد؛ ضرب در ۸ = ضرب در ۱۰ و کم‌کردن دوبرابر عدد. برای ×۴ و ×۶ می‌توانی دوبرابرکردن را به‌کار ببری.", eg: "۸ × ۶ = (۸ × ۵) + ۸ = ۴۰ + ۸ = ۴۸<br>۳ × ۸ = (۳ × ۱۰) − ۶ = ۳۰ − ۶ = ۲۴<br>۴ × ۶ = (۴ × ۳) × ۲ = ۱۲ × ۲ = ۲۴" },
+                    { title: "تکمیل صدگان در جمع آخر", text: "اگر حاصل دهگان به صدگان نزدیک است، ابتدا آن را با بخشی از حاصل یکان به صدگان کامل برسان؛ سپس باقی‌مانده را اضافه کن تا دهگان جا نماند.", eg: "۸۰ × ۶ + ۷ × ۶ = ۴۸۰ + ۴۲<br>۴۸۰ + ۲۰ = ۵۰۰؛ سپس ۲۲ را اضافه کن ➔ ۵۲۲<br>۶۰ × ۶ + ۸ × ۶ = ۳۶۰ + ۴۸ ➔ ۴۰۰ + ۸ = ۴۰۸" }
+                ]
+            },
+            station3: {
+                title: "ایستگاه ۳: میان‌بُرهای ۹، ۱۱ و ۹۹",
+                guide: "station3.html",
+                techs: [
+                    { title: "ضرب در ۹ — لنگر ۱۰", text: "به‌جای ضرب در ۹، عدد را در ۱۰ ضرب کن و سپس خودِ عدد را کم کن. اگر تفریق از مرز صدگان می‌گذرد، ابتدا تا صدگان کامل کم کن و بعد باقی‌مانده را بردار.", eg: "۳۶ × ۹ = ۳۶۰ − ۳۶ = ۳۲۴<br>۸۳ × ۹: ۸۳۰ − ۳۰ = ۸۰۰؛ سپس ۵۳ را کم کن ➔ ۷۴۷" },
+                    { title: "ضرب در ۹۹ — لنگر ۱۰۰", text: "دو صفر جلوی عدد بگذار تا در ۱۰۰ ضرب شود، سپس خودِ عدد را کم کن.", eg: "۲۵ × ۹۹ = ۲۵۰۰ − ۲۵ = ۲۴۷۵<br>۳۸ × ۹۹ = ۳۸۰۰ − ۳۸ = ۳۷۶۲" },
+                    { title: "ضرب دو رقمی در ۱۱ — جمع وسط", text: "دو رقم را باز کن و حاصل جمعشان را وسط آن‌ها بگذار. اگر جمع کمتر از ۱۰ باشد، یکان اصلی در سمت راست دست‌نخورده می‌ماند.", eg: "۵۴ × ۱۱ ➔ ۵ | (۵+۴) | ۴ = ۵۹۴<br>۶۳ × ۱۱ ➔ ۶ | ۹ | ۳ = ۶۹۳" },
+                    { title: "ضرب در ۱۱ — انتقال دهگانِ جمع", text: "اگر جمع دو رقم ۱۰ یا بیشتر شد، یکانِ جمع در وسط می‌نشیند؛ دهگانِ جمع به رقم سمت چپ اضافه می‌شود و رقم سمت راست حفظ می‌شود.", eg: "۷۸ × ۱۱: ۷+۸=۱۵؛ ۱ را به ۷ اضافه کن، ۵ وسط و ۸ راست ➔ ۸۵۸<br>۸۶ × ۱۱: ۸+۶=۱۴ ➔ ۹ | ۴ | ۶ = ۹۴۶" }
+                ]
+            },
+            review13: {
+                title: "مرور ایستگاه‌های ۱ تا ۳ + فرمول جدید",
+                guide: "review_1_3.html",
+                techs: [
+                    { title: "مرور سریع ایستگاه ۱", text: "عدد زوج ×۵: نصف و یک صفر؛ عدد فرد ×۵: همسایه زوج را نصف کن و ۵ بگذار؛ عدد زوج ×۲۵: دو بار نصف و دو صفر. برای ×۱۵، روش ایستگاه اول را با عدد زوج اجرا کن.", eg: "۴۸ × ۵ = ۲۴۰<br>۳۲ × ۲۵: ۳۲ ➔ ۱۶ ➔ ۸ ➔ ۸۰۰" },
+                    { title: "مرور سریع ایستگاه ۲", text: "در ضرب دو رقمی در یک رقمی، دهگانِ دارای صفر را جداگانه ضرب کن، سپس یکان را ضرب و حاصل‌ها را جمع کن. برای جمعی که از صدگان می‌گذرد، ابتدا تا صدگان کامل برسان.", eg: "۷۴ × ۶ = ۴۲۰ + ۲۴ = ۴۴۴<br>۶۸ × ۷ = ۴۲۰ + ۵۶ = ۴۷۶" },
+                    { title: "مرور سریع ایستگاه ۳", text: "×۹ = ×۱۰ منهای خودِ عدد؛ ×۹۹ = ×۱۰۰ منهای خودِ عدد؛ ×۱۱ = جمع ارقام در وسط، با انتقال دهگانِ جمع به سمت چپ.", eg: "۴۷ × ۹ = ۴۷۰ − ۴۷ = ۴۲۳<br>۳۸ × ۹۹ = ۳۸۰۰ − ۳۸ = ۳۷۶۲" },
+                    { title: "فرمول جدید ×۱۵ برای عدد زوج", text: "عدد زوج را نصف کن، حاصل را در ۳ ضرب کن و یک صفر جلوی آن بگذار؛ این همان نصف‌کردن و ضرب در ۳۰ است.", eg: "۲۴ × ۱۵ = (۲۴ ÷ ۲) × ۳۰ = ۱۲ × ۳۰ = ۳۶۰" },
+                    { title: "فرمول جدید ×۱۵ برای عدد فرد", text: "چون نصف عدد فرد اعشاری می‌شود، ابتدا یک صفر جلوی عدد بگذار (ضرب در ۱۰)، سپس نصفِ آن را به خودش اضافه کن.", eg: "۲۳ × ۱۵ = ۲۳۰ + ۱۱۵ = ۳۴۵" }
+                ]
+            },
+            station4: {
+                title: "ایستگاه ۴: لنگر ۱۰۰ — محدوده طلایی ۸۵ تا ۱۱۵",
+                guide: "station4.html",
+                techs: [
+                    { title: "محدوده کاربرد لنگر ۱۰۰", text: "این روش را برای اعداد ۸۵ تا ۱۱۵ به‌کار ببر؛ فاصله هر عدد تا ۱۰۰ کمتر از ۱۵ است. برای اعداد دورتر مثل خانواده ۷۰، این ایستگاه را به‌کار نبر.", eg: "محدوده: ۸۵ ⟷ ۱۰۰ ⟷ ۱۱۵<br>برای نمونه، ۷۳ × ۷۶ خارج از محدوده طلایی است." },
+                    { title: "هر دو عدد کمتر از ۱۰۰", text: "فاصله هر عدد تا ۱۰۰ را پیدا کن. برای سمت چپ، یکی از عددها را به‌اندازه فاصله عدد دیگر کم کن؛ فاصله‌ها را در هم ضرب کن و نتیجه را در دو رقم سمت راست بنویس.", eg: "۹۵ × ۹۴: فاصله‌ها ۵ و ۶<br>سمت چپ: ۹۵ − ۶ = ۸۹؛ سمت راست: ۵ × ۶ = ۳۰ ➔ ۸۹ | ۳۰ = ۸۹۳۰" },
+                    { title: "هر دو عدد بیشتر از ۱۰۰", text: "فاصله‌های مثبت را پیدا کن. برای سمت چپ، یکی از عددها را به‌اندازه فاصله عدد دیگر افزایش بده؛ سپس حاصل‌ضرب فاصله‌ها را در دو رقم سمت راست بنویس.", eg: "۱۰۶ × ۱۰۵: فاصله‌ها +۶ و +۵<br>سمت چپ: ۱۰۶ + ۵ = ۱۱۱؛ سمت راست: ۶ × ۵ = ۳۰ ➔ ۱۱۱ | ۳۰ = ۱۱۱۳۰" },
+                    { title: "قانون دو رقم و انتقال صدگان", text: "سمت راست همیشه دقیقاً دو رقم است: اگر حاصل‌ضرب فاصله‌ها یک‌رقمی شد، صفر سمت چپش بگذار؛ اگر سه‌رقمی شد، صدگانش را به عدد سمت چپ اضافه کن و دو رقم آخر را نگه دار.", eg: "۹۷ × ۹۸: سمت چپ ۹۵؛ ۳×۲=۰۶ ➔ ۹۵۰۶<br>۸۹ × ۸۸: سمت چپ ۷۷؛ ۱۱×۱۲=۱۳۲ ➔ (۷۷+۱)|۳۲ = ۷۸۳۲" }
+                ]
+            }
+        };
+
+        const multiplicationRoadmap = [
+            { key: 'station1', title: multiplicationStations.station1.title, active: true },
+            { key: 'station2', title: multiplicationStations.station2.title, active: true },
+            { key: 'station3', title: multiplicationStations.station3.title, active: true },
+            { key: 'review13', title: multiplicationStations.review13.title, active: true },
+            { key: 'station4', title: multiplicationStations.station4.title, active: true },
+            { key: 'station5', title: 'ایستگاه ۵: توان دوم و لنگر ۵۰', active: false },
+            { key: 'station6', title: 'ایستگاه ۶: تقارن و اتحاد مزدوج', active: false },
+            { key: 'station7', title: 'ایستگاه ۷: ضرب عمومی دو رقمی در دو رقمی', active: false }
+        ];
+
         function saveDb() { try { localStorage.setItem('discipline_db_v13', JSON.stringify(db)); } catch(e){} }
         
         async function loadTranscripts() {
@@ -449,6 +535,8 @@
                     }
                 }
             } catch(e){} 
+            if (!db.multiplication) db.multiplication = { lastScore: 0, stations: {} };
+            if (!db.multiplication.stations) db.multiplication.stations = {};
         }
         
         window.onload = () => { 
@@ -485,7 +573,9 @@
         }
         
         function returnFromSummary() {
-            if (currentMod === 'addsub' && (actionPhase === 1 || sesh.type.includes('comp'))) {
+            if (currentMod === 'multiplication') {
+                renderMultiplicationRoadmap(); nav('screen-multiplication-roadmap');
+            } else if (currentMod === 'addsub' && (actionPhase === 1 || sesh.type.includes('comp'))) {
                 renderPhases(); nav('screen-phases');
             } else if (currentMod === 'percent' || currentMod === 'addsub') {
                 renderPhases(); nav('screen-phases');
@@ -516,6 +606,54 @@
             currentMod = mod;
             document.getElementById('phaseScreenTitle').textContent = mod === 'addsub' ? 'جمع و تفریق' : 'محاسبه درصدها';
             renderPhases(); nav('screen-phases');
+        }
+
+        function openMultiplicationRoadmap() {
+            currentMod = 'multiplication';
+            renderMultiplicationRoadmap();
+            nav('screen-multiplication-roadmap');
+        }
+
+        function renderMultiplicationRoadmap() {
+            const container = document.getElementById('multiplicationRoadmap');
+            if (!container) return;
+            container.innerHTML = '';
+            multiplicationRoadmap.forEach(station => {
+                const progress = db.multiplication.stations[station.key] || {};
+                const card = document.createElement('div');
+                card.className = `mult-station-card ${station.active ? 'active' : 'locked'}`;
+                const status = station.active
+                    ? `✅ فعال • ${progress.passed ? 'تکمیل شده' : '۱۰ سؤال تمرینی'}${progress.bestScore !== undefined ? ` • بهترین نتیجه ${progress.bestScore}%` : ''}`
+                    : '🔒 قفل / به‌زودی';
+                card.innerHTML = `
+                    <div class="phase-header"><span class="mult-station-title">${station.title}</span><span>${station.active ? '✅' : '🔒'}</span></div>
+                    <div class="mult-station-meta">${status}</div>
+                    ${station.active ? `<div class="mult-station-actions"><button class="btn primary-btn" onclick="openMultiplicationStation('${station.key}')">ورود به ایستگاه</button></div>` : ''}
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function openMultiplicationStation(stationKey) {
+            const station = multiplicationStations[stationKey];
+            if (!station) return;
+            currentMod = 'multiplication';
+            actionMod = 'multiplication';
+            actionPhase = stationKey;
+            actionPart = null;
+            actionDay = 1;
+            document.getElementById('sheetTitle').textContent = station.title;
+            document.getElementById('btnOpenTech').textContent = 'آموزش ایستگاه';
+            const btnStart = document.getElementById('btnStartDrill');
+            btnStart.onclick = startDayDrill;
+            btnStart.textContent = 'شروع چالش ۱۰ سواله';
+            btnStart.style.opacity = '1';
+            btnStart.style.pointerEvents = 'auto';
+            document.getElementById('actionSheetOverlay').style.display = 'flex';
+        }
+
+        function backFromSlides() {
+            nav(currentMod === 'multiplication' ? 'screen-multiplication-roadmap' : 'screen-path');
         }
 
         function renderPhases() {
@@ -665,7 +803,9 @@
 
         function openTechnique() {
             closeActionSheet();
-            if (actionMod === 'percent') {
+            if (actionMod === 'multiplication') {
+                currentTechs = multiplicationStations[actionPhase].techs;
+            } else if (actionMod === 'percent') {
                 currentTechs = percentTechs[actionPhase];
             } else if (actionPhase === 0) {
                 currentTechs = phase0Techs[actionDay];
@@ -685,6 +825,13 @@
             let egEl = document.getElementById('slideEg');
             if(slide.eg) { egEl.style.display = 'block'; egEl.innerHTML = slide.eg; } 
             else { egEl.style.display = 'none'; }
+            const guideLink = document.getElementById('multiplicationGuideLink');
+            if (currentMod === 'multiplication') {
+                guideLink.href = `math_guides/${multiplicationStations[actionPhase].guide}`;
+                guideLink.style.display = 'block';
+            } else {
+                guideLink.style.display = 'none';
+            }
 
             document.getElementById('btnPrevSlide').style.visibility = currentSlideIdx > 0 ? 'visible' : 'hidden';
             
@@ -737,7 +884,9 @@
             
             if (type === 'day') {
                 qCount = 10;
-                if (mod === 'percent') {
+                if (mod === 'multiplication') {
+                    title = multiplicationStations[phase].title;
+                } else if (mod === 'percent') {
                     title = phaseConfig.percent[phase].title;
                 } else if (mod === 'addsub' && phase === 1) {
                     let currentRealDay = db[mod][`p1${actionPart}Day`] || 1;
@@ -754,7 +903,10 @@
             else if (type === 'comp_p1_part3') { qCount = 10; revTimer = true; sesh.maxErr = 2; title = `رینگ ترکیب (فاز ۱)`; }
             else if (type === 'comp_final') { qCount = (mod === 'addsub') ? 15 : 10; revTimer = true; sesh.maxErr = (mod === 'addsub') ? 3 : 2; title = `آزمون جامع دپارتمان`; }
 
-            for(let i=0; i<qCount; i++) sesh.qs.push(generateQ(mod, phase, type, dayNum));
+            for(let i=0; i<qCount; i++) {
+                if (mod === 'multiplication' && phase === 'review13') sesh.qs.push(generateMultiplicationReviewQuestion(i));
+                else sesh.qs.push(generateQ(mod, phase, type, dayNum));
+            }
             
             document.getElementById('trainingTitle').textContent = title;
             document.getElementById('heartsContainer').textContent = (sesh.maxErr < 10) ? '❤️'.repeat(sesh.maxErr + 1) : '';
@@ -972,7 +1124,131 @@ ${x} - ${nextTen} = ${x-nextTen}
             return {q, a, hint: "این یک سوال پایه‌ای و تله ذهنی بود! نیازی به تکنیک پیچیده نداشت."};
         }
 
+        function randomInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function generateStation1Question(forceFifteen = false, basicOnly = false) {
+            const kinds = forceFifteen ? ['fifteen'] : basicOnly ? ['five_even', 'five_odd', 'twentyfive'] : ['five_even', 'five_odd', 'fifteen', 'twentyfive'];
+            const kind = kinds[randomInt(0, kinds.length - 1)];
+            let x, multiplier, hint;
+            if (kind === 'five_even') {
+                x = randomInt(6, 49) * 2;
+                multiplier = 5;
+                hint = `قانون ترازو: نصف ${x} می‌شود ${x / 2}؛ یک صفر جلوی آن بگذار ➔ ${x * 5}.`;
+            } else if (kind === 'five_odd') {
+                x = randomInt(5, 49) * 2 + 1;
+                multiplier = 5;
+                const neighbor = x - 1;
+                hint = `قانون همسایه زوج: یکی کم کن تا ${neighbor}؛ نصفش ${neighbor / 2} است. به‌جای صفر، ۵ بگذار ➔ ${x * 5}.`;
+            } else if (kind === 'fifteen') {
+                x = randomInt(5, 49) * 2 + (forceFifteen && Math.random() > 0.5 ? 1 : 0);
+                if (x < 10) x = 10;
+                multiplier = 15;
+                if (x % 2 === 0) {
+                    const half = x / 2;
+                    hint = `عدد زوج: نصف ${x} می‌شود ${half}؛ ${half} × ۳ = ${half * 3}، صفرِ پارک‌شده را برگردان ➔ ${x * 15}.`;
+                } else {
+                    const tenTimes = x * 10;
+                    hint = `فرمول مرور برای فرد: یک صفر بگذار (${x} × ۱۰ = ${tenTimes})؛ نصف آن ${tenTimes / 2} است؛ ${tenTimes} + ${tenTimes / 2} = ${x * 15}.`;
+                }
+            } else {
+                x = randomInt(3, 24) * 4;
+                multiplier = 25;
+                hint = `۲۵ یک‌چهارم ۱۰۰ است: دو بار نصف کن، ${x} ➔ ${x / 2} ➔ ${x / 4}؛ دو صفر بگذار ➔ ${x * 25}.`;
+            }
+            return { q: `${x} × ${multiplier}`, a: x * multiplier, hint };
+        }
+
+        function generateStation2Question() {
+            const x = randomInt(10, 99);
+            const multiplier = randomInt(2, 9);
+            const tens = Math.floor(x / 10) * 10;
+            const ones = x % 10;
+            const tensProduct = tens * multiplier;
+            const onesProduct = ones * multiplier;
+            const answer = tensProduct + onesProduct;
+            const hundredRemainder = (100 - tensProduct % 100) % 100;
+            let hint = `چپ‌به‌راست: دهگان (${tens} × ${multiplier} = ${tensProduct}) + یکان (${ones} × ${multiplier} = ${onesProduct}).`;
+            if (hundredRemainder > 0 && onesProduct > hundredRemainder) {
+                hint = `چپ‌به‌راست: ${tens} × ${multiplier} = ${tensProduct} و ${ones} × ${multiplier} = ${onesProduct}. برای تکمیل صدگان، ${tensProduct} + ${hundredRemainder} = ${tensProduct + hundredRemainder}؛ سپس ${onesProduct - hundredRemainder} را اضافه کن ➔ ${answer}.`;
+            } else {
+                hint += ` جمع دو حاصل ➔ ${answer}.`;
+            }
+            return { q: `${x} × ${multiplier}`, a: answer, hint };
+        }
+
+        function generateStation3Question() {
+            const x = randomInt(10, 99);
+            const multiplier = [9, 11, 99][randomInt(0, 2)];
+            let hint;
+            if (multiplier === 9) {
+                const anchor = x * 10;
+                const bridge = anchor % 100;
+                const remainder = x - bridge;
+                const afterBridge = anchor - bridge;
+                hint = bridge
+                    ? `لنگر ۱۰: ${x} × ۱۰ = ${anchor}. ابتدا ${bridge} کم کن تا به صدگان کامل ${afterBridge} برسی؛ سپس ${remainder} باقی‌مانده را کم کن ➔ ${afterBridge - remainder}.`
+                    : `لنگر ۱۰: ${x} × ۱۰ = ${anchor}؛ خودِ ${x} را کم کن ➔ ${anchor} − ${x} = ${x * 9}.`;
+            } else if (multiplier === 99) {
+                const anchor = x * 100;
+                const tens = Math.floor(x / 10) * 10;
+                const afterTens = anchor - tens;
+                const ones = x % 10;
+                hint = `لنگر ۱۰۰: ${x} × ۱۰۰ = ${anchor}. عدد خودت را در دو گام کم کن: ${anchor} − ${tens} = ${afterTens}؛ ${afterTens} − ${ones} = ${x * 99}.`;
+            } else {
+                const tens = Math.floor(x / 10);
+                const ones = x % 10;
+                const sum = tens + ones;
+                const carry = Math.floor(sum / 10);
+                const left = tens + carry;
+                const middle = sum % 10;
+                hint = sum < 10
+                    ? `جمع وسط: ${tens} + ${ones} = ${sum}. رقم ${tens} چپ و رقم ${ones} راست می‌مانند؛ ${tens}|${sum}|${ones} = ${x * 11}.`
+                    : `جمع وسط: ${tens} + ${ones} = ${sum}. یکانِ جمع (${middle}) وسط؛ دهگانِ ۱ به چپ: ${tens} + ۱ = ${left}؛ رقم ${ones} راست می‌ماند ➔ ${x * 11}.`;
+            }
+            return { q: `${x} × ${multiplier}`, a: x * multiplier, hint };
+        }
+
+        function generateStation4Question() {
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const firstOffset = side * randomInt(1, 15);
+            const secondOffset = side * randomInt(1, 15);
+            const x = 100 + firstOffset;
+            const y = 100 + secondOffset;
+            const leftBase = x + secondOffset;
+            const offsetProduct = Math.abs(firstOffset * secondOffset);
+            const carry = Math.floor(offsetProduct / 100);
+            const right = offsetProduct % 100;
+            const left = leftBase + carry;
+            const answer = left * 100 + right;
+            const rightText = String(right).padStart(2, '0');
+            let hint = `فاصله‌ها تا ۱۰۰: ${firstOffset > 0 ? '+' : ''}${firstOffset} و ${secondOffset > 0 ? '+' : ''}${secondOffset}. سمت چپ: ${x} ${secondOffset > 0 ? '+' : '−'} ${Math.abs(secondOffset)} = ${leftBase}؛ سمت راست: ${Math.abs(firstOffset)} × ${Math.abs(secondOffset)} = ${offsetProduct}.`;
+            if (carry) {
+                hint += ` سمت راست سه‌رقمی است؛ ۱۰۰ به سمت چپ منتقل کن: (${leftBase} + ${carry}) | ${rightText} = ${answer}.`;
+            } else if (right < 10) {
+                hint += ` سمت راست باید دو رقم باشد؛ صفر را اضافه کن: ${left} | ${rightText} = ${answer}.`;
+            } else {
+                hint += ` دو بخش را کنار هم بگذار: ${left} | ${rightText} = ${answer}.`;
+            }
+            return { q: `${x} × ${y}`, a: answer, hint };
+        }
+
+        function generateMultiplicationReviewQuestion(index) {
+            if (index < 5) return generateStation3Question();
+            if (index === 5 || index === 7) return generateStation1Question(false, true);
+            if (index === 6) return generateStation1Question(true);
+            return generateStation2Question();
+        }
+
         function generateQ(mod, phase, type, dayNum = null) {
+            if (mod === 'multiplication') {
+                if (phase === 'station1') return generateStation1Question();
+                if (phase === 'station2') return generateStation2Question();
+                if (phase === 'station3') return generateStation3Question();
+                if (phase === 'station4') return generateStation4Question();
+                if (phase === 'review13') return generateMultiplicationReviewQuestion(randomInt(0, 9));
+            }
             if (mod === 'addsub') {
                 if (type === 'comp_final') {
                     let r = Math.random();
@@ -1063,6 +1339,20 @@ ${x} - ${nextTen} = ${x-nextTen}
         });
         function clearAnswer() { playClick(); currentInput = currentInput.slice(0,-1); document.getElementById('answerBox').textContent = currentInput; }
 
+        function advanceQuestion() {
+            sesh.qIndex++;
+            if (sesh.qIndex < sesh.qs.length) loadQ(); else endSession(false);
+        }
+
+        function showMultiplicationSolution(qData, userAnswer) {
+            const result = userAnswer === 'رد شده'
+                ? `سوال رد شد. پاسخ درست: <b>${qData.a}</b>`
+                : Math.abs(userAnswer - qData.a) < 0.001
+                    ? `درست است! پاسخ: <b>${qData.a}</b>`
+                    : `پاسخ درست: <b>${qData.a}</b>`;
+            showPopup('راه‌حل گام‌به‌گام', `${result}<br><br>${qData.hint}`, advanceQuestion);
+        }
+
         function skipQuestion() {
             playClick();
             let qData = sesh.qs[sesh.qIndex];
@@ -1073,6 +1363,10 @@ ${x} - ${nextTen} = ${x-nextTen}
             ab.textContent = "رد شد"; ab.style.color = 'var(--gold)'; ab.style.borderBottomColor = 'var(--gold)';
             setTimeout(() => { 
                 ab.style.color = 'var(--accent)'; ab.style.borderBottomColor = 'var(--accent)'; 
+                if (currentMod === 'multiplication') {
+                    showMultiplicationSolution(qData, 'رد شده');
+                    return;
+                }
                 
                 if (sesh.type !== 'day') {
                     if (sesh.maxErr < 10) { 
@@ -1083,8 +1377,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                     }
                 }
                 
-                sesh.qIndex++;
-                if (sesh.qIndex < sesh.qs.length) loadQ(); else endSession(false);
+                advanceQuestion();
             }, 300);
         }
 
@@ -1107,8 +1400,11 @@ ${x} - ${nextTen} = ${x-nextTen}
                     if (totalFails > sesh.maxErr) { endSession(true, "تعداد خطاهای شما از حد مجاز گذشت."); return; }
                 }
             }
-            sesh.qIndex++;
-            if (sesh.qIndex < sesh.qs.length) loadQ(); else endSession(false);
+            if (currentMod === 'multiplication') {
+                showMultiplicationSolution(qData, userAns);
+                return;
+            }
+            advanceQuestion();
         }
 
         function abortTraining() { clearInterval(sesh.tObj); clearTimeout(blurTimeout); returnFromSummary(); }
@@ -1148,6 +1444,12 @@ ${x} - ${nextTen} = ${x-nextTen}
             } else { elc.style.display = 'none'; }
 
             let targetDB = db[currentMod];
+            if (currentMod === 'multiplication') {
+                const stationProgress = db.multiplication.stations[actionPhase] || (db.multiplication.stations[actionPhase] = {});
+                stationProgress.attempts = (stationProgress.attempts || 0) + 1;
+                stationProgress.bestScore = Math.max(stationProgress.bestScore || 0, scorePercent);
+                if (!isFailed) stationProgress.passed = true;
+            }
             
             let diff = scorePercent - (targetDB.lastScore || 0);
             let chartTxt = `دقت شما: %${scorePercent}`;
@@ -1170,6 +1472,8 @@ ${x} - ${nextTen} = ${x-nextTen}
                         }
                     } 
                 } 
+                saveDb();
+            } else if (currentMod === 'multiplication') {
                 saveDb();
             }
             nav('screen-summary');

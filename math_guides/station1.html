@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه جامع محاسبه ذهنی ضرب — ایستگاه اول</title>
+  <!-- بارگذاری فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- بارگذاری Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900 py-6 px-3 sm:px-6">
+
+  <!-- کانتینر اصلی پوستر (مناسب برای اسکرین‌شات و چاپ) -->
+  <main class="max-w-5xl mx-auto bg-gradient-to-br from-slate-50 via-white to-slate-100 rounded-3xl shadow-xl border border-slate-200/80 overflow-hidden p-5 sm:p-8 lg:p-10">
+
+    <!-- هدر پوستر -->
+    <header class="relative bg-gradient-to-l from-slate-900 via-slate-800 to-indigo-950 text-white rounded-2xl p-6 sm:p-8 mb-8 shadow-md overflow-hidden">
+      <!-- دایره‌های تزئینی پس‌زمینه -->
+      <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-cyan-500/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-1/3 -bottom-12 w-48 h-48 rounded-full bg-indigo-500/20 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/15 text-cyan-300 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full mb-3">
+            <!-- آیکون ترازو SVG -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 7l7-2 7 2M5 7l-2 5h4L5 7zm14 0l-2 5h4l-2-5z" />
+            </svg>
+            <span>جعبه ابزار ریاضی ذهنی • ماژول ضرب سریع</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight leading-snug">
+            جزوه جامع محاسبه ذهنی ضرب
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1.5 font-medium">
+            ایستگاه اول: <span class="text-amber-300 font-bold">قانون ترازو</span> (اعداد زوج) و <span class="text-emerald-300 font-bold">قانون همسایه زوج</span> (اعداد فرد)
+          </p>
+        </div>
+
+        <!-- نشان وضعیت تسلط -->
+        <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3 text-center shrink-0">
+          <div class="text-xs text-slate-300">هدف ایستگاه اول</div>
+          <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">ضرب سریع در ۵، ۱۵ و ۲۵</div>
+          <div class="text-xs text-emerald-300 font-semibold mt-0.5">بدون ماشین‌حساب و کاغذ</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- شبکه ۲ ستونه کارت‌های آموزشی -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+      <!-- کارت ۱: قانون ترازو (ضرب در ۵) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="h-2 bg-gradient-to-l from-cyan-500 to-sky-600"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-cyan-50 border border-cyan-200 text-cyan-700 font-black text-lg flex items-center justify-center shrink-0">
+                  ۱
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                    قانون ترازو — ضرب در ۵
+                  </h2>
+                  <span class="inline-block text-xs font-semibold text-cyan-700 bg-cyan-50 px-2.5 py-0.5 rounded-md mt-0.5">
+                    ویژه اعداد زوج
+                  </span>
+                </div>
+              </div>
+              <span class="text-2xl select-none" aria-hidden="true">⚖️</span>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-100 rounded-xl p-3 mb-4">
+              <strong class="text-slate-800">اصل ترازو:</strong> اگر یک طرف ضرب را <span class="text-cyan-700 font-bold">نصف</span> کنی و طرف دیگر را <span class="text-cyan-700 font-bold">دوبرابر</span> کنی، حاصل تغییر نمی‌کند. پس به جای ضرب در ۵، عدد زوج را نصف کن و یک <strong class="text-cyan-700">صفر (۰)</strong> جلویش بگذار (ضرب در ۱۰).
+            </p>
+          </div>
+
+          <!-- باکس مثال‌ها -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">مثال‌های کلیدی</div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-cyan-50/60 border border-cyan-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۲۴ × ۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">نصف ۲۴ = <strong class="text-slate-800">۱۲</strong></span>
+              <span class="bg-cyan-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۱۲۰</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-cyan-50/60 border border-cyan-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۴۸ × ۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">نصف ۴۸ = <strong class="text-slate-800">۲۴</strong></span>
+              <span class="bg-cyan-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۲۴۰</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۲: ضرب در ۱۵ (با تکنیک پارک کردن صفر) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="h-2 bg-gradient-to-l from-indigo-500 to-purple-600"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 font-black text-lg flex items-center justify-center shrink-0">
+                  ۲
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                    ضرب در ۱۵ (پارک کردن صفر)
+                  </h2>
+                  <span class="inline-block text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded-md mt-0.5">
+                    تبدیل ۱۵ به ۳۰
+                  </span>
+                </div>
+              </div>
+              <span class="text-2xl select-none" aria-hidden="true">🅿️</span>
+            </div>
+
+            <!-- قاعده ۳ مرحله‌ای -->
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 mb-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">۱</span>
+                <span>عدد زوج را <strong>نصف کن</strong> (۱۵ هم دوبرابر می‌شود یعنی ۳۰).</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">۲</span>
+                <span>صفرِ ۳۰ را موقتاً <strong>پارک کن</strong> و عدد را در <strong class="text-indigo-700">۳</strong> ضرب کن.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">۳</span>
+                <span>در پایان صفر را جلوی جواب برگردان.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- باکس مثال‌ها -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">مثال‌های کلیدی</div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۲۶ × ۱۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">نصف=۱۳ ➔ ۱۳×۳=<strong class="text-slate-800">۳۹</strong></span>
+              <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۳۹۰</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50/60 border border-indigo-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۳۶ × ۱۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">نصف=۱۸ ➔ (۳۰+۲۴)=<strong class="text-slate-800">۵۴</strong></span>
+              <span class="bg-indigo-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۵۴۰</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۳: ضرب در ۲۵ (میان‌بر یک‌چهارم ۱۰۰) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="h-2 bg-gradient-to-l from-emerald-500 to-teal-600"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-black text-lg flex items-center justify-center shrink-0">
+                  ۳
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                    ضرب در ۲۵ (میان‌بُر یک‌چهارمِ ۱۰۰)
+                  </h2>
+                  <span class="inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md mt-0.5">
+                    معادل نصف کردن و ضرب در ۵۰
+                  </span>
+                </div>
+              </div>
+              <span class="text-2xl select-none" aria-hidden="true">⚡</span>
+            </div>
+
+            <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 border border-slate-100 rounded-xl p-3 mb-4">
+              <strong class="text-slate-800">قاعده طلایی:</strong> عدد ۲۵ دقیقاً یک‌چهارمِ ۱۰۰ است. پس به جای جدول ضرب، عدد زوج را <span class="text-emerald-700 font-bold">۲ بار پیاپی نصف کن</span> و <strong class="text-emerald-700">دو صفر (۰۰)</strong> جلویش بگذار!
+            </p>
+          </div>
+
+          <!-- باکس مثال‌ها -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">مثال‌های کلیدی</div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۱۲ × ۲۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">۱۲ ➔ ۶ ➔ <strong class="text-slate-800">۳</strong></span>
+              <span class="bg-emerald-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۳۰۰</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/60 border border-emerald-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۲۸ × ۲۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">۲۸ ➔ ۱۴ ➔ <strong class="text-slate-800">۷</strong></span>
+              <span class="bg-emerald-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۷۰۰</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۴: قانون همسایه زوج (اعداد فرد در ۵) -->
+      <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+        <div class="h-2 bg-gradient-to-l from-amber-500 to-orange-500"></div>
+        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 font-black text-lg flex items-center justify-center shrink-0">
+                  ۴
+                </span>
+                <div>
+                  <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                    قانون همسایه زوج — ضرب در ۵
+                  </h2>
+                  <span class="inline-block text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md mt-0.5">
+                    ویژه اعداد فرد (بدون اعشار)
+                  </span>
+                </div>
+              </div>
+              <span class="text-2xl select-none" aria-hidden="true">🏘️</span>
+            </div>
+
+            <!-- قاعده ۳ قدمی -->
+            <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 mb-4 text-xs sm:text-sm text-slate-700 space-y-1.5">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0">۱</span>
+                <span><strong>یکی کم کن</strong> تا به همسایه زوجِ قبلی برسی.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0">۲</span>
+                <span>همسایه زوج را <strong>نصف کن</strong>.</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0">۳</span>
+                <span>به جای صفر، عدد <strong class="text-amber-700">۵</strong> در انتهای جواب بگذار.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- باکس مثال‌ها -->
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">مثال‌های کلیدی</div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/70 border border-amber-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۲۳ × ۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">همسایه: ۲۲ ➔ نصف: <strong class="text-slate-800">۱۱</strong></span>
+              <span class="bg-amber-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۱۱۵</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50/70 border border-amber-100 rounded-xl px-3.5 py-2.5 text-sm">
+              <span class="font-extrabold text-slate-800 text-base">۸۷ × ۵</span>
+              <span class="text-slate-500 text-xs sm:text-sm">همسایه: ۸۶ ➔ نصف: <strong class="text-slate-800">۴۳</strong></span>
+              <span class="bg-amber-600 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-xs">۴۳۵</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- بخش پایینی: جدول جمع‌بندی سریع + کادر یادآوری طلایی -->
+    <section class="space-y-5">
+
+      <!-- جدول جمع‌بندی سریع -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+            <span>📋</span>
+            <span>جدول مرجع سریع ایستگاه اول</span>
+          </h3>
+          <span class="text-xs text-slate-300 hidden sm:inline">مرور کل تکنیک‌ها در یک نگاه</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200 text-xs sm:text-sm">
+                <th class="py-3 px-4 font-extrabold">حالت ضرب</th>
+                <th class="py-3 px-4 font-extrabold">عملیات ذهنی سریع</th>
+                <th class="py-3 px-4 font-extrabold">رقم / پسوند انتهایی</th>
+                <th class="py-3 px-4 font-extrabold">مثال کاربردی</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-cyan-50/40 transition-colors">
+                <td class="py-3 px-4 font-bold text-cyan-800">عدد زوج × ۵</td>
+                <td class="py-3 px-4 text-slate-600">یک بار نصف کردن عدد</td>
+                <td class="py-3 px-4"><span class="bg-cyan-100 text-cyan-800 font-bold px-2.5 py-0.5 rounded-md text-xs">یک صفر (۰)</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">۶۴ × ۵ = ۳۲۰</td>
+              </tr>
+              <tr class="hover:bg-indigo-50/40 transition-colors">
+                <td class="py-3 px-4 font-bold text-indigo-800">عدد زوج × ۱۵</td>
+                <td class="py-3 px-4 text-slate-600">نصف کردن عدد ➔ ضرب در <strong class="text-indigo-700">۳</strong></td>
+                <td class="py-3 px-4"><span class="bg-indigo-100 text-indigo-800 font-bold px-2.5 py-0.5 rounded-md text-xs">یک صفر (۰)</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">۲۸ × ۱۵ = ۴۲۰</td>
+              </tr>
+              <tr class="hover:bg-emerald-50/40 transition-colors">
+                <td class="py-3 px-4 font-bold text-emerald-800">عدد زوج × ۲۵</td>
+                <td class="py-3 px-4 text-slate-600">دو بار پیاپی نصف کردن عدد</td>
+                <td class="py-3 px-4"><span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-md text-xs">دو صفر (۰۰)</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">۲۴ × ۲۵ = ۶۰۰</td>
+              </tr>
+              <tr class="hover:bg-amber-50/40 transition-colors">
+                <td class="py-3 px-4 font-bold text-amber-800">عدد فرد × ۵</td>
+                <td class="py-3 px-4 text-slate-600">یکی کم کن (همسایه زوج) ➔ نصف کن</td>
+                <td class="py-3 px-4"><span class="bg-amber-100 text-amber-800 font-bold px-2.5 py-0.5 rounded-md text-xs">عدد ۵</span></td>
+                <td class="py-3 px-4 font-bold text-slate-800">۶۹ × ۵ = ۳۴۵</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- کادر یادآوری طلایی -->
+      <div class="bg-gradient-to-l from-amber-50 via-yellow-50 to-amber-100/70 border border-amber-300/80 rounded-2xl p-4 sm:p-5 flex items-start sm:items-center gap-3.5 shadow-xs">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0 shadow-xs">
+          💡
+        </div>
+        <div class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+          <strong class="font-extrabold text-amber-900 block sm:inline">یادآوری طلایی برای جلوگیری از جابه‌جایی ۱۵ و ۲۵:</strong>
+          عدد <span class="font-black bg-white/80 px-1.5 py-0.5 rounded text-indigo-800">۱۵</span> وقتی دوبرابر می‌شود تبدیل به <span class="font-black text-indigo-800">۳۰</span> می‌گردد (پس فقط <strong>یک بار نصف</strong> و در <strong>۳</strong> ضرب می‌شود)، اما عدد <span class="font-black bg-white/80 px-1.5 py-0.5 rounded text-emerald-800">۲۵</span> وقتی دوبرابر می‌شود به <span class="font-black text-emerald-800">۵۰</span> می‌رسد (یعنی <strong>دو بار نصف</strong> و گذاشتن <strong>دو صفر</strong>).
+        </div>
+      </div>
+
+    </section>
+
+    <!-- فوتر ظریف پوستر -->
+    <footer class="mt-6 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>جزوه شخصی محاسبه ذهنی • رکورد تسلط ایستگاه اول: ۵ از ۵ 🏆</span>
+      <span>آماده برای مرور روزانه و تصویرسازی ذهنی</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>

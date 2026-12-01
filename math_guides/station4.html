@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ایستگاه چهارم محاسبه ذهنی ضرب: لنگرِ ۱۰۰ و محدوده طلایی (۸۵ تا ۱۱۵)</title>
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* پس‌زمینه گرم و ملایم بدون خیرگی چشم */
+    body {
+      background-color: #f8fafc;
+    }
+
+    /* ایزوله‌سازی کامل تمام فرمول‌ها و عبارت‌های ریاضی به صورت چپ‌به‌راست */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* تنظیمات بهینه برای چاپ و ذخیره PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0.4rem !important;
+      }
+      .quiz-hidden {
+        filter: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* افکت مخفی‌سازی پاسخ در حالت خودآزمایی */
+    .quiz-hidden {
+      filter: blur(6px);
+      user-select: none;
+      transition: filter 0.25s ease;
+    }
+    .quiz-hidden:hover {
+      filter: blur(2px);
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans antialiased selection:bg-emerald-100 selection:text-slate-900 py-4 px-3 sm:px-6">
+
+  <!-- نوار ابزار بالای صفحه (مخفی در هنگام چاپ PDF) -->
+  <div class="no-print max-w-5xl mx-auto mb-3.5 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-2xl px-4 py-2.5 shadow-xs">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-600">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+      <span>پوستر آموزشی و کاربرگ تمرینی • ایستگاه چهارم (تثبیت ۱۰۰٪)</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- دکمه حالت خودآزمایی -->
+      <button
+        id="toggleQuizBtn"
+        type="button"
+        onclick="toggleQuizMode()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 hover:bg-amber-100 active:scale-[0.98] transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+        </svg>
+        <span id="toggleQuizText">حالت خودآزمایی (مخفی کردن پاسخ‌ها)</span>
+      </button>
+
+      <!-- دکمه چاپ / ذخیره PDF -->
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] transition shadow-xs cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>چاپ / ذخیره PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- قاب اصلی جزوه -->
+  <main class="print-container max-w-5xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden p-4 sm:p-7">
+
+    <!-- هدر پوستر -->
+    <header class="relative bg-gradient-to-l from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-5 sm:p-6 mb-6 shadow-sm overflow-hidden border border-slate-800">
+      <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-1/3 -bottom-16 w-52 h-52 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/35 text-emerald-200 text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>ایستگاه ۴ از نقشه راه محاسبه ذهنی</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+            ضرب سریع اعداد نزدیک به ۱۰۰ (تکنیک لنگر ۱۰۰)
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 font-medium">
+            محاسبه ضرب‌های دو رقمی و سه‌رقمی در ۳ ثانیه با تفکیک ذهنی محدوده طلایی
+          </p>
+        </div>
+
+        <!-- باکس خلاصه فرمول لنگر ۱۰۰ -->
+        <div class="bg-white/10 backdrop-blur-xs border border-amber-300/35 rounded-xl px-4 py-2.5 text-center shrink-0">
+          <div class="text-[11px] text-amber-300 font-bold">محدوده طلایی کاربرد</div>
+          <div dir="ltr" class="math-ltr text-base sm:text-lg font-black text-white mt-0.5">85 ⟷ 100 ⟷ 115</div>
+          <div class="text-[11px] text-emerald-300 mt-0.5">سمت راست همیشه دقیقاً ۲ رقم</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- بخش ۱: نقشه تصمیم‌گیری ذهنی: محدوده طلایی (۸۵ تا ۱۱۵) -->
+    <section class="mb-6 bg-slate-50/90 rounded-2xl border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0">۱</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">نقشه تصمیم‌گیری ذهنی: محدوده طلایی (۸۵ تا ۱۱۵)</h2>
+            <p class="text-xs font-semibold text-slate-600">تشخیص سریع در لحظه دیدن سوال: چه زمانی از لنگر ۱۰۰ استفاده کنیم؟</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">فاصله‌های زیر ۱۵</span>
+      </div>
+
+      <!-- نوار بصری بازه اعداد ۷۰ تا ۱۲۰ -->
+      <div class="bg-white rounded-xl border border-slate-200/90 p-3.5 sm:p-4 mb-4 shadow-2xs">
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-2">
+          <span>خط اعداد و محدوده عملکرد لنگر ۱۰۰</span>
+          <span class="text-emerald-700 font-extrabold">منطقه سبز = سرعت فوق‌العاده</span>
+        </div>
+
+        <!-- خطکش بصری چپ‌به‌راست -->
+        <div dir="ltr" class="w-full">
+          <div class="grid grid-cols-10 h-9 rounded-xl overflow-hidden border border-slate-200 text-xs font-extrabold">
+            <!-- 70 تا 84 (خارج از محدوده طلایی - 30% عرض) -->
+            <div class="col-span-3 bg-amber-100/90 text-amber-900 flex items-center justify-center border-l border-amber-200 px-1 text-center">
+              <span class="text-[10px] sm:text-xs">70 – 84 (فاصله زیاد)</span>
+            </div>
+            <!-- 85 تا 115 (محدوده طلایی - 60% عرض) -->
+            <div class="col-span-6 bg-emerald-600 text-white flex items-center justify-center relative px-2 text-center shadow-inner">
+              <span class="text-[11px] sm:text-xs font-black tracking-tight">
+                ★ محدوده طلایی لنگر ۱۰۰: 85 تا 115 (فاصله‌ها زیر ۱۵) ★
+              </span>
+            </div>
+            <!-- 116 تا 120 (مرز بالایی - 10% عرض) -->
+            <div class="col-span-1 bg-amber-100/90 text-amber-900 flex items-center justify-center px-1 text-center">
+              <span class="text-[10px]">116+</span>
+            </div>
+          </div>
+
+          <!-- اعداد راهنمای زیر نوار -->
+          <div class="grid grid-cols-10 text-[11px] font-black text-slate-600 mt-1.5 px-0.5 tabular-nums">
+            <div class="col-span-3 flex justify-between pl-1">
+              <span>70</span>
+              <span class="text-emerald-700">85</span>
+            </div>
+            <div class="col-span-6 flex justify-between px-1">
+              <span class="text-emerald-700">▲</span>
+              <span class="bg-slate-900 text-white px-2 py-0.2 rounded text-[10px]">لنگر 100</span>
+              <span class="text-emerald-700">▲</span>
+            </div>
+            <div class="col-span-1 flex justify-between pr-1">
+              <span class="text-emerald-700">115</span>
+              <span>120</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- دو کارت تصمیم‌گیری سبز و کهربایی/قرمز -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- کارت سبز: چه زمانی استفاده کنیم؟ -->
+        <div class="bg-emerald-50/65 border-2 border-emerald-200 rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-black text-xs flex items-center justify-center shrink-0">✓</span>
+            <h3 class="text-sm font-black text-emerald-950">چه زمانی استفاده کنیم؟ (محدوده طلایی)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            برای تمام اعداد بین <strong class="text-emerald-900">۸۵ تا ۱۱۵</strong> (خانواده ۹۰، خانواده ۱۰۰، اواخر خانواده ۸۰ و اوایل خانواده ۱۱۰). در این بازه فاصله تا ۱۰۰ کوچک است و ضرب فاصله‌ها در ۲ ثانیه انجام می‌شود.
+          </p>
+        </div>
+
+        <!-- کارت کهربایی/قرمز: چه زمانی استفاده نکنیم؟ -->
+        <div class="bg-rose-50/55 border-2 border-rose-200/80 rounded-xl p-4">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 rounded-lg bg-rose-600 text-white font-black text-xs flex items-center justify-center shrink-0">✕</span>
+            <h3 class="text-sm font-black text-rose-950">چه زمانی استفاده نکنیم؟ (اعداد دورتر)</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            برای اعداد دورتر مثل خانواده ۷۰ (مثلاً <span dir="ltr" class="math-ltr font-bold text-rose-900">73 × 76</span>). فاصله‌ها <span dir="ltr" class="math-ltr font-bold">27</span> و <span dir="ltr" class="math-ltr font-bold">24</span> می‌شوند که ضربشان به اندازه خود سوال سخت است؛ برای این‌ها در ایستگاه‌های بعدی از <strong>لنگر ۵۰</strong> یا <strong>ضرب عمومی</strong> استفاده می‌کنیم.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش ۲: الگوریتم پایه لنگر ۱۰۰ (دو حالت اصلی) -->
+    <section class="mb-6">
+      <div class="flex items-center gap-2.5 mb-3.5">
+        <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-black text-sm flex items-center justify-center shrink-0">۲</span>
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-slate-900">الگوریتم پایه لنگر ۱۰۰ (دو حالت اصلی)</h2>
+          <p class="text-xs font-semibold text-slate-600">ساختار ۴ مرحله‌ای ثابت: سمت چپ از جمع/تفریق ضربدری و سمت راست از ضرب فاصله‌ها</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- کارت الف: اعداد کمتر از ۱۰۰ -->
+        <article class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-black bg-slate-800 text-white px-2.5 py-1 rounded-lg">حالت الف: اعداد کمتر از ۱۰۰</span>
+              <span dir="ltr" class="math-ltr text-sm font-black text-slate-900 bg-white px-2.5 py-0.5 rounded-lg border border-slate-200">95 × 94</span>
+            </div>
+
+            <ol class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200/80">
+                <span><strong>۱. فاصله تا ۱۰۰:</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-slate-900">5  و  6</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200/80">
+                <span><strong>۲. سمت چپ (تفریق ضربدری):</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-slate-900">95 - 6 = <span class="text-emerald-700">89</span></span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-slate-200/80">
+                <span><strong>۳. سمت راست (ضرب فاصله‌ها):</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-slate-900">5 × 6 = <span class="text-amber-700">30</span></span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="mt-3 bg-slate-900 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-300">۴. نتیجه نهایی (کنار هم):</span>
+            <span dir="ltr" class="math-ltr text-sm sm:text-base font-black text-emerald-300">95 × 94 = 8930</span>
+          </div>
+        </article>
+
+        <!-- کارت ب: اعداد بیشتر از ۱۰۰ -->
+        <article class="bg-emerald-50/45 border-2 border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-black bg-emerald-700 text-white px-2.5 py-1 rounded-lg">حالت ب: اعداد بیشتر از ۱۰۰</span>
+              <span dir="ltr" class="math-ltr text-sm font-black text-emerald-950 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-200">106 × 105</span>
+            </div>
+
+            <ol class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed">
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-emerald-200/80">
+                <span><strong>۱. فاصله تا ۱۰۰:</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-emerald-950">+6  و  +5</span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-emerald-200/80">
+                <span><strong>۲. سمت چپ (جمع ضربدری):</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-emerald-950">106 + 5 = <span class="text-emerald-700">111</span></span>
+              </li>
+              <li class="flex items-center justify-between bg-white px-3 py-1.5 rounded-lg border border-emerald-200/80">
+                <span><strong>۳. سمت راست (ضرب فاصله‌ها):</strong></span>
+                <span dir="ltr" class="math-ltr font-extrabold text-emerald-950">6 × 5 = <span class="text-amber-700">30</span></span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="mt-3 bg-emerald-950 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between">
+            <span class="text-xs font-bold text-emerald-200">۴. نتیجه نهایی (کنار هم):</span>
+            <span dir="ltr" class="math-ltr text-sm sm:text-base font-black text-amber-300">106 × 105 = 11130</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش ۳: دو قانون طلایی سمت راست (ظرفیت دقیقاً ۲ رقم) -->
+    <section class="mb-6 bg-amber-50/50 rounded-2xl border-2 border-amber-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-black text-sm flex items-center justify-center shrink-0">۳</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">دو قانون طلایی سمت راست (ظرفیت دقیقاً ۲ رقم)</h2>
+            <p class="text-xs font-semibold text-amber-900">سمت راست نه می‌تواند ۱ رقم باشد و نه ۳ رقم؛ همیشه دقیقاً ۲ رقم!</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-extrabold bg-amber-200/80 text-amber-950 px-3 py-1 rounded-full">جلوگیری از خطای جایگاه</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- قانون ۱: صفر سمت راست -->
+        <div class="bg-white rounded-xl border border-amber-200 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs sm:text-sm font-black text-slate-900">قانون ۱: صفرِ سمت راست (ضرب تک‌رقمی)</h3>
+              <span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">افزودن 0</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+              وقتی ضرب فاصله‌ها یک عدد <strong>تک‌رقمی</strong> شد، حتماً یک <strong class="text-amber-800">صفر</strong> پشتش بگذارید تا دو رقمی شود (وگرنه جواب به جای ۹ هزار، ۹۰۰ می‌شود!).
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-lg p-2.5">
+              <div class="text-[11px] font-bold text-amber-950 mb-1">مثال اول (فاصله‌ها 3 و 2):</div>
+              <div dir="ltr" class="math-ltr text-xs font-extrabold text-slate-800">
+                97 × 98 → 95 | 3×2=6 → <span class="text-amber-800 underline">06</span> → <span class="text-emerald-700 font-black text-sm">9506</span> <span class="text-rose-600 font-normal">(نه 956!)</span>
+              </div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-2.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-600">مثال دوم (فاصله‌ها 1 و 4):</span>
+              <span dir="ltr" class="math-ltr text-xs font-extrabold text-slate-800">
+                99 × 96 → 95 | 04 → <span class="text-emerald-700 font-black text-sm">9504</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- قانون ۲: انتقال صدگان -->
+        <div class="bg-white rounded-xl border border-amber-200 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs sm:text-sm font-black text-slate-900">قانون ۲: انتقال صدگان (مرز خانواده ۸۰ و ۱۱۰)</h3>
+              <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-900 px-2.5 py-0.5 rounded-full">ضرب سه‌رقمی</span>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed mb-3">
+              وقتی ضرب فاصله‌ها <strong>سه‌رقمی</strong> شد، رقم صدگانش به <strong class="text-emerald-800">کلِ عدد سمت چپ</strong> اضافه می‌شود و دو رقم آخر در سمت راست می‌مانند:
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="bg-slate-900 text-white rounded-lg p-2.5">
+              <div class="text-[11px] font-bold text-emerald-300 mb-1">کمتر از ۱۰۰ (فاصله‌ها 11 و 12):</div>
+              <div dir="ltr" class="math-ltr text-xs font-extrabold">
+                89 × 88 → 77 | 132 → (77+1) | 32 = <span class="text-amber-300 font-black text-sm">7832</span>
+              </div>
+            </div>
+            <div class="bg-slate-800 text-white rounded-lg p-2.5">
+              <div class="text-[11px] font-bold text-emerald-300 mb-1">بیشتر از ۱۰۰ (فاصله‌ها +12 و +11):</div>
+              <div dir="ltr" class="math-ltr text-xs font-extrabold">
+                112 × 111 → 123 | 132 → (123+1) | 32 = <span class="text-amber-300 font-black text-sm">12432</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش ۴: بانک ۱۰ تمرین برگزیده ایستگاه چهارم (با مسیر ذهنی گام‌به‌گام) -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0">۴</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بانک ۱۰ تمرین برگزیده ایستگاه چهارم (با مسیر ذهنی گام‌به‌گام)</h2>
+            <p class="text-xs font-semibold text-slate-600">پوشش کامل هر ۴ حالت: پایه، قانون صفر، مرز خانواده ۸۰ و انتقال صدگان</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">رکورد تمرین: ۱۰ از ۱۰ ✅</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+
+        <!-- تمرین ۱ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-slate-500">۱. حالت پایه (&lt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              95 × 94 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">8930</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">5</span> و <span dir="ltr" class="math-ltr font-bold">6</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">95 - 6 = 89</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">5 × 6 = 30</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۲ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-amber-800">۲. قانون صفرِ سمت راست</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              97 × 98 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">9506</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">3</span> و <span dir="ltr" class="math-ltr font-bold">2</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">97 - 2 = 95</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">3 × 2 = 06</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۳ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-amber-800">۳. قانون صفرِ سمت راست</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              99 × 96 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">9504</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">1</span> و <span dir="ltr" class="math-ltr font-bold">4</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">99 - 4 = 95</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">1 × 4 = 04</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۴ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-slate-500">۴. حالت پایه (&gt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              103 × 105 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">10815</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">+3</span> و <span dir="ltr" class="math-ltr font-bold">+5</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">103 + 5 = 108</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">3 × 5 = 15</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۵ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-slate-500">۵. حالت پایه (&gt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              107 × 104 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">11128</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">+7</span> و <span dir="ltr" class="math-ltr font-bold">+4</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">107 + 4 = 111</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">7 × 4 = 28</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۶ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-emerald-800">۶. مرز خانواده ۸۰ (بدون انتقال)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              87 × 96 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">8352</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">13</span> و <span dir="ltr" class="math-ltr font-bold">4</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">87 - 4 = 83</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">13 × 4 = 52</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۷ -->
+        <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-emerald-800">۷. مرز خانواده ۸۰ (بدون انتقال)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              88 × 95 = <span class="answer-target text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">8360</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> فاصله‌ها <span dir="ltr" class="math-ltr font-bold">12</span> و <span dir="ltr" class="math-ltr font-bold">5</span> ← سمت چپ: <span dir="ltr" class="math-ltr font-bold">88 - 5 = 83</span> | سمت راست: <span dir="ltr" class="math-ltr font-bold">12 × 5 = 60</span>.
+          </p>
+        </div>
+
+        <!-- تمرین ۸ -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-amber-900">۸. انتقال صدگان (&lt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              89 × 88 = <span class="answer-target text-emerald-700 bg-white border border-emerald-200 px-2 py-0.5 rounded">7832</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> <span dir="ltr" class="math-ltr font-bold">89 - 12 = 77</span> و <span dir="ltr" class="math-ltr font-bold">11 × 12 = 132</span> ← انتقال <span dir="ltr" class="math-ltr font-bold">1</span> به <span dir="ltr" class="math-ltr font-bold">77</span> می‌شود <span dir="ltr" class="math-ltr font-bold">78</span> و <span dir="ltr" class="math-ltr font-bold">32</span> می‌ماند.
+          </p>
+        </div>
+
+        <!-- تمرین ۹ -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-amber-900">۹. انتقال صدگان (&gt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              112 × 111 = <span class="answer-target text-emerald-700 bg-white border border-emerald-200 px-2 py-0.5 rounded">12432</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> <span dir="ltr" class="math-ltr font-bold">112 + 11 = 123</span> و <span dir="ltr" class="math-ltr font-bold">12 × 11 = 132</span> ← انتقال <span dir="ltr" class="math-ltr font-bold">1</span> به <span dir="ltr" class="math-ltr font-bold">123</span> می‌شود <span dir="ltr" class="math-ltr font-bold">124</span> و <span dir="ltr" class="math-ltr font-bold">32</span> می‌ماند.
+          </p>
+        </div>
+
+        <!-- تمرین ۱۰ -->
+        <div class="bg-amber-50/60 border border-amber-200 rounded-xl p-3 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-xs font-extrabold text-amber-900">۱۰. انتقال صدگان (&gt;100)</span>
+            <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+              113 × 111 = <span class="answer-target text-emerald-700 bg-white border border-emerald-200 px-2 py-0.5 rounded">12543</span>
+            </span>
+          </div>
+          <p class="answer-target text-xs text-slate-600 leading-relaxed">
+            <strong>مسیر ذهنی:</strong> <span dir="ltr" class="math-ltr font-bold">113 + 11 = 124</span> و <span dir="ltr" class="math-ltr font-bold">13 × 11 = 143</span> ← انتقال <span dir="ltr" class="math-ltr font-bold">1</span> به <span dir="ltr" class="math-ltr font-bold">124</span> می‌شود <span dir="ltr" class="math-ltr font-bold">125</span> و <span dir="ltr" class="math-ltr font-bold">43</span> می‌ماند.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- فوتر پوستر -->
+    <footer class="mt-6 pt-3.5 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500 font-medium">
+      <span>مسیر آموزش محاسبه ذهنی ضرب • ایستگاه ۱ ✅ | ایستگاه ۲ ✅ | ایستگاه ۳ ✅ | ایستگاه ۴ ✅</span>
+      <span class="text-slate-700 font-bold">گام بعدی: لنگر ۵۰ و ضرب اعداد دورتر از ۱۰۰</span>
+    </footer>
+
+  </main>
+
+  <!-- اسکریپت تغییر حالت خودآزمایی -->
+  <script>
+    let isQuizMode = false;
+
+    function toggleQuizMode() {
+      isQuizMode = !isQuizMode;
+      const targets = document.querySelectorAll('.answer-target');
+      const btnText = document.getElementById('toggleQuizText');
+
+      targets.forEach((el) => {
+        if (isQuizMode) {
+          el.classList.add('quiz-hidden');
+        } else {
+          el.classList.remove('quiz-hidden');
+        }
+      });
+
+      if (btnText) {
+        btnText.textContent = isQuizMode
+          ? 'نمایش پاسخ‌ها و راه‌حل‌ها'
+          : 'حالت خودآزمایی (مخفی کردن پاسخ‌ها)';
+      }
+    }
+  </script>
+
+</body>
+</html>

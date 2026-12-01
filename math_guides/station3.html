@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جزوه جامع محاسبه ذهنی ضرب — ایستگاه سوم</title>
+  <!-- فونت فارسی وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ایزوله‌سازی کامل تمام عبارت‌های ریاضی به صورت چپ‌به‌راست */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-teal-100 selection:text-slate-900 py-4 px-3 sm:px-6">
+
+  <!-- قاب اصلی پوستر (بهینه برای اسکرین‌شات و چاپ در یک صفحه) -->
+  <main class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl border border-slate-200/90 overflow-hidden p-4 sm:p-7">
+
+    <!-- هدر پوستر -->
+    <header class="relative bg-gradient-to-l from-slate-900 via-indigo-950 to-teal-950 text-white rounded-2xl p-5 sm:p-6 mb-5 shadow-md overflow-hidden border border-slate-800">
+      <div class="absolute -left-10 -top-10 w-44 h-44 rounded-full bg-teal-400/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-1/4 -bottom-14 w-48 h-48 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-teal-500/20 border border-teal-400/35 text-teal-200 text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            <span>جعبه ابزار محاسبه ذهنی • پایان ایستگاه سوم (رکورد ۵ از ۵)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+            ایستگاه ۳: میان‌بُرهای جادویی ۹، ۱۱ و ۹۹
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 font-medium">
+            قانون لنگر و تعدیل (۱۰ و ۱۰۰) + قانون باز کردن همسایه‌ها و مباحث درونی تفریق و انتقال رقم
+          </p>
+        </div>
+
+        <!-- باکس خلاصه فرمول‌ها -->
+        <div class="bg-white/10 backdrop-blur-xs border border-amber-300/35 rounded-xl px-4 py-2.5 text-center shrink-0">
+          <div class="text-[11px] text-amber-300 font-bold">۳ کلید طلایی ایستگاه ۳</div>
+          <div class="text-xs sm:text-sm font-black text-white mt-1 space-x-reverse space-x-2">
+            <span class="bg-teal-500/30 px-2 py-0.5 rounded">×9 = ×10 − خودش</span>
+            <span class="bg-indigo-500/30 px-2 py-0.5 rounded">×11 = جمع وسط</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- شبکه ۲ ستونه کارت‌های آموزشی -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
+
+      <!-- کارت ۱: ضرب در ۹ -->
+      <article class="bg-teal-50/40 rounded-2xl border-2 border-teal-200/80 overflow-hidden flex flex-col justify-between p-4 sm:p-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-teal-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs">۱</span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">ضرب در ۹ (قانون لنگرِ ۱۰ و کم کردن خودش)</h2>
+                <span class="text-[11px] font-semibold text-teal-700">تبدیل ضرب سخت به یک تفریق ساده</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full shrink-0">یک صفر + تفریق</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3.5">
+            به جای ضرب در ۹، یک <strong>صفر</strong> جلوی عدد بگذار (ضرب در ۱۰) و سپس <strong class="text-teal-800">خودِ عدد دو رقمی</strong> را از آن کم کن (نه عدد ۹ را).
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="bg-white border border-teal-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <span class="text-xs font-bold text-slate-500">مثال ۱:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              36 × 9 = 360 - 36 = <span class="text-teal-700 font-black text-base">324</span>
+            </span>
+          </div>
+          <div class="bg-white border border-teal-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <span class="text-xs font-bold text-slate-500">مثال ۲:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              64 × 9 = 640 - 64 = <span class="text-teal-700 font-black text-base">576</span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۲: مبحث درونی ۱ — رسیدن به صدگانِ کامل در تفریق روبه‌عقب -->
+      <article class="bg-amber-50/45 rounded-2xl border-2 border-amber-200/85 overflow-hidden flex flex-col justify-between p-4 sm:p-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs">۲</span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">مبحث درونی ۱: رسیدن به صدگانِ کامل</h2>
+                <span class="text-[11px] font-semibold text-amber-800">تفریق روبه‌عقب بدون خطا در ضرب در ۹</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-1 rounded-full shrink-0">پلِ صدگان</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3.5">
+            وقتی در تفریقِ ضرب در ۹ از مرز صدگان پایین می‌روید، <strong class="text-amber-900">ابتدا دهگانِ اضافه را کم کنید تا به صدگانِ دقیق برسید</strong>، سپس باقی‌مانده را کم کنید:
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="bg-white border border-amber-200/90 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 shadow-2xs">
+            <span class="text-[11px] font-bold text-amber-800">توقف روی ۶۰۰:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              640 - 64 → 640 - 40 = 600 → 600 - 24 = <span class="text-amber-700 font-black text-base">576</span>
+            </span>
+          </div>
+          <div class="bg-white border border-amber-200/90 rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 shadow-2xs">
+            <span class="text-[11px] font-bold text-amber-800">توقف روی ۷۰۰:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              720 - 72 → 720 - 20 = 700 → 700 - 52 = <span class="text-amber-700 font-black text-base">648</span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۳: ضرب در ۹۹ -->
+      <article class="bg-indigo-50/40 rounded-2xl border-2 border-indigo-200/80 overflow-hidden flex flex-col justify-between p-4 sm:p-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs">۳</span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">ضرب در ۹۹ (قانون لنگرِ ۱۰۰ و کم کردن خودش)</h2>
+                <span class="text-[11px] font-semibold text-indigo-700">تبدیل ضرب دو رقمی سنگین به تفریق از صدگان</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full shrink-0">دو صفر + تفریق</span>
+          </div>
+
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3.5">
+            با همان منطقِ عدد ۹، کافی است <strong>دو صفر</strong> جلوی عدد بگذارید (ضرب در ۱۰۰) و سپس <strong class="text-indigo-800">خودِ عدد اصلی</strong> را در دو مرحله (دهگان و یکان) از آن کم کنید:
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="bg-white border border-indigo-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <span class="text-xs font-bold text-slate-500">مثال ۱:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              25 × 99 = 2500 - 25 = <span class="text-indigo-700 font-black text-base">2475</span>
+            </span>
+          </div>
+          <div class="bg-white border border-indigo-200/80 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-2xs">
+            <span class="text-xs font-bold text-slate-500">مثال ۲:</span>
+            <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+              42 × 99 = 4200 - 42 = <span class="text-indigo-700 font-black text-base">4158</span>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- کارت ۴: ضرب دو رقمی در ۱۱ + مبحث درونی ۲ -->
+      <article class="bg-emerald-50/40 rounded-2xl border-2 border-emerald-200/85 overflow-hidden flex flex-col justify-between p-4 sm:p-5">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-black text-base flex items-center justify-center shrink-0 shadow-xs">۴</span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">ضرب دو رقمی در ۱۱ (قانون باز کردن همسایه‌ها)</h2>
+                <span class="text-[11px] font-semibold text-emerald-800">شامل مبحث درونی ۲: حفظ جایگاه ارقام در انتقال</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full shrink-0">جمع وسط</span>
+          </div>
+
+          <!-- حالت اول -->
+          <div class="bg-white border border-emerald-200/80 rounded-xl p-2.5 mb-2.5 shadow-2xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-emerald-800">حالت ۱ (جمع ارقام کمتر از ۱۰):</span>
+              <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs sm:text-sm font-extrabold text-slate-800">
+                54 × 11 → 5 (5+4) 4 = <span class="text-emerald-700 font-black text-base">594</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- حالت دوم + مبحث درونی ۲ -->
+          <div class="bg-emerald-900 text-white rounded-xl p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-emerald-300">حالت ۲ و مبحث درونی ۲ (جمع ۱۰ یا بیشتر):</span>
+              <span class="text-[10px] bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded font-bold">قفل جایگاه ارقام</span>
+            </div>
+            <p class="text-[11px] text-slate-200 leading-relaxed">
+              یکانِ حاصل جمع در <strong class="text-amber-300">وسط</strong> می‌نشیند، دهگانِ آن (<span dir="ltr" class="math-ltr font-bold">1</span>) به رقم <strong class="text-emerald-300">سمت چپ</strong> اضافه می‌شود و رقم <strong>سمت راست</strong> دست‌نخورده می‌ماند:
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5 text-center">
+              <div class="bg-white/10 rounded-lg py-1.5 px-2">
+                <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-white">
+                  78 × 11 → (7+1) | 5 | 8 = <span class="text-amber-300 font-black text-sm">858</span>
+                </span>
+              </div>
+              <div class="bg-white/10 rounded-lg py-1.5 px-2">
+                <span dir="ltr" style="direction: ltr; unicode-bidi: isolate; display: inline-block;" class="math-ltr text-xs font-extrabold text-white">
+                  69 × 11 → (6+1) | 5 | 9 = <span class="text-amber-300 font-black text-sm">759</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- فوتر پوستر -->
+    <footer class="pt-3 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500 font-medium">
+      <span>مسیر آموزش محاسبه ذهنی ضرب • ایستگاه ۱ ✅ | ایستگاه ۲ ✅ | ایستگاه ۳ ✅</span>
+      <span class="text-slate-600 font-bold">برنامه بعدی: مرور جامع ایستگاه‌های ۱ تا ۳ (شنبه)</span>
+    </footer>
+
+  </main>
+
+</body>
+</html>
