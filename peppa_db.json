@@ -1304,9 +1304,10 @@
   "shadowing": "واتس گُوئینگان؟",
   "phonetic_note": "اتصال going و on به «گُوئینگان»؛ مترادف کاربردی What's the matter و What's wrong.",
   "parenting_example": "Hey, what's going on in here?"
-
-
-  ,{
+        }
+      ]
+    },
+    {
       "id": 8,
       "title": "Piggy in the Middle",
       "fa_title": "بازی وسطی",
