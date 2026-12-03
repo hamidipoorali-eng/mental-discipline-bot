@@ -704,6 +704,15 @@
                     { title: "هر دو عدد بیشتر از ۱۰۰", text: "فاصله‌های مثبت را پیدا کن. برای سمت چپ، یکی از عددها را به‌اندازه فاصله عدد دیگر افزایش بده؛ سپس حاصل‌ضرب فاصله‌ها را در دو رقم سمت راست بنویس.", eg: "۱۰۶ × ۱۰۵: فاصله‌ها +۶ و +۵<br>سمت چپ: ۱۰۶ + ۵ = ۱۱۱؛ سمت راست: ۶ × ۵ = ۳۰ ➔ ۱۱۱ | ۳۰ = ۱۱۱۳۰" },
                     { title: "قانون دو رقم و انتقال صدگان", text: "سمت راست همیشه دقیقاً دو رقم است: اگر حاصل‌ضرب فاصله‌ها یک‌رقمی شد، صفر سمت چپش بگذار؛ اگر سه‌رقمی شد، صدگانش را به عدد سمت چپ اضافه کن و دو رقم آخر را نگه دار.", eg: "۹۷ × ۹۸: سمت چپ ۹۵؛ ۳×۲=۰۶ ➔ ۹۵۰۶<br>۸۹ × ۸۸: سمت چپ ۷۷؛ ۱۱×۱۲=۱۳۲ ➔ (۷۷+۱)|۳۲ = ۷۸۳۲" }
                 ]
+            },
+            station5: {
+                title: "ایستگاه ۵: توان دوم و لنگر ۵۰",
+                guide: "station5.html",
+                techs: [
+                    { title: "توان دوم اعداد مختوم به ۵", text: "دهگان را در عدد بعدی ضرب کن و ۲۵ را در سمت راست بگذار.", eg: "۳۵²: ۳ × ۴ = ۱۲ ➔ ۱۲۲۵" },
+                    { title: "توان دوم نزدیک به ۵۰", text: "برای اعداد ۳۸ تا ۶۲، سمت چپ ۲۵ به‌علاوه یا منهای فاصله تا ۵۰ است و سمت راست مربع فاصله است. سمت راست را دو رقمی نگه دار و صدگان را منتقل کن.", eg: "۴۸²: ۲۵−۲=۲۳ | ۲²=۰۴ ➔ ۲۳۰۴<br>۶۲²: ۲۵+۱۲=۳۷ | ۱۲²=۱۴۴ ➔ ۳۸۴۴" },
+                    { title: "ضرب هم‌زوج یا هم‌فرد نزدیک به ۵۰", text: "در بازه ۳۸ تا ۶۲، نصف جمع فاصله‌ها را به ۲۵ اضافه یا از آن کم کن؛ حاصل‌ضرب فاصله‌ها را در دو رقم سمت راست بگذار.", eg: "۵۲×۵۶: ۲۵+۴=۲۹ | ۲×۶=۱۲ ➔ ۲۹۱۲<br>۴۶×۴۸: ۲۵−۳=۲۲ | ۴×۲=۰۸ ➔ ۲۲۰۸" }
+                ]
             }
         };
 
@@ -713,7 +722,7 @@
             { key: 'station3', title: multiplicationStations.station3.title, active: true },
             { key: 'review13', title: multiplicationStations.review13.title, active: true },
             { key: 'station4', title: multiplicationStations.station4.title, active: true },
-            { key: 'station5', title: 'ایستگاه ۵: توان دوم و لنگر ۵۰', active: false },
+            { key: 'station5', title: multiplicationStations.station5.title, active: true },
             { key: 'station6', title: 'ایستگاه ۶: تقارن و اتحاد مزدوج', active: false },
             { key: 'station7', title: 'ایستگاه ۷: ضرب عمومی دو رقمی در دو رقمی', active: false }
         ];
@@ -1137,7 +1146,8 @@
             else if (type === 'comp_final') { qCount = (mod === 'addsub') ? 15 : 10; revTimer = true; sesh.maxErr = (mod === 'addsub') ? 3 : 2; title = `آزمون جامع دپارتمان`; }
 
             for(let i=0; i<qCount; i++) {
-                if (mod === 'multiplication' && phase === 'review13') sesh.qs.push(generateMultiplicationReviewQuestion(i));
+                if (mod === 'multiplication' && phase === 'station5') sesh.qs.push(generateStation5Question(i));
+                else if (mod === 'multiplication' && phase === 'review13') sesh.qs.push(generateMultiplicationReviewQuestion(i));
                 else sesh.qs.push(generateQ(mod, phase, type, dayNum));
             }
             
@@ -1463,6 +1473,67 @@ ${x} - ${nextTen} = ${x-nextTen}
                 hint += ` سمت راست باید دو رقم باشد؛ صفر را اضافه کن: ${left} | ${rightText} = ${answer}.`;
             } else {
                 hint += ` دو بخش را کنار هم بگذار: ${left} | ${rightText} = ${answer}.`;
+            }
+            return { q: `${x} × ${y}`, a: answer, hint };
+        }
+
+        function generateStation5Question(index) {
+            const kind = index % 10 < 4 ? 'ending-five' : index % 10 < 7 ? 'anchor-square' : 'same-parity-product';
+
+            if (kind === 'ending-five') {
+                const x = randomInt(1, 9) * 10 + 5;
+                const tens = Math.floor(x / 10);
+                const left = tens * (tens + 1);
+                const answer = left * 100 + 25;
+                return {
+                    q: `${x} × ${x}`,
+                    a: answer,
+                    hint: `توان دوم عدد مختوم به ۵: دهگان ${tens} را در عدد بعدی ${tens + 1} ضرب کن: ${tens} × ${tens + 1} = ${left}؛ سمت راست همیشه ۲۵ است ➔ ${answer}.`
+                };
+            }
+
+            if (kind === 'anchor-square') {
+                const x = randomInt(38, 62);
+                const offset = x - 50;
+                const distance = Math.abs(offset);
+                const baseLeft = 25 + offset;
+                const offsetSquare = distance * distance;
+                const carry = Math.floor(offsetSquare / 100);
+                const right = offsetSquare % 100;
+                const left = baseLeft + carry;
+                const rightText = String(right).padStart(2, '0');
+                let hint = `فاصله تا ۵۰ برابر ${distance} است؛ چپ: ۲۵ ${offset < 0 ? '−' : '+'} ${distance} = ${baseLeft}؛ راست: ${distance}² = ${offsetSquare}.`;
+                if (carry) {
+                    hint += ` راست سه‌رقمی است؛ ${carry} را به چپ منتقل کن: (${baseLeft} + ${carry}) | ${rightText} = ${left}${rightText}.`;
+                } else {
+                    hint += ` راست را دو رقمی بنویس: ${left} | ${rightText} = ${left}${rightText}.`;
+                }
+                return { q: `${x} × ${x}`, a: x * x, hint };
+            }
+
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const offsetParity = randomInt(0, 1);
+            const offsets = Array.from({ length: 12 }, (_, i) => i + 1)
+                .filter(offset => offset % 2 === offsetParity);
+            const firstIndex = randomInt(0, offsets.length - 1);
+            const secondIndex = randomInt(0, offsets.length - 2);
+            const secondOffset = offsets[secondIndex >= firstIndex ? secondIndex + 1 : secondIndex];
+            const firstOffset = offsets[firstIndex];
+            const x = 50 + side * firstOffset;
+            const y = 50 + side * secondOffset;
+            const halfDistanceSum = (firstOffset + secondOffset) / 2;
+            const baseLeft = 25 + side * halfDistanceSum;
+            const offsetProduct = firstOffset * secondOffset;
+            const carry = Math.floor(offsetProduct / 100);
+            const right = offsetProduct % 100;
+            const left = baseLeft + carry;
+            const rightText = String(right).padStart(2, '0');
+            const answer = x * y;
+            let hint = `فاصله‌ها از ۵۰: ${firstOffset} و ${secondOffset}؛ جمع ${firstOffset + secondOffset}، نصف جمع ${halfDistanceSum}؛ چپ: ۲۵ ${side < 0 ? '−' : '+'} ${halfDistanceSum} = ${baseLeft}؛ راست: ${firstOffset} × ${secondOffset} = ${offsetProduct}.`;
+            if (carry) {
+                hint += ` راست سه‌رقمی است؛ ${carry} را به چپ اضافه کن: ${left} | ${rightText} = ${answer}.`;
+            } else {
+                hint += ` راست را دو رقمی بنویس: ${left} | ${rightText} = ${answer}.`;
             }
             return { q: `${x} × ${y}`, a: answer, hint };
         }
