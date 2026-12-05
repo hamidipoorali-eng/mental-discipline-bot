@@ -713,6 +713,14 @@
                     { title: "توان دوم نزدیک به ۵۰", text: "برای اعداد ۳۸ تا ۶۲، سمت چپ ۲۵ به‌علاوه یا منهای فاصله تا ۵۰ است و سمت راست مربع فاصله است. سمت راست را دو رقمی نگه دار و صدگان را منتقل کن.", eg: "۴۸²: ۲۵−۲=۲۳ | ۲²=۰۴ ➔ ۲۳۰۴<br>۶۲²: ۲۵+۱۲=۳۷ | ۱۲²=۱۴۴ ➔ ۳۸۴۴" },
                     { title: "ضرب هم‌زوج یا هم‌فرد نزدیک به ۵۰", text: "در بازه ۳۸ تا ۶۲، نصف جمع فاصله‌ها را به ۲۵ اضافه یا از آن کم کن؛ حاصل‌ضرب فاصله‌ها را در دو رقم سمت راست بگذار.", eg: "۵۲×۵۶: ۲۵+۴=۲۹ | ۲×۶=۱۲ ➔ ۲۹۱۲<br>۴۶×۴۸: ۲۵−۳=۲۲ | ۴×۲=۰۸ ➔ ۲۲۰۸" }
                 ]
+            },
+            station6: {
+                title: "ایستگاه ششم: تقارن (اتحاد مزدوج) و ترفند همسایگی",
+                guide: "station6.html",
+                techs: [
+                    { title: "تقارن و اتحاد مزدوج", text: "دو عدد هم‌فاصله از لنگر را به مربع لنگر منهای مربع فاصله تبدیل کن.", eg: "۲۷ × ۳۳: ۳۰² − ۳² = ۹۰۰ − ۹ = ۸۹۱" },
+                    { title: "ترفند همسایگی", text: "برای مربع همسایهٔ یک‌واحدی، مربع لنگر را با جمع لنگر و عدد هدف افزایش یا کاهش بده؛ در همسایهٔ پایینی پلهٔ پایان‌یافته به ۹ را با گرد کردن و برگرداندن ۱ کم کن.", eg: "۳۱²: ۳۰² + (۳۰ + ۳۱) = ۹۶۱<br>۲۹²: ۹۰۰ − ۶۰ + ۱ = ۸۴۱" }
+                ]
             }
         };
 
@@ -723,7 +731,7 @@
             { key: 'review13', title: multiplicationStations.review13.title, active: true },
             { key: 'station4', title: multiplicationStations.station4.title, active: true },
             { key: 'station5', title: multiplicationStations.station5.title, active: true },
-            { key: 'station6', title: 'ایستگاه ۶: تقارن و اتحاد مزدوج', active: false },
+            { key: 'station6', title: multiplicationStations.station6.title, active: true },
             { key: 'station7', title: 'ایستگاه ۷: ضرب عمومی دو رقمی در دو رقمی', active: false }
         ];
 
@@ -1147,6 +1155,7 @@
 
             for(let i=0; i<qCount; i++) {
                 if (mod === 'multiplication' && phase === 'station5') sesh.qs.push(generateStation5Question(i));
+                else if (mod === 'multiplication' && phase === 'station6') sesh.qs.push(generateStation6Question(i));
                 else if (mod === 'multiplication' && phase === 'review13') sesh.qs.push(generateMultiplicationReviewQuestion(i));
                 else sesh.qs.push(generateQ(mod, phase, type, dayNum));
             }
@@ -1538,6 +1547,36 @@ ${x} - ${nextTen} = ${x-nextTen}
             return { q: `${x} × ${y}`, a: answer, hint };
         }
 
+        function generateStation6Question(index = randomInt(0, 9)) {
+            if (index % 10 < 5) {
+                const centers = [20, 25, 30, 35, 40, 50, 60, 70, 80];
+                const center = centers[randomInt(0, centers.length - 1)];
+                const distance = randomInt(1, 5);
+                const lower = center - distance;
+                const upper = center + distance;
+                const centerSquare = center * center;
+                const distanceSquare = distance * distance;
+                const answer = centerSquare - distanceSquare;
+                return {
+                    q: `${lower} × ${upper}`,
+                    a: answer,
+                    hint: `لنگر وسط ${center} و فاصله ${distance}: ${lower} و ${upper}. مربع لنگر: ${center}² = ${centerSquare}؛ مربع فاصله: ${distance}² = ${distanceSquare}؛ تفریق: ${centerSquare} - ${distanceSquare} = ${answer}.`
+                };
+            }
+
+            const neighbors = [19, 21, 24, 26, 29, 31, 34, 36, 41, 64, 66];
+            const number = neighbors[randomInt(0, neighbors.length - 1)];
+            const isUpper = number % 5 === 1;
+            const anchor = isUpper ? number - 1 : number + 1;
+            const anchorSquare = anchor * anchor;
+            const step = anchor + number;
+            const answer = number * number;
+            const hint = isUpper
+                ? `همسایه بالایی لنگر ${anchor}: مربع لنگر ${anchor}² = ${anchorSquare}؛ پله افزایش ${anchor} + ${number} = ${step}؛ جمع ${anchorSquare} + ${step} = ${answer}.`
+                : `همسایه پایینی لنگر ${anchor}: مربع لنگر ${anchor}² = ${anchorSquare}؛ پله کاهش ${anchor} + ${number} = ${step}؛ چون پله به ۹ ختم می‌شود، رُند کن: ${anchorSquare} - ${step + 1} + 1 = ${answer}.`;
+            return { q: `${number} × ${number}`, a: answer, hint };
+        }
+
         function generateMultiplicationReviewQuestion(index) {
             if (index < 5) return generateStation3Question();
             if (index === 5 || index === 7) return generateStation1Question(false, true);
@@ -1551,6 +1590,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                 if (phase === 'station2') return generateStation2Question();
                 if (phase === 'station3') return generateStation3Question();
                 if (phase === 'station4') return generateStation4Question();
+                if (phase === 'station6') return generateStation6Question();
                 if (phase === 'review13') return generateMultiplicationReviewQuestion(randomInt(0, 9));
             }
             if (mod === 'addsub') {

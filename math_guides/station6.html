@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>جزوه جامع ایستگاه ششم: تقارن (اتحاد مزدوج) و ترفند همسایگی</title>
+  <!-- فونت وزیرمتن از Google Fonts با فالبک تمیز سیستمی -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      font-feature-settings: "ss01";
+    }
+
+    /* ایزوله‌سازی کامل تمام فرمول‌ها و اعداد ریاضی به صورت چپ‌به‌راست */
+    .math-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* حالت مخفی‌سازی پاسخ‌ها در مود خودآزمایی */
+    .quiz-hidden {
+      filter: blur(7px);
+      opacity: 0.22;
+      user-select: none;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    /* حذف فلش‌های پیش‌فرض ورودی عددی */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* تنظیمات اختصاصی چاپ و خروجی PDF تمیز */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        font-size: 10.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0.2rem !important;
+        margin: 0 !important;
+      }
+      .quiz-hidden {
+        filter: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .quiz-input-row {
+        display: none !important;
+      }
+      section, article, .exercise-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-slate-900 py-3 px-2.5 sm:py-5 sm:px-5">
+
+  <!-- نوار ابزار بالای صفحه (آماده برای مینی‌اپ و دسکتاپ - مخفی در چاپ) -->
+  <div class="no-print max-w-5xl mx-auto mb-3.5 flex flex-wrap items-center justify-between gap-2 bg-white border border-slate-200/90 rounded-2xl px-3.5 py-2.5 shadow-xs">
+    <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-700">
+      <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 animate-pulse"></span>
+      <span>پوستر تعاملی و مینی‌اپ آموزشی • ایستگاه ششم</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- دکمه حالت خودآزمایی -->
+      <button
+        id="toggleQuizBtn"
+        type="button"
+        onclick="toggleQuizMode()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 active:scale-[0.98] transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span id="toggleQuizText">حالت خودآزمایی (مخفی کردن پاسخ‌ها)</span>
+      </button>
+
+      <!-- دکمه چاپ / ذخیره PDF -->
+      <button
+        type="button"
+        onclick="window.print()"
+        class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] transition shadow-xs cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        <span>چاپ / ذخیره PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- قاب اصلی جزوه -->
+  <main class="print-container max-w-5xl mx-auto bg-white rounded-3xl shadow-lg border border-slate-200/90 overflow-hidden p-4 sm:p-7">
+
+    <!-- ۱. هدر و نقشه راه ایستگاه ششم -->
+    <header class="relative bg-gradient-to-l from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-5 sm:p-6 mb-5 shadow-sm overflow-hidden border border-slate-800">
+      <div class="absolute -left-12 -top-12 w-48 h-48 rounded-full bg-indigo-400/15 blur-2xl pointer-events-none"></div>
+      <div class="absolute right-1/3 -bottom-16 w-52 h-52 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold px-3 py-1 rounded-full mb-2.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>ایستگاه ۶ از ۷ • فتح اعداد خارج از محدوده طلایی</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white">
+            ایستگاه ششم: تقارن (اتحاد مزدوج) و ترفند همسایگی
+          </h1>
+          <p class="text-slate-300 text-xs sm:text-sm mt-1.5 font-medium leading-relaxed">
+            حل ۳ ثانیه‌ای ضرب‌های متقارن و توان دوم اعداد خارج از لنگر ۵۰ و ۱۰۰ (مثل <span dir="ltr" class="math-ltr text-amber-300 font-bold">24²</span>، <span dir="ltr" class="math-ltr text-amber-300 font-bold">34²</span> و <span dir="ltr" class="math-ltr text-amber-300 font-bold">27 × 33</span>) بدون فرمول‌های سنگین
+          </p>
+        </div>
+
+        <!-- کارت‌های فرمول‌های طلایی هدر -->
+        <div class="grid grid-cols-2 gap-2.5 shrink-0">
+          <div class="bg-white/10 backdrop-blur-xs border border-indigo-300/35 rounded-xl px-3.5 py-2.5 text-center">
+            <div class="text-[11px] text-indigo-200 font-bold">فرمول تقارن</div>
+            <div dir="ltr" class="math-ltr text-sm sm:text-base font-black text-white mt-0.5">(وسط)² - (فاصله)²</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-xs border border-emerald-300/35 rounded-xl px-3.5 py-2.5 text-center">
+            <div class="text-[11px] text-emerald-200 font-bold">فرمول همسایگی</div>
+            <div dir="ltr" class="math-ltr text-sm sm:text-base font-black text-amber-300 mt-0.5">L² ± (L + N)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- فلوچارت تشخیص سریع ابزار در لحظه دیدن سوال -->
+      <div class="relative mt-4 pt-4 border-t border-white/15 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <div class="bg-indigo-950/75 border border-indigo-400/30 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-indigo-500 text-white font-black text-xs flex items-center justify-center shrink-0 mt-0.5">۱</span>
+          <div>
+            <div class="font-black text-indigo-200">چه زمانی «تقارن و اتحاد مزدوج» بزنیم؟</div>
+            <div class="text-slate-300 mt-0.5 leading-relaxed">
+              وقتی دو عدد به یک اندازه از یک عدد رُند (<span dir="ltr" class="math-ltr font-bold text-white">20, 30, 40...</span>) یا مختوم به ۵ (<span dir="ltr" class="math-ltr font-bold text-white">25, 35...</span>) فاصله دارند؛ مثل <span dir="ltr" class="math-ltr font-bold text-amber-300">27 × 33</span> یا <span dir="ltr" class="math-ltr font-bold text-amber-300">22 × 28</span>.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-950/65 border border-emerald-400/30 rounded-xl p-3 flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-0.5">۲</span>
+          <div>
+            <div class="font-black text-emerald-200">چه زمانی «ترفند همسایگی» بزنیم؟</div>
+            <div class="text-slate-300 mt-0.5 leading-relaxed">
+              وقتی می‌خواهیم عددی را که <strong>یک پله بالاتر یا پایین‌تر</strong> از لنگرهای رُند یا مختوم به ۵ است به توان ۲ برسانیم؛ مثل <span dir="ltr" class="math-ltr font-bold text-amber-300">24²</span>، <span dir="ltr" class="math-ltr font-bold text-amber-300">26²</span>، <span dir="ltr" class="math-ltr font-bold text-amber-300">29²</span>، <span dir="ltr" class="math-ltr font-bold text-amber-300">31²</span>، <span dir="ltr" class="math-ltr font-bold text-amber-300">34²</span>، <span dir="ltr" class="math-ltr font-bold text-amber-300">41²</span>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ۲. بخش اول: تقارن و اتحاد مزدوج (Difference of Squares) -->
+    <section class="mb-6 bg-indigo-50/45 rounded-2xl border-2 border-indigo-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-700 text-white font-black text-sm flex items-center justify-center shrink-0">۱</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بخش اول: تقارن و اتحاد مزدوج (Difference of Squares)</h2>
+            <p class="text-xs font-semibold text-indigo-900">هر دو عدد متقارن حول یک لنگر را به تفاضل دو مربع ساده تبدیل کنید</p>
+          </div>
+        </div>
+        <span dir="ltr" class="math-ltr text-xs font-black bg-slate-900 text-amber-300 px-3 py-1.5 rounded-xl">
+          (a - d) × (a + d) = a² - d²
+        </span>
+      </div>
+
+      <!-- دیاگرام بصری تقارن روی خط اعداد -->
+      <div class="bg-white rounded-xl border border-indigo-200/90 p-3.5 sm:p-4 mb-4 shadow-2xs">
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-2">
+          <span>نمای بصری تقارن دو عدد حول لنگر میانی (<span dir="ltr" class="math-ltr font-black text-indigo-700">a</span>)</span>
+          <span class="text-indigo-800 font-extrabold">حاصل‌ضرب = مربعِ نقطه وسط منهای مربعِ فاصله</span>
+        </div>
+
+        <svg viewBox="0 0 640 96" class="w-full h-auto max-h-28 select-none" aria-label="دیاگرام تقارن روی خط اعداد">
+          <!-- خط اصلی محور -->
+          <line x1="55" y1="54" x2="585" y2="54" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+
+          <!-- کمان فاصله چپ -->
+          <path d="M 130 46 Q 225 12 316 46" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-dasharray="5,4" />
+          <rect x="195" y="10" width="58" height="20" rx="6" fill="#eef2ff" stroke="#c7d2fe" />
+          <text x="224" y="24" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="800" font-family="Vazirmatn, sans-serif">فاصله d</text>
+
+          <!-- کمان فاصله راست -->
+          <path d="M 324 46 Q 415 12 510 46" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-dasharray="5,4" />
+          <rect x="387" y="10" width="58" height="20" rx="6" fill="#eef2ff" stroke="#c7d2fe" />
+          <text x="416" y="24" text-anchor="middle" fill="#3730a3" font-size="11" font-weight="800" font-family="Vazirmatn, sans-serif">فاصله d</text>
+
+          <!-- نقطه چپ: a - d -->
+          <circle cx="130" cy="54" r="7" fill="#0f172a" />
+          <text x="130" y="80" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900" direction="ltr">a - d</text>
+
+          <!-- نقطه وسط: a (لنگر) -->
+          <circle cx="320" cy="54" r="9" fill="#4f46e5" stroke="#ffffff" stroke-width="2.5" />
+          <rect x="275" y="68" width="90" height="22" rx="7" fill="#4f46e5" />
+          <text x="320" y="83" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900" font-family="Vazirmatn, sans-serif">عدد وسط (a)</text>
+
+          <!-- نقطه راست: a + d -->
+          <circle cx="510" cy="54" r="7" fill="#0f172a" />
+          <text x="510" y="80" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="900" direction="ltr">a + d</text>
+        </svg>
+      </div>
+
+      <!-- دو زیرالگوی تقارن -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- الف) تقارن حول اعداد رُند -->
+        <article class="bg-white rounded-2xl border border-indigo-200 p-4 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-black bg-indigo-700 text-white px-2.5 py-1 rounded-lg">الف) تقارن حول اعداد رُند (20, 30, 40, ..., 80)</span>
+            <span class="text-[11px] font-bold text-indigo-800">مربعِ رُند - مربعِ فاصله</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+            مربع اعداد رُند فوراً به دست می‌آید (<span dir="ltr" class="math-ltr font-bold">30²=900</span>، <span dir="ltr" class="math-ltr font-bold">80²=6400</span>)؛ کافی است مربع فاصله را کم کنید:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <div dir="ltr" class="math-ltr font-black text-slate-900">27 × 33 = <span class="text-emerald-700 text-sm">891</span></div>
+              <div class="text-[11px] text-slate-600 mt-0.5">وسط <span dir="ltr" class="math-ltr font-bold">30</span>، فاصله <span dir="ltr" class="math-ltr font-bold">3</span> ← <span dir="ltr" class="math-ltr font-bold">900 - 9</span></div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <div dir="ltr" class="math-ltr font-black text-slate-900">38 × 42 = <span class="text-emerald-700 text-sm">1596</span></div>
+              <div class="text-[11px] text-slate-600 mt-0.5">وسط <span dir="ltr" class="math-ltr font-bold">40</span>، فاصله <span dir="ltr" class="math-ltr font-bold">2</span> ← <span dir="ltr" class="math-ltr font-bold">1600 - 4</span></div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <div dir="ltr" class="math-ltr font-black text-slate-900">46 × 54 = <span class="text-emerald-700 text-sm">2484</span></div>
+              <div class="text-[11px] text-slate-600 mt-0.5">وسط <span dir="ltr" class="math-ltr font-bold">50</span>، فاصله <span dir="ltr" class="math-ltr font-bold">4</span> ← <span dir="ltr" class="math-ltr font-bold">2500 - 16</span></div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <div dir="ltr" class="math-ltr font-black text-slate-900">76 × 84 = <span class="text-emerald-700 text-sm">6384</span></div>
+              <div class="text-[11px] text-slate-600 mt-0.5">وسط <span dir="ltr" class="math-ltr font-bold">80</span>، فاصله <span dir="ltr" class="math-ltr font-bold">4</span> ← <span dir="ltr" class="math-ltr font-bold">6400 - 16</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ب) تقارن حول اعداد مختوم به ۵ -->
+        <article class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <span class="text-xs font-black bg-emerald-700 text-white px-2.5 py-1 rounded-lg">ب) تقارن حول اعداد مختوم به ۵ (25, 35, 45...)</span>
+              <span class="text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">ترکیب با ایستگاه ۵</span>
+            </div>
+            <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+              چون از ایستگاه پنجم مربع اعداد مختوم به ۵ را بلدید (<span dir="ltr" class="math-ltr font-bold">25²=625</span>، <span dir="ltr" class="math-ltr font-bold">35²=1225</span>)، تقارن حول آن‌ها هم ۲ ثانیه زمان می‌برد:
+            </p>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900 text-sm">22 × 28 = <span class="text-emerald-700">616</span></span>
+              <span class="text-[11px] text-slate-700">وسط <span dir="ltr" class="math-ltr font-bold">25</span>، فاصله <span dir="ltr" class="math-ltr font-bold">3</span> ← <span dir="ltr" class="math-ltr font-bold">25² - 3² = 625 - 9 = 616</span></span>
+            </div>
+
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900 text-sm">34 × 36 = <span class="text-emerald-700">1224</span></span>
+              <span class="text-[11px] text-slate-700">وسط <span dir="ltr" class="math-ltr font-bold">35</span>، فاصله <span dir="ltr" class="math-ltr font-bold">1</span> ← <span dir="ltr" class="math-ltr font-bold">35² - 1² = 1225 - 1 = 1224</span></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ۳. بخش دوم: ترفند همسایگی برای توان دوم (Neighboring Squares) -->
+    <section class="mb-6 bg-emerald-50/45 rounded-2xl border-2 border-emerald-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-black text-sm flex items-center justify-center shrink-0">۲</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بخش دوم: ترفند همسایگی برای توان دوم (Neighboring Squares)</h2>
+            <p class="text-xs font-semibold text-emerald-900">مربع کردن همسایه‌های اعداد رُند و مختوم به ۵ فقط با یک جمع یا تفریق ساده</p>
+          </div>
+        </div>
+        <span dir="ltr" class="math-ltr text-xs font-black bg-slate-900 text-emerald-300 px-3 py-1.5 rounded-xl">
+          N² = L² ± (L + N)
+        </span>
+      </div>
+
+      <!-- باکس شهود هندسی: چرا همیشه جمعِ دو همسایه؟ -->
+      <div class="bg-white rounded-xl border border-emerald-200 p-3.5 sm:p-4 mb-4 shadow-2xs flex flex-col md:flex-row items-center gap-4">
+        <!-- SVG نوار L شکل -->
+        <div class="shrink-0">
+          <svg viewBox="0 0 180 140" class="w-36 h-28 select-none" aria-label="شهود هندسی ترفند همسایگی">
+            <!-- مربع اصلی L × L -->
+            <rect x="16" y="26" width="92" height="92" rx="6" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+            <text x="62" y="76" text-anchor="middle" fill="#312e81" font-size="13" font-weight="900" direction="ltr">L × L</text>
+
+            <!-- نوار عمودی سمت راست (به مساحت L) -->
+            <rect x="112" y="26" width="22" height="92" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.8" />
+            <text x="123" y="75" text-anchor="middle" fill="#065f46" font-size="11" font-weight="900" direction="ltr">L</text>
+
+            <!-- نوار افقی بالا (به مساحت N = L + 1) -->
+            <rect x="16" y="4" width="118" height="18" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" />
+            <text x="75" y="17" text-anchor="middle" fill="#92400e" font-size="10.5" font-weight="900" direction="ltr">N = L + 1</text>
+          </svg>
+        </div>
+
+        <div class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+          <div class="font-black text-slate-900 mb-1 flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 text-xs">شهود هندسی</span>
+            <span>چرا «پله‌ی تغییر» همیشه جمعِ دو همسایه (<span dir="ltr" class="math-ltr font-black">L + N</span>) است؟</span>
+          </div>
+          <p>
+            اختلاف مساحت یک مربع <span dir="ltr" class="math-ltr font-bold">30 × 30</span> با مربع همسایه‌اش (<span dir="ltr" class="math-ltr font-bold">31 × 31</span> یا <span dir="ltr" class="math-ltr font-bold">29 × 29</span>) دقیقاً برابر با یک نوار <span dir="ltr" class="math-ltr font-bold">L</span>-شکل شامل یک ردیف <span dir="ltr" class="math-ltr font-bold">L</span>تایی و یک ستون <span dir="ltr" class="math-ltr font-bold">N</span>تایی است. بنابراین <strong>اندازه پله همیشه <span dir="ltr" class="math-ltr font-bold text-indigo-800">L + N</span> است</strong> و فقط جهت حرکت روی مربع لنگر (<span dir="ltr" class="math-ltr font-bold">+</span> یا <span dir="ltr" class="math-ltr font-bold">-</span>) تغییر می‌کند!
+          </p>
+        </div>
+      </div>
+
+      <!-- مقایسه دو کارت: همسایه بالایی و همسایه پایینی -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- همسایه بالایی -->
+        <article class="bg-white rounded-2xl border-2 border-emerald-200 p-4 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-black bg-emerald-700 text-white px-2.5 py-1 rounded-lg">همسایه بالایی (N = L + 1)</span>
+            <span dir="ltr" class="math-ltr text-xs font-black text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-lg">L² + (L + N)</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            وقتی عدد هدف <strong>یک پله بزرگ‌تر</strong> از لنگر است، جمع لنگر و خودِ عدد را به مربع لنگر <strong>اضافه</strong> کنید:
+          </p>
+
+          <div class="space-y-2 text-xs">
+            <div class="bg-emerald-50/65 border border-emerald-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">31² = <span class="text-emerald-700 text-sm">961</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">30² + (30 + 31) = 900 + 61</span>
+            </div>
+
+            <div class="bg-emerald-50/65 border border-emerald-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">26² = <span class="text-emerald-700 text-sm">676</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">25² + (25 + 26) = 625 + 51</span>
+            </div>
+
+            <div class="bg-emerald-50/65 border border-emerald-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">41² = <span class="text-emerald-700 text-sm">1681</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">40² + (40 + 41) = 1600 + 81</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- همسایه پایینی -->
+        <article class="bg-white rounded-2xl border-2 border-indigo-200 p-4 shadow-2xs">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-black bg-indigo-700 text-white px-2.5 py-1 rounded-lg">همسایه پایینی (N = L - 1)</span>
+            <span dir="ltr" class="math-ltr text-xs font-black text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-lg">L² - (L + N)</span>
+          </div>
+          <p class="text-xs text-slate-600 mb-3">
+            وقتی عدد هدف <strong>یک پله کوچک‌تر</strong> از لنگر است، جمع لنگر و خودِ عدد را از مربع لنگر <strong>کم</strong> کنید:
+          </p>
+
+          <div class="space-y-2 text-xs">
+            <div class="bg-indigo-50/65 border border-indigo-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">29² = <span class="text-emerald-700 text-sm">841</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">30² - (30 + 29) = 900 - 59</span>
+            </div>
+
+            <div class="bg-indigo-50/65 border border-indigo-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">24² = <span class="text-emerald-700 text-sm">576</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">25² - (25 + 24) = 625 - 49</span>
+            </div>
+
+            <div class="bg-indigo-50/65 border border-indigo-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-1">
+              <span dir="ltr" class="math-ltr font-black text-slate-900">34² = <span class="text-emerald-700 text-sm">1156</span></span>
+              <span dir="ltr" class="math-ltr text-[11px] font-bold text-slate-700">35² - (35 + 34) = 1225 - 69</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ۴. بخش سوم: کادر ویژه ضدخطا و میان‌بُرهای طلایی (Anti-Error Shield) -->
+    <section class="mb-6 bg-amber-50/60 rounded-2xl border-2 border-amber-200/90 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-amber-500 text-white font-black text-sm flex items-center justify-center shrink-0">۳</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بخش سوم: سپر ضدخطا و میان‌بُرهای طلایی ایستگاه ششم</h2>
+            <p class="text-xs font-semibold text-amber-950">ترفندهای سبک‌سازی ذهن برای رسیدن به دقت ۱۰۰٪ بدون سنگین شدن حافظه</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-extrabold bg-amber-200/85 text-amber-950 px-3 py-1 rounded-full">ضد خطای ذهنی</span>
+      </div>
+
+      <!-- ترفند طلایی تفریق اعداد مختوم به ۹ -->
+      <div class="bg-slate-900 text-white rounded-2xl p-4 mb-4 border border-slate-700 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black text-xs">ترفند طلایی</span>
+            <h3 class="text-xs sm:text-sm font-black text-white">قانون رُند کردن به بالا هنگام تفریقِ اعداد مختوم به ۹ (مثل <span dir="ltr" class="math-ltr text-amber-300">49, 59, 69</span>)</h3>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed mb-3">
+          در همسایه پایینی، پله‌ی کاهش (<span dir="ltr" class="math-ltr font-bold text-white">L + (L - 1)</span>) همیشه به رقم <strong class="text-amber-300">۹</strong> ختم می‌شود. هیچ‌وقت این عددها را تیکه‌تیکه کم نکنید؛ <strong>عدد رُند بعدی (<span dir="ltr" class="math-ltr font-bold text-white">50, 60, 70</span>) را کم کنید و ۱ واحد برگردانید:</strong>
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+          <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-amber-300 font-bold">برای <span dir="ltr" class="math-ltr">24²</span> (<span dir="ltr" class="math-ltr">625 - 49</span>)</div>
+            <div dir="ltr" class="math-ltr font-black text-white mt-1">625 - 50 + 1 = <span class="text-emerald-300 text-sm">576</span></div>
+          </div>
+
+          <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-amber-300 font-bold">برای <span dir="ltr" class="math-ltr">29²</span> (<span dir="ltr" class="math-ltr">900 - 59</span>)</div>
+            <div dir="ltr" class="math-ltr font-black text-white mt-1">900 - 60 + 1 = <span class="text-emerald-300 text-sm">841</span></div>
+          </div>
+
+          <div class="bg-white/10 border border-white/15 rounded-xl p-2.5 text-center">
+            <div class="text-[11px] text-amber-300 font-bold">برای <span dir="ltr" class="math-ltr">34²</span> (<span dir="ltr" class="math-ltr">1225 - 69</span>)</div>
+            <div dir="ltr" class="math-ltr font-black text-white mt-1">1225 - 70 + 1 = <span class="text-emerald-300 text-sm">1156</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- دو تله ذهنی رایج -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+        <div class="bg-white border border-amber-200 rounded-xl p-3.5 shadow-2xs">
+          <div class="font-black text-rose-700 mb-1 flex items-center gap-1.5">
+            <span>⚠️ تله ۱: قاطی کردن «پله همسایگی» با «مربع فاصله»</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            در توان دوم همسایه (مثل <span dir="ltr" class="math-ltr font-bold">29²</span>)، مقدار کاهش برابر با <strong>جمعِ دو همسایه</strong> (<span dir="ltr" class="math-ltr font-bold text-indigo-800">30 + 29 = 59</span>) است، نه <span dir="ltr" class="math-ltr font-bold">3² = 9</span>! مربعِ فاصله فقط مالِ ضرب دو عددِ متقارن (مثل <span dir="ltr" class="math-ltr font-bold">27 × 33</span>) است.
+          </p>
+        </div>
+
+        <div class="bg-white border border-amber-200 rounded-xl p-3.5 shadow-2xs">
+          <div class="font-black text-rose-700 mb-1 flex items-center gap-1.5">
+            <span>⚠️ تله ۲: تثبیت مبنای لنگر قبل از شروع</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed">
+            قبل از کم یا زیاد کردن، یک ثانیه مبنای لنگر را در ذهن قفل کنید: مثلاً برای <span dir="ltr" class="math-ltr font-bold">76 × 84</span> لنگر <strong>۸۰</strong> است (<span dir="ltr" class="math-ltr font-bold text-emerald-700">80² = 6400</span>، نه <span dir="ltr" class="math-ltr">1600</span>) و برای <span dir="ltr" class="math-ltr font-bold">75²</span> حاصل می‌شود <span dir="ltr" class="math-ltr font-bold text-emerald-700">7 × 8 | 25 = 5625</span>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۵. بخش چهارم: آزمایشگاه ذهنی زنده (شبیه‌ساز گام‌به‌گام) -->
+    <section class="no-print mb-6 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-black text-sm flex items-center justify-center shrink-0">۴</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">آزمایشگاه ذهنی زنده ایستگاه ششم</h2>
+            <p class="text-xs font-semibold text-slate-600">هر عددی را امتحان کنید تا مسیر ذهنی ۳ ثانیه‌ای آن را مرحله‌به‌مرحله ببینید</p>
+          </div>
+        </div>
+        <span class="text-[11px] font-bold bg-indigo-100 text-indigo-900 px-3 py-1 rounded-full">مینی‌اپ تعاملی</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- شبیه‌ساز ۱: تقارن -->
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+          <div class="text-xs font-black text-indigo-900 mb-2">شبیه‌ساز تقارن (انتخاب لنگر و فاصله):</div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5 text-xs">
+            <label class="font-bold text-slate-600">لنگر وسط:</label>
+            <select id="simCenter" onchange="updateSymmetryLab()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-black text-slate-900 cursor-pointer" dir="ltr">
+              <option value="20">20</option>
+              <option value="25">25</option>
+              <option value="30" selected>30</option>
+              <option value="35">35</option>
+              <option value="40">40</option>
+              <option value="50">50</option>
+              <option value="60">60</option>
+              <option value="70">70</option>
+              <option value="80">80</option>
+            </select>
+
+            <label class="font-bold text-slate-600 mr-1">فاصله:</label>
+            <select id="simDist" onchange="updateSymmetryLab()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-black text-slate-900 cursor-pointer" dir="ltr">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+          <div id="symLabOutput" class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3 text-xs leading-relaxed"></div>
+        </div>
+
+        <!-- شبیه‌ساز ۲: همسایگی -->
+        <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-2xs">
+          <div class="text-xs font-black text-emerald-900 mb-2">شبیه‌ساز همسایگی (انتخاب عدد هدف برای توان ۲):</div>
+          <div class="flex flex-wrap items-center gap-2 mb-2.5 text-xs">
+            <label class="font-bold text-slate-600">عدد همسایه:</label>
+            <select id="simNeighbor" onchange="updateNeighborLab()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 font-black text-slate-900 cursor-pointer" dir="ltr">
+              <option value="19">19² (همسایه 20)</option>
+              <option value="21">21² (همسایه 20)</option>
+              <option value="24" selected>24² (همسایه 25)</option>
+              <option value="26">26² (همسایه 25)</option>
+              <option value="29">29² (همسایه 30)</option>
+              <option value="31">31² (همسایه 30)</option>
+              <option value="34">34² (همسایه 35)</option>
+              <option value="36">36² (همسایه 35)</option>
+              <option value="41">41² (همسایه 40)</option>
+              <option value="64">64² (همسایه 65)</option>
+              <option value="66">66² (همسایه 65)</option>
+            </select>
+          </div>
+          <div id="neighborLabOutput" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-xs leading-relaxed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ۶. بخش پنجم: بانک ۱۲ تمرین برگزیده + خودآزمایی تعاملی و آزمون سرعت -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-slate-900 text-white font-black text-sm flex items-center justify-center shrink-0">۵</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black text-slate-900">بخش پنجم: بانک ۱۲ تمرین برگزیده ایستگاه ششم (با مسیر ذهنی گام‌به‌گام)</h2>
+            <p class="text-xs font-semibold text-slate-600">پوشش کامل تقارن حول رُند و ۵، همسایه بالایی، همسایه پایینی با ترفند رُند کردن ۹ و ترکیب با ایستگاه ۵</p>
+          </div>
+        </div>
+
+        <!-- نوار امتیاز زنده و دکمه ریست در حالت خودآزمایی -->
+        <div id="scoreControls" class="hidden no-print flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs font-black px-3 py-1.5 rounded-xl">
+            <span>امتیاز شما:</span>
+            <span id="scoreValue" class="text-sm text-indigo-700">0 از 12</span>
+          </div>
+          <button
+            type="button"
+            onclick="resetQuiz()"
+            class="text-xs font-extrabold px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 active:scale-[0.98] transition cursor-pointer"
+          >
+            شروع مجدد آزمون
+          </button>
+        </div>
+      </div>
+
+      <!-- بنر تبریک هنگام تکمیل هر ۱۲ سوال با امتیاز کامل -->
+      <div id="celebrationBanner" class="hidden no-print mb-4 bg-gradient-to-l from-emerald-600 to-teal-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="text-2xl">🏆</span>
+          <div>
+            <div class="font-black text-sm sm:text-base">فوق‌العاده است! امتیاز کامل ۱۲ از ۱۲ را کسب کردید!</div>
+            <div class="text-xs text-emerald-100 mt-0.5">شما بر تمام تکنیک‌های تقارن و همسایگی ایستگاه ششم مسلط شدید و آماده ایستگاه هفتم (پایانی) هستید.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- کانتینر ۱۲ تمرین -->
+      <div id="exercisesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- فوتر پوستر -->
+    <footer class="mt-6 pt-3.5 border-t border-slate-200/90 flex flex-col sm:flex-row items-center justify-between gap-1 text-[11px] text-slate-500 font-medium">
+      <span>نقشه راه محاسبه ذهنی ضرب • ایستگاه ۱ تا ۵ ✅ | ایستگاه ۶ (تقارن و همسایگی) ✅</span>
+      <span class="text-slate-800 font-bold">گام نهایی: ایستگاه هفتم (ضرب عمومی دو رقمی در دو رقمی)</span>
+    </footer>
+
+  </main>
+
+  <!-- اسکریپت‌های خالص و سبک بدون وابستگی خارجی -->
+  <script>
+    const exercisesData = [
+      {
+        id: 1,
+        tag: 'تقارن حول ۳۰',
+        tagColor: 'text-indigo-800',
+        expr: '28 × 32',
+        answer: 896,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">30</span>، فاصله <span dir="ltr" class="math-ltr font-bold">2</span> ← <span dir="ltr" class="math-ltr font-bold">30² - 2² = 900 - 4 = 896</span>.'
+      },
+      {
+        id: 2,
+        tag: 'تقارن حول ۷۰',
+        tagColor: 'text-indigo-800',
+        expr: '67 × 73',
+        answer: 4891,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">70</span>، فاصله <span dir="ltr" class="math-ltr font-bold">3</span> ← <span dir="ltr" class="math-ltr font-bold">70² - 3² = 4900 - 9 = 4891</span>.'
+      },
+      {
+        id: 3,
+        tag: 'تقارن حول ۸۰',
+        tagColor: 'text-indigo-800',
+        expr: '76 × 84',
+        answer: 6384,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">80</span>، فاصله <span dir="ltr" class="math-ltr font-bold">4</span> ← <span dir="ltr" class="math-ltr font-bold">80² - 4² = 6400 - 16 = 6384</span>.'
+      },
+      {
+        id: 4,
+        tag: 'تقارن حول ۵۰',
+        tagColor: 'text-indigo-800',
+        expr: '46 × 54',
+        answer: 2484,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">50</span>، فاصله <span dir="ltr" class="math-ltr font-bold">4</span> ← <span dir="ltr" class="math-ltr font-bold">50² - 4² = 2500 - 16 = 2484</span>.'
+      },
+      {
+        id: 5,
+        tag: 'تقارن حول ۲۵ (ترکیب با ایستگاه ۵)',
+        tagColor: 'text-emerald-800',
+        expr: '22 × 28',
+        answer: 616,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">25</span> (<span dir="ltr" class="math-ltr font-bold">25²=625</span>)، فاصله <span dir="ltr" class="math-ltr font-bold">3</span> ← <span dir="ltr" class="math-ltr font-bold">625 - 9 = 616</span>.'
+      },
+      {
+        id: 6,
+        tag: 'تقارن حول ۳۵ (ترکیب با ایستگاه ۵)',
+        tagColor: 'text-emerald-800',
+        expr: '34 × 36',
+        answer: 1224,
+        steps: 'وسط <span dir="ltr" class="math-ltr font-bold">35</span> (<span dir="ltr" class="math-ltr font-bold">35²=1225</span>)، فاصله <span dir="ltr" class="math-ltr font-bold">1</span> ← <span dir="ltr" class="math-ltr font-bold">1225 - 1 = 1224</span>.'
+      },
+      {
+        id: 7,
+        tag: 'همسایه بالایی ۲۰',
+        tagColor: 'text-emerald-800',
+        expr: '21 × 21',
+        answer: 441,
+        steps: 'لنگر <span dir="ltr" class="math-ltr font-bold">20</span> ← <span dir="ltr" class="math-ltr font-bold">20² + (20 + 21) = 400 + 41 = 441</span>.'
+      },
+      {
+        id: 8,
+        tag: 'همسایه بالایی ۴۰',
+        tagColor: 'text-emerald-800',
+        expr: '41 × 41',
+        answer: 1681,
+        steps: 'لنگر <span dir="ltr" class="math-ltr font-bold">40</span> ← <span dir="ltr" class="math-ltr font-bold">40² + (40 + 41) = 1600 + 81 = 1681</span>.'
+      },
+      {
+        id: 9,
+        tag: 'همسایه بالایی ۲۵',
+        tagColor: 'text-emerald-800',
+        expr: '26 × 26',
+        answer: 676,
+        steps: 'لنگر <span dir="ltr" class="math-ltr font-bold">25</span> ← <span dir="ltr" class="math-ltr font-bold">25² + (25 + 26) = 625 + 51 = 676</span>.'
+      },
+      {
+        id: 10,
+        tag: 'همسایه پایینی ۳۰ (ترفند رُند کردن ۵۹)',
+        tagColor: 'text-amber-900',
+        highlight: true,
+        expr: '29 × 29',
+        answer: 841,
+        steps: '<span dir="ltr" class="math-ltr font-bold">900 - (30+29) = 900 - 59</span> ← ترفند: <span dir="ltr" class="math-ltr font-bold">900 - 60 + 1 = 841</span>.'
+      },
+      {
+        id: 11,
+        tag: 'همسایه پایینی ۲۵ (ترفند رُند کردن ۴۹)',
+        tagColor: 'text-amber-900',
+        highlight: true,
+        expr: '24 × 24',
+        answer: 576,
+        steps: '<span dir="ltr" class="math-ltr font-bold">625 - (25+24) = 625 - 49</span> ← ترفند: <span dir="ltr" class="math-ltr font-bold">625 - 50 + 1 = 576</span>.'
+      },
+      {
+        id: 12,
+        tag: 'همسایه پایینی ۳۵ (ترفند رُند کردن ۶۹)',
+        tagColor: 'text-amber-900',
+        highlight: true,
+        expr: '34 × 34',
+        answer: 1156,
+        steps: '<span dir="ltr" class="math-ltr font-bold">1225 - (35+34) = 1225 - 69</span> ← ترفند: <span dir="ltr" class="math-ltr font-bold">1225 - 70 + 1 = 1156</span>.'
+      }
+    ];
+
+    let isQuizMode = false;
+
+    // تبدیل ارقام فارسی و عربی به انگلیسی برای تشخیص دقیق پاسخ
+    function normalizeDigits(str) {
+      return String(str)
+        .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .trim();
+    }
+
+    // شبیه‌ساز ۱: تقارن
+    function updateSymmetryLab() {
+      const centerEl = document.getElementById('simCenter');
+      const distEl = document.getElementById('simDist');
+      const outEl = document.getElementById('symLabOutput');
+      if (!centerEl || !distEl || !outEl) return;
+
+      const a = parseInt(centerEl.value, 10);
+      const d = parseInt(distEl.value, 10);
+      const leftNum = a - d;
+      const rightNum = a + d;
+      const aSq = a * a;
+      const dSq = d * d;
+      const result = aSq - dSq;
+
+      outEl.innerHTML = `
+        <div class="font-black text-slate-900 mb-1">
+          ضرب ساخته شده: <span dir="ltr" class="math-ltr text-indigo-800 text-sm">${leftNum} × ${rightNum}</span>
+        </div>
+        <div class="text-slate-700 space-y-0.5">
+          <div>۱. مربع لنگر وسط: <span dir="ltr" class="math-ltr font-bold">${a}² = ${aSq}</span></div>
+          <div>۲. منهای مربع فاصله: <span dir="ltr" class="math-ltr font-bold">${aSq} - ${d}² (${dSq}) = <span class="text-emerald-700 font-black text-sm">${result}</span></span></div>
+        </div>
+      `;
+    }
+
+    // شبیه‌ساز ۲: همسایگی
+    function updateNeighborLab() {
+      const nEl = document.getElementById('simNeighbor');
+      const outEl = document.getElementById('neighborLabOutput');
+      if (!nEl || !outEl) return;
+
+      const n = parseInt(nEl.value, 10);
+      // تشخیص لنگر نزدیک (مضرب ۵ یا ۱۰)
+      const isUpper = (n % 5 === 1);
+      const anchor = isUpper ? n - 1 : n + 1;
+      const anchorSq = anchor * anchor;
+      const step = anchor + n;
+      const result = n * n;
+
+      if (isUpper) {
+        outEl.innerHTML = `
+          <div class="font-black text-slate-900 mb-1">
+            <span dir="ltr" class="math-ltr text-emerald-800 text-sm">${n}²</span> (همسایه بالایی لنگر <span dir="ltr" class="math-ltr font-bold">${anchor}</span>)
+          </div>
+          <div class="text-slate-700 space-y-0.5">
+            <div>۱. مربع لنگر: <span dir="ltr" class="math-ltr font-bold">${anchor}² = ${anchorSq}</span> | پله افزایش: <span dir="ltr" class="math-ltr font-bold">${anchor} + ${n} = ${step}</span></div>
+            <div>۲. جمع نهایی: <span dir="ltr" class="math-ltr font-bold">${anchorSq} + ${step} = <span class="text-emerald-700 font-black text-sm">${result}</span></span></div>
+          </div>
+        `;
+      } else {
+        const roundedStep = step + 1;
+        outEl.innerHTML = `
+          <div class="font-black text-slate-900 mb-1">
+            <span dir="ltr" class="math-ltr text-indigo-800 text-sm">${n}²</span> (همسایه پایینی لنگر <span dir="ltr" class="math-ltr font-bold">${anchor}</span>)
+          </div>
+          <div class="text-slate-700 space-y-0.5">
+            <div>۱. مربع لنگر: <span dir="ltr" class="math-ltr font-bold">${anchor}² = ${anchorSq}</span> | پله کاهش: <span dir="ltr" class="math-ltr font-bold">${anchor} + ${n} = ${step}</span></div>
+            <div>۲. با ترفند رُند کردن ۹: <span dir="ltr" class="math-ltr font-bold">${anchorSq} - ${roundedStep} + 1 = <span class="text-emerald-700 font-black text-sm">${result}</span></span></div>
+          </div>
+        `;
+      }
+    }
+
+    function renderExercises() {
+      const grid = document.getElementById('exercisesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = exercisesData
+        .map((item) => {
+          const cardBg = item.highlight
+            ? 'bg-amber-50/65 border-amber-200'
+            : 'bg-slate-50/85 border-slate-200';
+          const ansBg = item.highlight ? 'bg-white' : 'bg-emerald-50';
+
+          return `
+            <div class="exercise-card ${cardBg} border rounded-xl p-3.5 shadow-2xs transition">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xs font-extrabold ${item.tagColor}">${item.id}. ${item.tag}</span>
+                <span dir="ltr" class="math-ltr text-sm font-black text-slate-900">
+                  ${item.expr} = <span id="ans-badge-${item.id}" class="answer-target text-emerald-700 ${ansBg} border border-emerald-200 px-2 py-0.5 rounded">${item.answer}</span>
+                </span>
+              </div>
+
+              <p id="steps-${item.id}" class="answer-target text-xs text-slate-600 leading-relaxed">
+                <strong>مسیر ذهنی:</strong> ${item.steps}
+              </p>
+
+              <!-- بخش ورودی تعاملی کاربر در حالت خودآزمایی -->
+              <div class="quiz-input-row hidden no-print mt-2.5 pt-2.5 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 flex-1">
+                  <input
+                    id="input-${item.id}"
+                    type="text"
+                    inputmode="numeric"
+                    placeholder="پاسخ..."
+                    onkeydown="if(event.key==='Enter') checkSingleAnswer(${item.id})"
+                    class="w-full max-w-[135px] text-xs font-black text-center bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500 transition"
+                    dir="ltr"
+                  />
+                  <button
+                    type="button"
+                    onclick="checkSingleAnswer(${item.id})"
+                    class="text-[11px] font-extrabold px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:scale-[0.98] transition cursor-pointer"
+                  >
+                    بررسی پاسخ
+                  </button>
+                  <button
+                    type="button"
+                    onclick="revealSingleAnswer(${item.id})"
+                    class="text-[11px] font-bold px-2 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 active:scale-[0.98] transition cursor-pointer"
+                  >
+                    نمایش پاسخ
+                  </button>
+                </div>
+                <span id="feedback-${item.id}" class="text-xs font-black"></span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function updateScore() {
+      let correctCount = 0;
+      exercisesData.forEach((item) => {
+        const inputEl = document.getElementById(`input-${item.id}`);
+        if (inputEl && inputEl.dataset.solved === 'true') {
+          correctCount++;
+        }
+      });
+
+      const scoreVal = document.getElementById('scoreValue');
+      if (scoreVal) {
+        scoreVal.textContent = `${correctCount} از ${exercisesData.length}`;
+      }
+
+      const banner = document.getElementById('celebrationBanner');
+      if (banner) {
+        if (correctCount === exercisesData.length) {
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+    }
+
+    function revealSingleAnswer(id) {
+      const ansEl = document.getElementById(`ans-badge-${id}`);
+      const stepsEl = document.getElementById(`steps-${id}`);
+      if (ansEl) ansEl.classList.remove('quiz-hidden');
+      if (stepsEl) stepsEl.classList.remove('quiz-hidden');
+    }
+
+    function checkSingleAnswer(id) {
+      const item = exercisesData.find((ex) => ex.id === id);
+      const inputEl = document.getElementById(`input-${id}`);
+      const feedbackEl = document.getElementById(`feedback-${id}`);
+      if (!item || !inputEl || !feedbackEl) return;
+
+      const userVal = parseInt(normalizeDigits(inputEl.value), 10);
+
+      if (isNaN(userVal)) {
+        feedbackEl.className = 'text-xs font-bold text-amber-700';
+        feedbackEl.textContent = 'عدد وارد کنید';
+        return;
+      }
+
+      if (userVal === item.answer) {
+        inputEl.classList.remove('border-slate-300', 'border-rose-400', 'bg-rose-50');
+        inputEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        inputEl.dataset.solved = 'true';
+        feedbackEl.className = 'text-xs font-black text-emerald-700';
+        feedbackEl.textContent = '✓ آفرین! دقیق';
+        revealSingleAnswer(id);
+      } else {
+        inputEl.classList.remove('border-slate-300', 'border-emerald-500', 'bg-emerald-50');
+        inputEl.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-900');
+        inputEl.dataset.solved = 'false';
+        feedbackEl.className = 'text-xs font-black text-rose-600';
+        feedbackEl.textContent = '✕ دوباره تلاش کن';
+      }
+
+      updateScore();
+    }
+
+    function resetQuiz() {
+      exercisesData.forEach((item) => {
+        const inputEl = document.getElementById(`input-${item.id}`);
+        const feedbackEl = document.getElementById(`feedback-${item.id}`);
+        const ansEl = document.getElementById(`ans-badge-${item.id}`);
+        const stepsEl = document.getElementById(`steps-${item.id}`);
+
+        if (inputEl) {
+          inputEl.value = '';
+          inputEl.dataset.solved = 'false';
+          inputEl.className = 'w-full max-w-[135px] text-xs font-black text-center bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-indigo-500 transition';
+        }
+        if (feedbackEl) {
+          feedbackEl.textContent = '';
+        }
+        if (isQuizMode) {
+          if (ansEl) ansEl.classList.add('quiz-hidden');
+          if (stepsEl) stepsEl.classList.add('quiz-hidden');
+        }
+      });
+      updateScore();
+    }
+
+    function toggleQuizMode() {
+      isQuizMode = !isQuizMode;
+      const targets = document.querySelectorAll('.answer-target');
+      const inputRows = document.querySelectorAll('.quiz-input-row');
+      const scoreControls = document.getElementById('scoreControls');
+      const btnText = document.getElementById('toggleQuizText');
+      const btnEl = document.getElementById('toggleQuizBtn');
+
+      targets.forEach((el) => {
+        if (isQuizMode) {
+          el.classList.add('quiz-hidden');
+        } else {
+          el.classList.remove('quiz-hidden');
+        }
+      });
+
+      inputRows.forEach((row) => {
+        if (isQuizMode) {
+          row.classList.remove('hidden');
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (scoreControls) {
+        if (isQuizMode) {
+          scoreControls.classList.remove('hidden');
+          scoreControls.classList.add('flex');
+        } else {
+          scoreControls.classList.add('hidden');
+          scoreControls.classList.remove('flex');
+        }
+      }
+
+      if (btnText && btnEl) {
+        if (isQuizMode) {
+          btnText.textContent = 'نمایش پاسخ‌ها و راه‌حل‌ها';
+          btnEl.classList.remove('bg-amber-50', 'border-amber-300', 'text-amber-950');
+          btnEl.classList.add('bg-emerald-600', 'border-emerald-600', 'text-white');
+        } else {
+          btnText.textContent = 'حالت خودآزمایی (مخفی کردن پاسخ‌ها)';
+          btnEl.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+          btnEl.classList.remove('bg-emerald-600', 'border-emerald-600', 'text-white');
+        }
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderExercises();
+      updateSymmetryLab();
+      updateNeighborLab();
+    });
+  </script>
+
+</body>
+</html>
