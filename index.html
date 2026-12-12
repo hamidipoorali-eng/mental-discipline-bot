@@ -422,6 +422,41 @@
         .lang-guide-reader .guide-frame-wrap { background: var(--bg-color); }
         .lang-guide-reader-bar { flex-shrink: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--card-bg); border-top: 1px solid var(--border); }
         .lang-guide-direct { display: block; width: 100%; max-width: 700px; margin: 0 auto; text-align: center; }
+        .lang-network-menu-button { width: 100%; max-width: 400px; border: 1.5px solid var(--blue); background: rgba(52, 152, 219, 0.1); color: var(--text-color); border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: var(--shadow); }
+        .lang-network-menu-button:active, .lang-network-card:active { transform: scale(0.985); }
+        .lang-network-title { font-weight: 900; color: var(--blue); }
+        .lang-network-sub { font-size: 0.78rem; opacity: 0.75; margin-top: 3px; }
+        .lang-network-stats { width: 100%; max-width: 400px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+        .lang-network-stat { padding: 10px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); text-align: center; box-shadow: var(--shadow); }
+        .lang-network-stat strong { display: block; color: var(--blue); font-size: 1.12rem; }
+        .lang-network-stat span { display: block; margin-top: 3px; font-size: 0.72rem; opacity: 0.78; }
+        .lang-network-list, .lang-network-phrase-list { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 10px; }
+        .lang-network-card { width: 100%; padding: 14px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card-bg); color: var(--text-color); text-align: right; cursor: pointer; box-shadow: var(--shadow); font: inherit; }
+        .lang-network-card-en { direction: ltr; text-align: right; color: var(--blue); font-size: 0.88rem; font-weight: 800; }
+        .lang-network-card-fa { margin-top: 3px; font-weight: 900; }
+        .lang-network-card-description { margin-top: 6px; font-size: 0.8rem; opacity: 0.78; line-height: 1.6; }
+        .lang-network-card-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 9px; font-size: 0.75rem; opacity: 0.75; }
+        .lang-network-message { width: 100%; max-width: 400px; padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); text-align: center; line-height: 1.7; }
+        .lang-network-retry { margin-top: 10px; padding: 8px 14px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+        .lang-network-detail-description, .lang-network-audio-notice { width: 100%; max-width: 400px; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); font-size: 0.82rem; line-height: 1.65; }
+        .lang-network-audio-notice { border-color: var(--gold); color: var(--text-color); }
+        .lang-network-mode-switch { display: flex; gap: 8px; width: 100%; max-width: 400px; }
+        .lang-network-mode-switch .lang-mode-btn { min-height: 48px; }
+        .lang-network-controls { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 400px; }
+        .lang-network-chain-button { width: 100%; padding: 9px 12px; border: 0; border-radius: 10px; background: var(--purple); color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+        .lang-network-chain-status { width: 100%; max-width: 400px; padding: 8px; border-radius: 9px; background: rgba(155, 89, 182, 0.12); color: var(--purple); text-align: center; font-size: 0.8rem; }
+        .lang-network-phrase { width: 100%; padding: 13px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--shadow); }
+        .lang-network-phrase.playing { border-color: var(--blue); box-shadow: 0 0 14px rgba(52, 152, 219, 0.3); }
+        .lang-network-phrase-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 10px; margin-bottom: 8px; font-size: 0.74rem; opacity: 0.76; }
+        .lang-network-phrase-en { margin: 8px 0; color: var(--text-color); font-size: 1rem; font-weight: 800; line-height: 1.6; overflow-wrap: anywhere; }
+        .lang-network-phrase-meaning { margin: 8px 0; padding: 9px; border-radius: 9px; background: var(--bg-color); line-height: 1.65; }
+        .lang-network-phrase-note { margin: 8px 0; padding: 8px 10px; border-right: 3px solid var(--purple); border-radius: 8px; background: rgba(155, 89, 182, 0.08); font-size: 0.8rem; line-height: 1.65; }
+        .lang-network-phrase-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+        .lang-network-phrase-actions button { min-height: 36px; padding: 6px 10px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font: inherit; font-size: 0.78rem; font-weight: 800; cursor: pointer; }
+        .lang-network-phrase-actions .lang-shadow-btn { background: var(--purple); }
+        .lang-network-phrase-actions .lang-network-reveal { background: var(--btn-bg); color: var(--text-color); border: 1px solid var(--border); }
+        .lang-network-phrase-actions .lang-network-audio-missing { background: transparent; color: var(--error); border: 1px solid var(--border); cursor: default; }
+        .lang-network-phrase .lang-shadow-status[hidden] { display: none !important; }
         /* =====================================================================
            [MODULE: LANGUAGE DEPARTMENT - 36-DAY SYSTEM] END
            ===================================================================== */
@@ -606,6 +641,13 @@
                 </div>
                 <div style="font-size:1.35rem;">📓</div>
             </button>
+            <button class="lang-network-menu-button" onclick="openEnglishNetworks()" type="button">
+                <div style="text-align:right;">
+                    <div class="lang-network-title">شبکه زبانی</div>
+                    <div class="lang-network-sub">یادگیری عبارت‌ها بر پایه ارتباط معنایی</div>
+                </div>
+                <div style="font-size:1.35rem;">🕸️</div>
+            </button>
             <div class="lang-day-grid" id="langScheduleGrid"></div>
         </div>
     </div>
@@ -634,6 +676,41 @@
         </div>
         <div class="lang-guide-reader-bar">
             <a id="langGuideDirectLink" class="btn outline-btn lang-guide-direct" href="#" target="_blank" rel="noopener noreferrer">اگر جزوه در این صفحه نمایش داده نشد، آن را مستقیم باز کنید</a>
+        </div>
+    </div>
+
+    <!-- کتابخانه مستقل شبکه‌های زبانی -->
+    <div id="screen-lang-networks" class="screen">
+        <div class="header">
+            <button onclick="nav('screen-lang-menu')" aria-label="بازگشت به منوی زبان">➔</button>
+            <div class="header-title">شبکه زبانی</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="container">
+            <div id="langNetworkStats" class="lang-network-stats"></div>
+            <div id="langNetworkList" class="lang-network-list"></div>
+        </div>
+    </div>
+
+    <!-- صفحه عبارت‌های یک شبکه زبانی -->
+    <div id="screen-lang-network-detail" class="screen">
+        <div class="header">
+            <button onclick="openEnglishNetworks()" aria-label="بازگشت به شبکه‌های زبانی">➔</button>
+            <div class="header-title" id="langNetworkDetailTitle">شبکه زبانی</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="container">
+            <div class="lang-network-detail-description" id="langNetworkDetailDescription"></div>
+            <div class="lang-network-audio-notice" id="langNetworkAudioNotice" hidden></div>
+            <div class="lang-network-mode-switch">
+                <button class="lang-mode-btn" id="langNetworkModeNormal" type="button" aria-pressed="false" onclick="setLangDisplayMode('normal')"><span>Normal Mode</span><small>مطالعه عادی</small></button>
+                <button class="lang-mode-btn" id="langNetworkModeListening" type="button" aria-pressed="false" onclick="setLangDisplayMode('listening')"><span>Listening Mode</span><small>حالت شنیداری</small></button>
+            </div>
+            <div class="lang-network-controls">
+                <button class="lang-network-chain-button" id="btnNetworkChain" type="button" onclick="toggleLangChain('network')" hidden>▶ پخش عبارت‌های صوت‌دار</button>
+                <div class="lang-network-chain-status" id="langNetworkChainStatus" role="status" hidden></div>
+            </div>
+            <div id="langNetworkPhraseList" class="lang-network-phrase-list"></div>
         </div>
     </div>
 
@@ -2588,6 +2665,10 @@ ${x} - ${nextTen} = ${x-nextTen}
         let activeLangDayObj = null;
         let activeReviewTopic = 'همه';
         let englishGuideCache = null;
+        let englishNetworkCache = null;
+        let activeEnglishNetworkId = null;
+        let activeEnglishNetworkPhrases = [];
+        let activeEnglishNetworkPeppaDataAvailable = true;
         let langDisplayMode = 'normal';
 
         function ensureLangState() {
@@ -2638,9 +2719,380 @@ ${x} - ${nextTen} = ${x-nextTen}
         }
 
         function openEnglishNotebook() {
+            activeEnglishNetworkId = null;
+            activeEnglishNetworkPhrases = [];
             playClick();
             nav('screen-lang-notebook');
             renderEnglishGuideLibrary();
+        }
+
+        function validateEnglishNetworks(networks) {
+            if (!Array.isArray(networks)) throw new Error('The networks field must be an array.');
+            const networkIds = new Set();
+            const phraseIds = new Set();
+            networks.forEach(network => {
+                if (!network || typeof network.id !== 'string' || !network.id.trim() ||
+                    typeof network.title_en !== 'string' || typeof network.title_fa !== 'string' ||
+                    typeof network.description_fa !== 'string' || !Array.isArray(network.phrases)) {
+                    throw new Error('A network is missing required fields.');
+                }
+                if (networkIds.has(network.id)) throw new Error(`Duplicate network id: ${network.id}`);
+                networkIds.add(network.id);
+                network.phrases.forEach(phrase => {
+                    if (!phrase || typeof phrase.id !== 'string' || !phrase.id.trim() ||
+                        typeof phrase.text_en !== 'string' || typeof phrase.meaning_fa !== 'string' ||
+                        !Number.isInteger(phrase.week) || phrase.week < 1 ||
+                        !['story_dialogue', 'learning_exercise'].includes(phrase.source_type)) {
+                        throw new Error(`A phrase in ${network.id} is missing required fields.`);
+                    }
+                    if (phraseIds.has(phrase.id)) throw new Error(`Duplicate phrase id: ${phrase.id}`);
+                    phraseIds.add(phrase.id);
+                });
+            });
+        }
+
+        async function loadEnglishNetworks() {
+            if (englishNetworkCache !== null) return englishNetworkCache;
+            try {
+                const res = await fetch('english_networks/index.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                validateEnglishNetworks(data.networks);
+                englishNetworkCache = data.networks;
+                return englishNetworkCache;
+            } catch (error) {
+                console.error('Unable to load english_networks/index.json:', error);
+                return null;
+            }
+        }
+
+        function formatEnglishNetworkNumber(value) {
+            return String(value).replace(/\d/g, digit => '۰۱۲۳۴۵۶۷۸۹'[digit]);
+        }
+
+        function createEnglishNetworkMessage(message, retry) {
+            const box = document.createElement('div');
+            box.className = 'lang-network-message';
+            const text = document.createElement('div');
+            text.textContent = message;
+            box.appendChild(text);
+            if (retry) {
+                const button = document.createElement('button');
+                button.className = 'lang-network-retry';
+                button.type = 'button';
+                button.textContent = 'بارگذاری دوباره';
+                button.onclick = retry;
+                box.appendChild(button);
+            }
+            return box;
+        }
+
+        function openEnglishNetworks() {
+            activeEnglishNetworkId = null;
+            activeEnglishNetworkPhrases = [];
+            langChainList = [];
+            langChainIdx = 0;
+            playClick();
+            nav('screen-lang-networks');
+            const list = document.getElementById('langNetworkList');
+            if (list) {
+                list.textContent = 'در حال بارگذاری شبکه‌ها...';
+            }
+            renderEnglishNetworkLibrary();
+        }
+
+        async function renderEnglishNetworkLibrary() {
+            const list = document.getElementById('langNetworkList');
+            const stats = document.getElementById('langNetworkStats');
+            if (!list || !stats) return;
+
+            const networks = await loadEnglishNetworks();
+            stats.textContent = '';
+            list.textContent = '';
+            if (!networks) {
+                list.appendChild(createEnglishNetworkMessage(
+                    'بارگذاری شبکه زبانی انجام نشد. اتصال را بررسی و دوباره تلاش کنید.',
+                    () => {
+                        englishNetworkCache = null;
+                        renderEnglishNetworkLibrary();
+                    }
+                ));
+                return;
+            }
+
+            const phrases = networks.flatMap(network => network.phrases);
+            const weeks = [...new Set(phrases.map(phrase => phrase.week))].sort((a, b) => a - b);
+            [
+                [networks.length, 'شبکه'],
+                [phrases.length, 'عبارت'],
+                [weeks.length, 'هفته پوشش‌داده‌شده']
+            ].forEach(([value, label]) => {
+                const stat = document.createElement('div');
+                stat.className = 'lang-network-stat';
+                const number = document.createElement('strong');
+                number.textContent = formatEnglishNetworkNumber(value);
+                const caption = document.createElement('span');
+                caption.textContent = label;
+                stat.append(number, caption);
+                stats.appendChild(stat);
+            });
+
+            if (!networks.length) {
+                list.appendChild(createEnglishNetworkMessage('هنوز شبکه‌ای ثبت نشده است.'));
+                return;
+            }
+
+            networks.forEach(network => {
+                const card = document.createElement('button');
+                card.className = 'lang-network-card';
+                card.type = 'button';
+                card.onclick = () => openEnglishNetwork(network.id);
+
+                const titleEn = document.createElement('div');
+                titleEn.className = 'lang-network-card-en';
+                titleEn.textContent = `${network.number ? `Network ${network.number} · ` : ''}${network.title_en}`;
+                const titleFa = document.createElement('div');
+                titleFa.className = 'lang-network-card-fa';
+                titleFa.textContent = network.title_fa;
+                const description = document.createElement('div');
+                description.className = 'lang-network-card-description';
+                description.textContent = network.description_fa;
+                const meta = document.createElement('div');
+                meta.className = 'lang-network-card-meta';
+                const networkWeeks = [...new Set(network.phrases.map(phrase => phrase.week))].sort((a, b) => a - b);
+                meta.textContent = `${formatEnglishNetworkNumber(network.phrases.length)} عبارت · هفته ${networkWeeks.map(formatEnglishNetworkNumber).join('، ')}`;
+                card.append(titleEn, titleFa, description, meta);
+                list.appendChild(card);
+            });
+        }
+
+        function normalizeEnglishNetworkText(text) {
+            return String(text).normalize('NFKC').toLowerCase()
+                .replace(/[’‘]/g, "'")
+                .replace(/[^a-z0-9]+/g, '');
+        }
+
+        function findEnglishNetworkAudio(phrase, peppaData) {
+            if (phrase.source_type !== 'story_dialogue' || phrase.episode_id === undefined || !phrase.audio) return null;
+            const episode = peppaData && Array.isArray(peppaData.episodes)
+                ? peppaData.episodes.find(item => String(item.id) === String(phrase.episode_id))
+                : null;
+            if (!episode || !Array.isArray(episode.clips)) return null;
+            const expectedAudio = String(phrase.audio).replace(/^audio\//, '');
+            const clip = episode.clips.find(item =>
+                normalizeEnglishNetworkText(item.text) === normalizeEnglishNetworkText(phrase.text_en) &&
+                item.audio === expectedAudio
+            );
+            return clip ? clip.audio : null;
+        }
+
+        async function openEnglishNetwork(networkId) {
+            playClick();
+            langStopAllAudio();
+            langChainList = [];
+            langChainIdx = 0;
+            activeEnglishNetworkId = networkId;
+            activeEnglishNetworkPhrases = [];
+            activeEnglishNetworkPeppaDataAvailable = false;
+            nav('screen-lang-network-detail');
+
+            const title = document.getElementById('langNetworkDetailTitle');
+            const description = document.getElementById('langNetworkDetailDescription');
+            const phraseList = document.getElementById('langNetworkPhraseList');
+            const notice = document.getElementById('langNetworkAudioNotice');
+            const chainButton = document.getElementById('btnNetworkChain');
+            if (title) title.textContent = 'شبکه زبانی';
+            if (description) description.textContent = 'در حال بارگذاری عبارت‌ها...';
+            if (phraseList) phraseList.textContent = '';
+            if (notice) { notice.hidden = true; notice.textContent = ''; }
+            if (chainButton) chainButton.hidden = true;
+
+            const [networks, peppaData] = await Promise.all([loadEnglishNetworks(), loadPeppaDb()]);
+            const screen = document.getElementById('screen-lang-network-detail');
+            if (activeEnglishNetworkId !== networkId || !screen || !screen.classList.contains('active')) return;
+            if (!networks) {
+                if (description) description.textContent = 'اطلاعات شبکه بارگذاری نشد.';
+                if (phraseList) phraseList.appendChild(createEnglishNetworkMessage(
+                    'بارگذاری شبکه زبانی انجام نشد. به فهرست برگردید و دوباره تلاش کنید.',
+                    () => openEnglishNetwork(networkId)
+                ));
+                return;
+            }
+
+            const network = networks.find(item => item.id === networkId);
+            if (!network) {
+                if (description) description.textContent = 'این شبکه در فهرست پیدا نشد.';
+                return;
+            }
+
+            activeEnglishNetworkPhrases = network.phrases.map((phrase, index) => ({
+                ...phrase,
+                _domId: `lang-network-phrase-${index}`,
+                _audioFile: findEnglishNetworkAudio(phrase, peppaData)
+            }));
+            activeEnglishNetworkPeppaDataAvailable = Boolean(peppaData);
+            langChainList = activeEnglishNetworkPhrases
+                .filter(phrase => phrase._audioFile)
+                .map(phrase => ({ ...phrase, audio: phrase._audioFile }));
+            langChainIdx = 0;
+            renderEnglishNetworkDetail(network);
+        }
+
+        function renderEnglishNetworkDetail(network) {
+            const title = document.getElementById('langNetworkDetailTitle');
+            const description = document.getElementById('langNetworkDetailDescription');
+            const notice = document.getElementById('langNetworkAudioNotice');
+            const phraseList = document.getElementById('langNetworkPhraseList');
+            const chainButton = document.getElementById('btnNetworkChain');
+            if (!title || !description || !notice || !phraseList || !chainButton) return;
+            if (!network) {
+                network = englishNetworkCache
+                    ? englishNetworkCache.find(item => item.id === activeEnglishNetworkId)
+                    : null;
+            }
+            if (!network) return;
+
+            title.textContent = network.title_fa;
+            description.textContent = network.description_fa;
+            const invalidAudioCount = activeEnglishNetworkPhrases.filter(phrase =>
+                phrase.source_type === 'story_dialogue' &&
+                (phrase.audio || phrase.episode_id !== undefined) &&
+                !phrase._audioFile
+            ).length;
+            if (!activeEnglishNetworkPeppaDataAvailable && activeEnglishNetworkPhrases.some(phrase => phrase.audio)) {
+                notice.textContent = 'منبع دیالوگ‌ها در دسترس نیست؛ عبارت‌ها قابل مطالعه‌اند، اما پخش صوت فعلاً ارائه نمی‌شود.';
+                notice.hidden = false;
+            } else if (invalidAudioCount) {
+                notice.textContent = 'برای برخی دیالوگ‌ها مرجع صوت معتبر پیدا نشد؛ دکمه پخش آن‌ها نمایش داده نمی‌شود.';
+                notice.hidden = false;
+            } else {
+                notice.textContent = '';
+                notice.hidden = true;
+            }
+
+            chainButton.hidden = !langChainList.length;
+            updateLangDisplayModeControls();
+            updateLangChainButtons();
+            phraseList.textContent = '';
+            activeEnglishNetworkPhrases.forEach(phrase => {
+                phraseList.appendChild(createEnglishNetworkPhraseCard(phrase));
+            });
+            updateLangShadowUi();
+        }
+
+        function createEnglishNetworkPhraseCard(phrase) {
+            const card = document.createElement('article');
+            card.className = 'lang-network-phrase';
+            card.id = phrase._domId;
+
+            const meta = document.createElement('div');
+            meta.className = 'lang-network-phrase-meta';
+            const week = document.createElement('span');
+            week.textContent = `هفته ${formatEnglishNetworkNumber(phrase.week)}`;
+            const source = document.createElement('span');
+            const isStory = phrase.source_type === 'story_dialogue';
+            source.textContent = isStory
+                ? `دیالوگ داستان${phrase.episode_id !== undefined ? ` · قسمت ${formatEnglishNetworkNumber(phrase.episode_id)}` : ''}`
+                : 'تمرین آموزشی';
+            meta.append(week, source);
+
+            const english = document.createElement('p');
+            english.className = 'lang-network-phrase-en';
+            english.dir = 'ltr';
+            english.textContent = phrase.text_en;
+            english.hidden = langDisplayMode === 'listening';
+
+            const meaning = document.createElement('div');
+            meaning.className = 'lang-network-phrase-meaning';
+            meaning.textContent = phrase.meaning_fa;
+            meaning.hidden = true;
+
+            const note = document.createElement('div');
+            note.className = 'lang-network-phrase-note';
+            note.textContent = phrase.note_fa || '';
+            note.hidden = langDisplayMode === 'listening' || !phrase.note_fa;
+
+            const actions = document.createElement('div');
+            actions.className = 'lang-network-phrase-actions';
+            if (langDisplayMode === 'listening') {
+                const reveal = document.createElement('button');
+                reveal.className = 'lang-network-reveal';
+                reveal.type = 'button';
+                reveal.textContent = 'نمایش متن انگلیسی';
+                reveal.setAttribute('aria-expanded', 'false');
+                reveal.onclick = () => toggleEnglishNetworkPhrase(phrase._domId);
+                actions.appendChild(reveal);
+            }
+
+            const meaningButton = document.createElement('button');
+            meaningButton.className = 'lang-network-reveal lang-network-meaning-toggle';
+            meaningButton.type = 'button';
+            meaningButton.textContent = 'نمایش معنی فارسی';
+            meaningButton.hidden = langDisplayMode === 'listening';
+            meaningButton.onclick = () => toggleEnglishNetworkMeaning(phrase._domId);
+            actions.appendChild(meaningButton);
+
+            if (phrase._audioFile) {
+                const playButton = document.createElement('button');
+                playButton.type = 'button';
+                playButton.textContent = '▶ پخش';
+                playButton.onclick = () => playSingleLangClip(phrase._domId, phrase._audioFile);
+                const shadowButton = document.createElement('button');
+                shadowButton.className = 'lang-shadow-btn';
+                shadowButton.id = `${phrase._domId}-shadow-btn`;
+                shadowButton.type = 'button';
+                shadowButton.textContent = '▶ Smart Shadowing';
+                shadowButton.onclick = () => toggleLangShadowing(phrase._domId, phrase._audioFile);
+                actions.append(playButton, shadowButton);
+            } else if (isStory && (phrase.audio || phrase.episode_id !== undefined)) {
+                const missing = document.createElement('span');
+                missing.className = 'lang-network-audio-missing';
+                missing.textContent = 'صوت معتبر در دسترس نیست';
+                actions.appendChild(missing);
+            }
+
+            card.append(meta, english, meaning);
+            if (phrase.note_fa) card.appendChild(note);
+            const status = document.createElement('div');
+            status.className = 'lang-shadow-status';
+            status.id = `${phrase._domId}-shadow-status`;
+            status.setAttribute('role', 'status');
+            status.setAttribute('aria-live', 'polite');
+            status.hidden = true;
+            card.append(actions, status);
+            return card;
+        }
+
+        function toggleEnglishNetworkPhrase(domId) {
+            const card = document.getElementById(domId);
+            if (!card) return;
+            const english = card.querySelector('.lang-network-phrase-en');
+            const reveal = card.querySelector('.lang-network-reveal');
+            const meaning = card.querySelector('.lang-network-phrase-meaning');
+            const note = card.querySelector('.lang-network-phrase-note');
+            const meaningButton = card.querySelector('.lang-network-meaning-toggle');
+            if (!english || !reveal || !meaning) return;
+
+            const showEnglish = english.hidden;
+            english.hidden = !showEnglish;
+            meaning.hidden = true;
+            if (note) note.hidden = !showEnglish;
+            if (meaningButton) {
+                meaningButton.hidden = !showEnglish;
+                meaningButton.textContent = 'نمایش معنی فارسی';
+            }
+            reveal.textContent = showEnglish ? 'پنهان کردن متن انگلیسی' : 'نمایش متن انگلیسی';
+            reveal.setAttribute('aria-expanded', String(showEnglish));
+        }
+
+        function toggleEnglishNetworkMeaning(domId) {
+            const card = document.getElementById(domId);
+            if (!card) return;
+            const meaning = card.querySelector('.lang-network-phrase-meaning');
+            const button = card.querySelector('.lang-network-meaning-toggle');
+            if (!meaning || !button) return;
+            meaning.hidden = !meaning.hidden;
+            button.textContent = meaning.hidden ? 'نمایش معنی فارسی' : 'پنهان کردن معنی فارسی';
         }
 
         async function renderEnglishGuideLibrary() {
@@ -2775,12 +3227,14 @@ ${x} - ${nextTen} = ${x-nextTen}
             langSingleClipId = null;
             const fullEl = document.getElementById('langFullAudio');
             if (fullEl) { try { fullEl.pause(); } catch (e) {} }
-            document.querySelectorAll('.lang-clip-card.playing').forEach(el => el.classList.remove('playing'));
+            document.querySelectorAll('.lang-clip-card.playing, .lang-network-phrase.playing').forEach(el => el.classList.remove('playing'));
             updateLangChainButtons();
             const lStatus = document.getElementById('lessonChainStatus');
             const rStatus = document.getElementById('reviewChainStatus');
+            const nStatus = document.getElementById('langNetworkChainStatus');
             if (lStatus) lStatus.style.display = 'none';
             if (rStatus) rStatus.style.display = 'none';
+            if (nStatus) { nStatus.hidden = true; nStatus.textContent = ''; }
             updateLangShadowUi();
         }
 
@@ -2917,7 +3371,7 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function playLangShadowRepetition(run) {
             if (langShadowRun !== run) return;
-            document.querySelectorAll('.lang-clip-card.playing').forEach(el => el.classList.remove('playing'));
+            document.querySelectorAll('.lang-clip-card.playing, .lang-network-phrase.playing').forEach(el => el.classList.remove('playing'));
             const card = document.getElementById(run.clipId);
             if (card) card.classList.add('playing');
 
@@ -2985,7 +3439,9 @@ ${x} - ${nextTen} = ${x-nextTen}
                 ['langLessonModeNormal', 'normal'],
                 ['langLessonModeListening', 'listening'],
                 ['langReviewModeNormal', 'normal'],
-                ['langReviewModeListening', 'listening']
+                ['langReviewModeListening', 'listening'],
+                ['langNetworkModeNormal', 'normal'],
+                ['langNetworkModeListening', 'listening']
             ];
             controls.forEach(([id, mode]) => {
                 const button = document.getElementById(id);
@@ -3001,8 +3457,11 @@ ${x} - ${nextTen} = ${x-nextTen}
             langDisplayMode = mode;
             updateLangDisplayModeControls();
 
-            if (!activeLangDayObj) return;
-            if (activeLangDayObj.type === 'lesson') {
+            if (activeEnglishNetworkId) {
+                renderEnglishNetworkDetail();
+            } else if (!activeLangDayObj) {
+                return;
+            } else if (activeLangDayObj.type === 'lesson') {
                 renderLangClipCards('langLessonClips', langChainList, false);
             } else {
                 renderLangReviewContent(activeLangDayObj);
@@ -3022,6 +3481,8 @@ ${x} - ${nextTen} = ${x-nextTen}
         async function openLangDay(item) {
             playClick();
             langStopAllAudio();
+            activeEnglishNetworkId = null;
+            activeEnglishNetworkPhrases = [];
             activeLangDayObj = item;
             updateLangDisplayModeControls();
             updateLangShadowSettingsControls();
@@ -3297,6 +3758,15 @@ ${x} - ${nextTen} = ${x-nextTen}
                 b2.textContent = (langChainRunning && langChainMode === 'review') ? '⏹ توقف پخش زنجیره‌ای' : '▶ پخش زنجیره‌ای (سایه‌خوانی)';
                 b2.style.background = (langChainRunning && langChainMode === 'review') ? 'var(--error)' : 'var(--purple)';
             }
+            const networkButton = document.getElementById('btnNetworkChain');
+            if (networkButton) {
+                networkButton.textContent = (langChainRunning && langChainMode === 'network')
+                    ? '⏹ توقف پخش زنجیره‌ای'
+                    : '▶ پخش عبارت‌های صوت‌دار';
+                networkButton.style.background = (langChainRunning && langChainMode === 'network')
+                    ? 'var(--error)'
+                    : 'var(--purple)';
+            }
         }
 
         function toggleLangChain(mode) {
@@ -3320,16 +3790,20 @@ ${x} - ${nextTen} = ${x-nextTen}
                 langStopAllAudio();
                 return;
             }
-            document.querySelectorAll('.lang-clip-card.playing').forEach(el => el.classList.remove('playing'));
+            document.querySelectorAll('.lang-clip-card.playing, .lang-network-phrase.playing').forEach(el => el.classList.remove('playing'));
             const item = langChainList[langChainIdx];
             const card = document.getElementById(item._domId);
-            const statusEl = document.getElementById(langChainMode === 'lesson' ? 'lessonChainStatus' : 'reviewChainStatus');
+            const statusId = langChainMode === 'lesson'
+                ? 'lessonChainStatus'
+                : (langChainMode === 'network' ? 'langNetworkChainStatus' : 'reviewChainStatus');
+            const statusEl = document.getElementById(statusId);
 
             if (card) {
                 card.classList.add('playing');
                 card.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }
             if (statusEl) {
+                statusEl.hidden = false;
                 statusEl.style.display = 'block';
                 statusEl.textContent = `پخش جمله ${langChainIdx + 1} از ${langChainList.length}...`;
             }

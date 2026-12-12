@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "networks": [
+    {
+      "id": "network_001",
+      "number": "001",
+      "title_en": "Asking for Permission",
+      "title_fa": "درخواست اجازه",
+      "description_fa": "الگوی مودبانه برای درخواست اجازه و ساختن نمونه‌های تازه.",
+      "phrases": [
+        {
+          "id": "network_001_phrase_001",
+          "text_en": "Can we go out to play?",
+          "meaning_fa": "می‌توانیم برویم بیرون بازی کنیم؟",
+          "week": 1,
+          "source_type": "story_dialogue",
+          "episode_id": 1,
+          "audio": "ep1_01.mp3",
+          "note_fa": "بعد از go out to فعل می‌آید؛ اما در go for a walk، واژه walk اسم است."
+        },
+        {
+          "id": "network_001_phrase_002",
+          "text_en": "Can we go out to eat?",
+          "meaning_fa": "می‌توانیم برویم بیرون غذا بخوریم؟",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_001_phrase_003",
+          "text_en": "Can we go out to swim?",
+          "meaning_fa": "می‌توانیم برویم بیرون شنا کنیم؟",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_001_phrase_004",
+          "text_en": "Can we go for a walk?",
+          "meaning_fa": "می‌توانیم برویم قدم بزنیم؟",
+          "week": 1,
+          "source_type": "learning_exercise",
+          "note_fa": "در این عبارت، walk اسم است؛ با الگوی go out to + فعل تفاوت دارد."
+        }
+      ]
+    },
+    {
+      "id": "network_002",
+      "number": "002",
+      "title_en": "Checking a Situation",
+      "title_fa": "بررسی یک وضعیت",
+      "description_fa": "ساختار I must check if ... برای بررسی وضعیت یا ایمنی.",
+      "phrases": [
+        {
+          "id": "network_002_phrase_001",
+          "text_en": "I must check if it’s safe for you.",
+          "meaning_fa": "باید بررسی کنم که آیا برایت بی‌خطر است یا نه.",
+          "week": 1,
+          "source_type": "story_dialogue",
+          "episode_id": 1,
+          "audio": "ep1_06.mp3",
+          "note_fa": "در این الگو if یعنی «آیا»؛ افزودن or not برای رساندن معنی «یا نه» اختیاری است."
+        },
+        {
+          "id": "network_002_phrase_002",
+          "text_en": "I must check if the water is hot.",
+          "meaning_fa": "باید بررسی کنم که آیا آب گرم است یا نه.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_002_phrase_003",
+          "text_en": "I must check if the food is ready.",
+          "meaning_fa": "باید بررسی کنم که آیا غذا آماده است یا نه.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_002_phrase_004",
+          "text_en": "I must check if the room is cold.",
+          "meaning_fa": "باید بررسی کنم که آیا اتاق سرد است یا نه.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_002_phrase_005",
+          "text_en": "I must check if the window is open.",
+          "meaning_fa": "باید بررسی کنم که آیا پنجره باز است یا نه.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        }
+      ]
+    },
+    {
+      "id": "network_003",
+      "number": "003",
+      "title_en": "Guess What",
+      "title_fa": "حدس بزن چی",
+      "description_fa": "عبارت Guess what را به خاطر بسپار و با تغییر فعل، جمله‌های تازه بساز.",
+      "phrases": [
+        {
+          "id": "network_003_phrase_001",
+          "text_en": "Guess what we’ve been doing?",
+          "meaning_fa": "حدس بزن داشتیم چه کار می‌کردیم؟",
+          "week": 1,
+          "source_type": "story_dialogue",
+          "episode_id": 1,
+          "audio": "ep1_09.mp3",
+          "note_fa": "بخش Guess what I’ve را یکجا به یاد بیاور؛ در نمونه‌ها فقط فعل پایانی عوض می‌شود."
+        },
+        {
+          "id": "network_003_phrase_002",
+          "text_en": "Guess what I’ve found!",
+          "meaning_fa": "حدس بزن چی پیدا کردم!",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_003_phrase_003",
+          "text_en": "Guess what I’ve bought!",
+          "meaning_fa": "حدس بزن چی خریدم!",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_003_phrase_004",
+          "text_en": "Guess what I’ve seen!",
+          "meaning_fa": "حدس بزن چی دیدم!",
+          "week": 1,
+          "source_type": "learning_exercise"
+        }
+      ]
+    },
+    {
+      "id": "network_004",
+      "number": "004",
+      "title_en": "Listen & Hear",
+      "title_fa": "گوش دادن و شنیدن",
+      "description_fa": "تفاوت گوش دادن به یک صدا با شنیدن و دریافت کردن آن.",
+      "phrases": [
+        {
+          "id": "network_004_phrase_001",
+          "text_en": "I’m listening to music.",
+          "meaning_fa": "دارم به موسیقی گوش می‌دهم.",
+          "week": 1,
+          "source_type": "learning_exercise",
+          "note_fa": "Listen to یعنی «گوش دادن به»؛ hear یعنی «شنیدن»."
+        },
+        {
+          "id": "network_004_phrase_002",
+          "text_en": "I listened to music.",
+          "meaning_fa": "به موسیقی گوش دادم.",
+          "week": 1,
+          "source_type": "learning_exercise",
+          "note_fa": "پس از listened، حرف اضافه to را بیاور."
+        },
+        {
+          "id": "network_004_phrase_003",
+          "text_en": "Yes, I heard the word.",
+          "meaning_fa": "بله، کلمه را شنیدم.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        },
+        {
+          "id": "network_004_phrase_004",
+          "text_en": "I didn’t hear the word.",
+          "meaning_fa": "کلمه را نشنیدم.",
+          "week": 1,
+          "source_type": "learning_exercise",
+          "note_fa": "hear و here هم‌صدا هستند، اما معنی متفاوتی دارند."
+        },
+        {
+          "id": "network_004_phrase_005",
+          "text_en": "I listened to the dialogue but didn’t hear the word.",
+          "meaning_fa": "به دیالوگ گوش دادم، اما کلمه را نشنیدم.",
+          "week": 1,
+          "source_type": "learning_exercise"
+        }
+      ]
+    }
+  ]
+}
