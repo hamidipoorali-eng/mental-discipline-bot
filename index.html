@@ -353,6 +353,11 @@
         .lang-speed-bar { display: flex; gap: 8px; width: 100%; max-width: 400px; background: var(--card-bg); padding: 8px; border-radius: 12px; border: 1px solid var(--border); }
         .lang-spd-btn { flex: 1; padding: 7px 6px; border-radius: 9px; border: 1px solid var(--border); background: transparent; color: var(--text-color); font-size: 0.85rem; font-weight: bold; cursor: pointer; }
         .lang-spd-btn.active { background: var(--blue); color: white; border-color: var(--blue); }
+        .lang-mode-switch { display: flex; gap: 8px; width: 100%; max-width: 400px; }
+        .lang-mode-btn { flex: 1; min-width: 0; padding: 9px 6px; border: 1px solid var(--border); border-radius: 11px; background: var(--card-bg); color: var(--text-color); cursor: pointer; }
+        .lang-mode-btn span { display: block; font-size: 0.83rem; font-weight: 900; }
+        .lang-mode-btn small { display: block; margin-top: 2px; font-size: 0.72rem; opacity: 0.75; }
+        .lang-mode-btn.active { border-color: var(--blue); background: rgba(52, 152, 219, 0.12); color: var(--blue); }
 
         .lang-clip-card { background: var(--card-bg); width: 100%; max-width: 400px; padding: 15px; border-radius: 16px; border: 1.5px solid var(--border); box-shadow: var(--shadow); transition: all 0.25s; }
         .lang-clip-card.playing { border-color: var(--blue); box-shadow: 0 0 16px rgba(52,152,219,0.35); background: rgba(52,152,219,0.06); }
@@ -364,6 +369,11 @@
         .lang-reveal-btn { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--blue); background: rgba(52,152,219,0.08); color: var(--blue); font-size: 0.85rem; font-weight: bold; cursor: pointer; text-align: center; }
         .lang-hidden-box { display: none; margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--bg-color); border: 1px solid var(--border); }
         .lang-hidden-box.open { display: block; }
+        .lang-listening-reveal[hidden], .lang-listening-panel[hidden] { display: none !important; }
+        .lang-listening-panel { margin-top: 9px; padding: 11px; border-radius: 11px; background: var(--bg-color); border: 1px solid var(--border); }
+        .lang-listening-panel .lang-en-text, .lang-listening-panel .lang-fa-text { margin-bottom: 0; }
+        .lang-listening-detail-btn { margin-top: 9px; }
+        .lang-listening-extra { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.84rem; line-height: 1.7; }
         .lang-en-text { font-size: 1.05rem; font-weight: bold; direction: ltr; text-align: left; line-height: 1.55; margin-bottom: 6px; color: var(--text-color); }
         .lang-fa-text { font-size: 0.9rem; font-weight: bold; color: var(--success); margin-bottom: 8px; line-height: 1.6; }
         .lang-note-row { font-size: 0.84rem; line-height: 1.7; margin-bottom: 5px; }
@@ -625,6 +635,10 @@
                 <button class="lang-spd-btn active" id="langSpd100" onclick="setLangSpeed(1.0)">متوسط (1x)</button>
                 <button class="lang-spd-btn" id="langSpd125" onclick="setLangSpeed(1.25)">تند (1.25x)</button>
             </div>
+            <div class="lang-mode-switch" role="group" aria-label="حالت نمایش دیالوگ‌ها">
+                <button class="lang-mode-btn active" id="langLessonModeNormal" type="button" aria-pressed="true" onclick="setLangDisplayMode('normal')"><span>Normal Mode</span><small>مطالعه عادی</small></button>
+                <button class="lang-mode-btn" id="langLessonModeListening" type="button" aria-pressed="false" onclick="setLangDisplayMode('listening')"><span>Listening Mode</span><small>حالت شنیداری</small></button>
+            </div>
 
             <div class="phase-card" style="border-color: var(--blue);">
                 <div class="phase-title" style="color: var(--blue); margin-bottom: 4px;" id="langEpTitle">صوت کامل قسمت</div>
@@ -656,6 +670,10 @@
                 <button class="lang-spd-btn" id="langRevSpd075" onclick="setLangSpeed(0.75)">کند (0.75x)</button>
                 <button class="lang-spd-btn active" id="langRevSpd100" onclick="setLangSpeed(1.0)">متوسط (1x)</button>
                 <button class="lang-spd-btn" id="langRevSpd125" onclick="setLangSpeed(1.25)">تند (1.25x)</button>
+            </div>
+            <div class="lang-mode-switch" role="group" aria-label="حالت نمایش دیالوگ‌ها">
+                <button class="lang-mode-btn active" id="langReviewModeNormal" type="button" aria-pressed="true" onclick="setLangDisplayMode('normal')"><span>Normal Mode</span><small>مطالعه عادی</small></button>
+                <button class="lang-mode-btn" id="langReviewModeListening" type="button" aria-pressed="false" onclick="setLangDisplayMode('listening')"><span>Listening Mode</span><small>حالت شنیداری</small></button>
             </div>
 
             <div style="width:100%; max-width:400px; display:flex; gap:10px;">
@@ -2508,6 +2526,7 @@ ${x} - ${nextTen} = ${x-nextTen}
         let peppaDbCache = null;
         let langSpeed = 1.0;
         let langClipAudio = null;
+        let langSingleClipId = null;
         let langChainRunning = false;
         let langChainTimer = null;
         let langChainList = [];
@@ -2516,6 +2535,7 @@ ${x} - ${nextTen} = ${x-nextTen}
         let activeLangDayObj = null;
         let activeReviewTopic = 'همه';
         let englishGuideCache = null;
+        let langDisplayMode = 'normal';
 
         function ensureLangState() {
             if (!db.lang36) {
@@ -2697,6 +2717,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                 } catch (e) {}
                 langClipAudio = null;
             }
+            langSingleClipId = null;
             const fullEl = document.getElementById('langFullAudio');
             if (fullEl) { try { fullEl.pause(); } catch (e) {} }
             document.querySelectorAll('.lang-clip-card.playing').forEach(el => el.classList.remove('playing'));
@@ -2723,10 +2744,49 @@ ${x} - ${nextTen} = ${x-nextTen}
             });
         }
 
+        function updateLangDisplayModeControls() {
+            const controls = [
+                ['langLessonModeNormal', 'normal'],
+                ['langLessonModeListening', 'listening'],
+                ['langReviewModeNormal', 'normal'],
+                ['langReviewModeListening', 'listening']
+            ];
+            controls.forEach(([id, mode]) => {
+                const button = document.getElementById(id);
+                if (!button) return;
+                const active = langDisplayMode === mode;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+            });
+        }
+
+        function setLangDisplayMode(mode) {
+            if (mode !== 'normal' && mode !== 'listening') return;
+            langDisplayMode = mode;
+            updateLangDisplayModeControls();
+
+            if (!activeLangDayObj) return;
+            if (activeLangDayObj.type === 'lesson') {
+                renderLangClipCards('langLessonClips', langChainList, false);
+            } else {
+                renderLangReviewContent(activeLangDayObj);
+            }
+
+            if (langChainRunning && langChainList[langChainIdx]) {
+                const playingCard = document.getElementById(langChainList[langChainIdx]._domId);
+                if (playingCard) playingCard.classList.add('playing');
+            }
+            if (langSingleClipId) {
+                const playingCard = document.getElementById(langSingleClipId);
+                if (playingCard) playingCard.classList.add('playing');
+            }
+        }
+
         async function openLangDay(item) {
             playClick();
             langStopAllAudio();
             activeLangDayObj = item;
+            updateLangDisplayModeControls();
             const data = await loadPeppaDb();
             if (!data) {
                 showPopup("خطا", "فایل <b>peppa_db.json</b> در مخزن گیت‌هاب یافت نشد.");
@@ -2845,29 +2905,104 @@ ${x} - ${nextTen} = ${x-nextTen}
 
             const epBadge = showEpBadge ? `قسمت ${clip._ep} • ` : '';
             const speaker = clip.speaker || '';
-            const patternBadge = clip.pattern ? `<span style="font-size:0.75rem; padding:2px 8px; border-radius:6px; background:rgba(155,89,182,0.15); color:var(--purple); font-weight:bold; direction:ltr;">${clip.pattern}</span>` : '';
+            const isListening = langDisplayMode === 'listening';
+            const patternBadge = !isListening && clip.pattern ? `<span style="font-size:0.75rem; padding:2px 8px; border-radius:6px; background:rgba(155,89,182,0.15); color:var(--purple); font-weight:bold; direction:ltr;">${clip.pattern}</span>` : '';
 
             const boxId = `${clip._domId}-box`;
             const btnId = `${clip._domId}-btn`;
+            const extraDetails = [
+                clip.speaker ? `<div><b>گوینده:</b> ${escapeHtml(clip.speaker)}</div>` : '',
+                clip.pattern ? `<div><b>الگوی زبانی:</b> <span dir="ltr">${escapeHtml(clip.pattern)}</span></div>` : '',
+                clip.topic ? `<div><b>موضوع:</b> ${escapeHtml(clip.topic)}</div>` : '',
+                clip.context_tag ? `<div><b>بافت:</b> ${escapeHtml(clip.context_tag)}</div>` : '',
+                clip.shadowing ? `<div class="lang-note-row"><span class="lang-note-lbl">تلفظ پیوسته:</span> ${escapeHtml(clip.shadowing)}</div>` : '',
+                clip.phonetic_note ? `<div class="lang-note-row"><span class="lang-note-lbl">نکته آوایی:</span> ${escapeHtml(clip.phonetic_note)}</div>` : '',
+                clip.parenting_example ? `<div class="lang-parent-box"><div style="font-weight:bold; color:var(--success); font-size:0.8rem;">کاربرد در خانه</div><div class="lang-parent-en">${escapeHtml(clip.parenting_example)}</div></div>` : ''
+            ].filter(Boolean).join('');
+
+            const contentControls = isListening
+                ? `
+                    <button class="lang-reveal-btn lang-listening-reveal" id="${clip._domId}-en-btn" type="button" aria-expanded="false" onclick="toggleLangListeningText('${clip._domId}')">نمایش متن انگلیسی</button>
+                    <div class="lang-listening-panel" id="${clip._domId}-en-panel" hidden>
+                        <div class="lang-en-text">${clip.text || ''}</div>
+                    </div>
+                    ${clip.fa_meaning ? `
+                        <div class="lang-listening-reveal" id="${clip._domId}-fa-wrap" hidden>
+                            <button class="lang-reveal-btn lang-listening-detail-btn" id="${clip._domId}-fa-btn" type="button" aria-expanded="false" onclick="toggleLangListeningTranslation('${clip._domId}')">نمایش ترجمه فارسی</button>
+                            <div class="lang-listening-panel" id="${clip._domId}-fa-panel" hidden><div class="lang-fa-text">${clip.fa_meaning}</div></div>
+                        </div>
+                    ` : ''}
+                    ${extraDetails ? `
+                        <div class="lang-listening-reveal" id="${clip._domId}-extra-wrap" hidden>
+                            <button class="lang-reveal-btn lang-listening-detail-btn" id="${clip._domId}-extra-btn" type="button" aria-expanded="false" onclick="toggleLangListeningExtra('${clip._domId}')">نمایش نکات و اطلاعات جمله</button>
+                            <div class="lang-listening-panel lang-listening-extra" id="${clip._domId}-extra-panel" hidden>${extraDetails}</div>
+                        </div>
+                    ` : ''}
+                `
+                : `
+                    <button class="lang-reveal-btn" id="${btnId}" onclick="toggleLangHiddenBox('${boxId}', '${btnId}')">نمایش متن، تلفظ و نکات ▾</button>
+                    <div class="lang-hidden-box" id="${boxId}">
+                        <div class="lang-en-text">${clip.text || ''}</div>
+                        ${clip.fa_meaning ? `<div class="lang-fa-text">${clip.fa_meaning}</div>` : ''}
+                        ${clip.shadowing ? `<div class="lang-note-row"><span class="lang-note-lbl">تلفظ پیوسته:</span> ${clip.shadowing}</div>` : ''}
+                        ${clip.phonetic_note ? `<div class="lang-note-row"><span class="lang-note-lbl">نکته آوایی:</span> ${clip.phonetic_note}</div>` : ''}
+                        ${clip.parenting_example ? `<div class="lang-parent-box"><div style="font-weight:bold; color:var(--success); font-size:0.8rem;">کاربرد در خانه</div><div class="lang-parent-en">${clip.parenting_example}</div></div>` : ''}
+                    </div>
+                `;
 
             card.innerHTML = `
                 <div class="lang-clip-top">
-                    <div class="lang-clip-meta">${epBadge}${speaker}</div>
+                    <div class="lang-clip-meta">${epBadge}${isListening ? '' : speaker}</div>
                     <div style="display:flex; align-items:center; gap:6px;">
                         ${patternBadge}
                         <button class="lang-play-btn" onclick="playSingleLangClip('${clip._domId}', '${clip.audio || ''}')">▶ پخش</button>
                     </div>
                 </div>
-                <button class="lang-reveal-btn" id="${btnId}" onclick="toggleLangHiddenBox('${boxId}', '${btnId}')">نمایش متن، تلفظ و نکات ▾</button>
-                <div class="lang-hidden-box" id="${boxId}">
-                    <div class="lang-en-text">${clip.text || ''}</div>
-                    ${clip.fa_meaning ? `<div class="lang-fa-text">${clip.fa_meaning}</div>` : ''}
-                    ${clip.shadowing ? `<div class="lang-note-row"><span class="lang-note-lbl">تلفظ پیوسته:</span> ${clip.shadowing}</div>` : ''}
-                    ${clip.phonetic_note ? `<div class="lang-note-row"><span class="lang-note-lbl">نکته آوایی:</span> ${clip.phonetic_note}</div>` : ''}
-                    ${clip.parenting_example ? `<div class="lang-parent-box"><div style="font-weight:bold; color:var(--success); font-size:0.8rem;">کاربرد در خانه</div><div class="lang-parent-en">${clip.parenting_example}</div></div>` : ''}
-                </div>
+                ${contentControls}
             `;
             return card;
+        }
+
+        function toggleLangListeningText(domId) {
+            const panel = document.getElementById(`${domId}-en-panel`);
+            const button = document.getElementById(`${domId}-en-btn`);
+            if (!panel || !button) return;
+            const showText = panel.hidden;
+            panel.hidden = !showText;
+            button.setAttribute('aria-expanded', String(showText));
+            button.textContent = showText ? 'مخفی کردن متن انگلیسی' : 'نمایش متن انگلیسی';
+
+            [`${domId}-fa-wrap`, `${domId}-extra-wrap`].forEach(id => {
+                const wrapper = document.getElementById(id);
+                if (wrapper) wrapper.hidden = !showText;
+            });
+            if (!showText) {
+                toggleLangListeningDetail(domId, 'fa', false);
+                toggleLangListeningDetail(domId, 'extra', false);
+            }
+        }
+
+        function toggleLangListeningTranslation(domId) {
+            const panel = document.getElementById(`${domId}-fa-panel`);
+            if (!panel) return;
+            toggleLangListeningDetail(domId, 'fa', panel.hidden);
+        }
+
+        function toggleLangListeningExtra(domId) {
+            const panel = document.getElementById(`${domId}-extra-panel`);
+            if (!panel) return;
+            toggleLangListeningDetail(domId, 'extra', panel.hidden);
+        }
+
+        function toggleLangListeningDetail(domId, detail, show) {
+            const panel = document.getElementById(`${domId}-${detail}-panel`);
+            const button = document.getElementById(`${domId}-${detail}-btn`);
+            if (!panel || !button) return;
+            panel.hidden = !show;
+            button.setAttribute('aria-expanded', String(show));
+            button.textContent = detail === 'fa'
+                ? (show ? 'مخفی کردن ترجمه فارسی' : 'نمایش ترجمه فارسی')
+                : (show ? 'مخفی کردن نکات و اطلاعات جمله' : 'نمایش نکات و اطلاعات جمله');
         }
 
         function toggleLangHiddenBox(boxId, btnId) {
@@ -2886,14 +3021,29 @@ ${x} - ${nextTen} = ${x-nextTen}
             if (card) card.classList.add('playing');
 
             const src = audioFile.startsWith('audio/') ? audioFile : `audio/${audioFile}`;
-            langClipAudio = new Audio(src);
-            langClipAudio.playbackRate = langSpeed;
-            langClipAudio.onended = () => { if (card) card.classList.remove('playing'); };
-            langClipAudio.onerror = () => {
-                if (card) card.classList.remove('playing');
+            const audio = new Audio(src);
+            langClipAudio = audio;
+            langSingleClipId = domId;
+            audio.playbackRate = langSpeed;
+            audio.onended = () => {
+                if (langClipAudio !== audio) return;
+                if (langSingleClipId === domId) langSingleClipId = null;
+                const currentCard = document.getElementById(domId);
+                if (currentCard) currentCard.classList.remove('playing');
+            };
+            audio.onerror = () => {
+                if (langClipAudio !== audio) return;
+                if (langSingleClipId === domId) langSingleClipId = null;
+                const currentCard = document.getElementById(domId);
+                if (currentCard) currentCard.classList.remove('playing');
                 showPopup("خطا", `فایل صوتی <b>${src}</b> در پوشه audio یافت نشد.`);
             };
-            langClipAudio.play().catch(() => { if (card) card.classList.remove('playing'); });
+            audio.play().catch(() => {
+                if (langClipAudio !== audio) return;
+                langSingleClipId = null;
+                const currentCard = document.getElementById(domId);
+                if (currentCard) currentCard.classList.remove('playing');
+            });
         }
 
         function updateLangChainButtons() {
