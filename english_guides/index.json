@@ -1,0 +1,16 @@
+{
+  "guides": [
+    {
+      "number": "001",
+      "week": "01",
+      "english_title": "Muddy Puddles",
+      "persian_title": "جزوه مرور هفته اول",
+      "date": "۱۰ تا ۱۲ دسامبر ۲۰۲۶",
+      "sessions": 3,
+      "dialogues": 12,
+      "pages": 9,
+      "pdf": "week_001.pdf",
+      "sort_date": "2026-12-10"
+    }
+  ]
+}

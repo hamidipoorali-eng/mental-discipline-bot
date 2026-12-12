@@ -376,6 +376,27 @@
         .lang-topic-chip { flex: 0 0 auto; padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-color); font-size: 0.83rem; font-weight: bold; cursor: pointer; }
         .lang-topic-chip.active { background: var(--purple); color: white; border-color: var(--purple); }
         .lang-topic-header { width: 100%; max-width: 400px; background: rgba(155, 89, 182, 0.14); border: 1px solid rgba(155, 89, 182, 0.35); color: var(--purple); padding: 10px 14px; border-radius: 12px; font-weight: bold; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; }
+        .lang-notebook-button { width: 100%; max-width: 400px; border: 1.5px solid var(--purple); background: rgba(155, 89, 182, 0.12); color: var(--text-color); border-radius: 14px; padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; box-shadow: var(--shadow); }
+        .lang-notebook-button:active { transform: scale(0.98); }
+        .lang-notebook-title { font-weight: 900; color: var(--purple); }
+        .lang-notebook-sub { font-size: 0.78rem; opacity: 0.75; margin-top: 3px; }
+        .lang-notebook-list { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 12px; }
+        .lang-guide-card { width: 100%; background: var(--card-bg); border: 1.5px solid var(--border); border-radius: 16px; padding: 15px; text-align: right; cursor: pointer; box-shadow: var(--shadow); }
+        .lang-guide-card:active { transform: scale(0.985); }
+        .lang-guide-card.latest { border-color: var(--purple); background: rgba(155, 89, 182, 0.08); }
+        .lang-guide-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+        .lang-guide-week { flex: 0 0 auto; min-width: 54px; height: 54px; border-radius: 12px; background: var(--purple); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; }
+        .lang-guide-week small { font-size: 0.66rem; opacity: 0.82; }
+        .lang-guide-info { flex: 1; min-width: 0; }
+        .lang-guide-title { font-size: 1rem; font-weight: 900; color: var(--text-color); line-height: 1.45; }
+        .lang-guide-en { direction: ltr; text-align: right; font-size: 0.82rem; opacity: 0.72; margin-top: 2px; }
+        .lang-guide-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 0.78rem; opacity: 0.78; }
+        .lang-guide-open { margin-top: 12px; width: 100%; padding: 9px 12px; border: none; border-radius: 10px; background: var(--purple); color: #fff; font-family: 'Vazirmatn', sans-serif; font-size: 0.88rem; font-weight: bold; cursor: pointer; }
+        .lang-guide-empty { width: 100%; max-width: 400px; padding: 24px 16px; text-align: center; opacity: 0.75; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; }
+        .lang-guide-reader { overflow: hidden; }
+        .lang-guide-reader .guide-frame-wrap { background: var(--bg-color); }
+        .lang-guide-reader-bar { flex-shrink: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--card-bg); border-top: 1px solid var(--border); }
+        .lang-guide-direct { display: block; width: 100%; max-width: 700px; margin: 0 auto; text-align: center; }
         /* =====================================================================
            [MODULE: LANGUAGE DEPARTMENT - 36-DAY SYSTEM] END
            ===================================================================== */
@@ -553,7 +574,41 @@
             <div style="width:45px"></div>
         </div>
         <div class="container">
+            <button class="lang-notebook-button" onclick="openEnglishNotebook()" type="button">
+                <div style="text-align:right;">
+                    <div class="lang-notebook-title">جزوه‌های هفتگی</div>
+                    <div class="lang-notebook-sub">کتابخانه مستقل مرورهای چاپی و دیداری</div>
+                </div>
+                <div style="font-size:1.35rem;">📓</div>
+            </button>
             <div class="lang-day-grid" id="langScheduleGrid"></div>
+        </div>
+    </div>
+
+    <!-- صفحه کتابخانه جزوه‌های هفتگی زبان -->
+    <div id="screen-lang-notebook" class="screen">
+        <div class="header">
+            <button onclick="nav('screen-lang-menu')" aria-label="بازگشت به بخش زبان">➔</button>
+            <div class="header-title">جزوه‌های هفتگی</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="container">
+            <div id="langGuideList" class="lang-notebook-list"></div>
+        </div>
+    </div>
+
+    <!-- صفحه مطالعه PDF جزوه هفتگی -->
+    <div id="screen-lang-guide-reader" class="screen lang-guide-reader">
+        <div class="header">
+            <button onclick="nav('screen-lang-notebook')" aria-label="بازگشت به کتابخانه جزوه‌ها">➔</button>
+            <div class="header-title" id="langGuideReaderTitle">جزوه هفتگی</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="guide-frame-wrap">
+            <iframe id="langGuideFrame" class="guide-frame" title="جزوه هفتگی زبان انگلیسی" scrolling="yes"></iframe>
+        </div>
+        <div class="lang-guide-reader-bar">
+            <a id="langGuideDirectLink" class="btn outline-btn lang-guide-direct" href="#" target="_blank" rel="noopener noreferrer">اگر جزوه در این صفحه نمایش داده نشد، آن را مستقیم باز کنید</a>
         </div>
     </div>
 
@@ -2460,6 +2515,7 @@ ${x} - ${nextTen} = ${x-nextTen}
         let langChainMode = 'lesson';
         let activeLangDayObj = null;
         let activeReviewTopic = 'همه';
+        let englishGuideCache = null;
 
         function ensureLangState() {
             if (!db.lang36) {
@@ -2491,6 +2547,100 @@ ${x} - ${nextTen} = ${x-nextTen}
             ensureLangState();
             renderLangSchedule();
             loadPeppaDb().then(() => renderLangSchedule());
+            loadEnglishGuides();
+        }
+
+        async function loadEnglishGuides() {
+            if (englishGuideCache) return englishGuideCache;
+            try {
+                const res = await fetch('english_guides/index.json');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                englishGuideCache = Array.isArray(data.guides) ? data.guides : [];
+            } catch (e) {
+                englishGuideCache = null;
+            }
+            return englishGuideCache;
+        }
+
+        function openEnglishNotebook() {
+            playClick();
+            nav('screen-lang-notebook');
+            renderEnglishGuideLibrary();
+        }
+
+        async function renderEnglishGuideLibrary() {
+            const list = document.getElementById('langGuideList');
+            if (!list) return;
+
+            if (!englishGuideCache) {
+                await loadEnglishGuides();
+            }
+
+            if (!englishGuideCache || !englishGuideCache.length) {
+                list.innerHTML = '<div class="lang-guide-empty">فهرست جزوه‌ها در دسترس نیست.<br>لطفاً دوباره بارگذاری کنید.</div>';
+                return;
+            }
+
+            const guides = [...englishGuideCache].sort((a, b) => {
+                const dateDiff = String(b.sort_date || '').localeCompare(String(a.sort_date || ''));
+                if (dateDiff) return dateDiff;
+                return String(b.number || '').localeCompare(String(a.number || ''), undefined, { numeric: true });
+            });
+
+            list.innerHTML = '';
+            guides.forEach((guide, index) => {
+                const card = document.createElement('article');
+                card.className = 'lang-guide-card' + (index === 0 ? ' latest' : '');
+                card.tabIndex = 0;
+                card.setAttribute('role', 'button');
+                card.setAttribute('aria-label', `باز کردن ${guide.persian_title || 'جزوه هفتگی'}`);
+
+                const openGuide = () => openEnglishGuide(guide);
+                card.onclick = openGuide;
+                card.onkeydown = event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        openGuide();
+                    }
+                };
+
+                card.innerHTML = `
+                    <div class="lang-guide-card-top">
+                        <div class="lang-guide-info">
+                            ${index === 0 ? '<div style="font-size:0.72rem;color:var(--purple);font-weight:bold;margin-bottom:4px;">جدیدترین جزوه</div>' : ''}
+                            <div class="lang-guide-title">${escapeHtml(guide.persian_title || 'جزوه هفتگی')}</div>
+                            <div class="lang-guide-en">${escapeHtml(guide.english_title || '')}</div>
+                        </div>
+                        <div class="lang-guide-week"><span>${escapeHtml(guide.week || '--')}</span><small>هفته</small></div>
+                    </div>
+                    <div class="lang-guide-meta">
+                        <span>شماره: ${escapeHtml(guide.number || '--')}</span>
+                        <span>${escapeHtml(guide.date || '')}</span>
+                        <span>${escapeHtml(String(guide.sessions || 0))} جلسه</span>
+                        <span>${escapeHtml(String(guide.dialogues || 0))} دیالوگ</span>
+                        <span>${escapeHtml(String(guide.pages || 0))} صفحه</span>
+                    </div>
+                    <button class="lang-guide-open" type="button">مطالعه جزوه PDF</button>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function openEnglishGuide(guide) {
+            playClick();
+            if (!guide || !guide.pdf) {
+                showPopup('خطا', 'فایل PDF این جزوه در فهرست ثبت نشده است.');
+                return;
+            }
+
+            const pdfUrl = `english_guides/${String(guide.pdf).replace(/^english_guides\//, '')}`;
+            document.getElementById('langGuideReaderTitle').textContent =
+                `${guide.persian_title || 'جزوه هفتگی'} • هفته ${guide.week || '--'}`;
+            document.getElementById('langGuideFrame').src = pdfUrl;
+            const directLink = document.getElementById('langGuideDirectLink');
+            directLink.href = pdfUrl;
+            nav('screen-lang-guide-reader');
         }
 
         function renderLangSchedule() {
