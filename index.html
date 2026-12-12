@@ -358,13 +358,28 @@
         .lang-mode-btn span { display: block; font-size: 0.83rem; font-weight: 900; }
         .lang-mode-btn small { display: block; margin-top: 2px; font-size: 0.72rem; opacity: 0.75; }
         .lang-mode-btn.active { border-color: var(--blue); background: rgba(52, 152, 219, 0.12); color: var(--blue); }
+        .lang-shadow-panel { width: 100%; max-width: 400px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); box-shadow: var(--shadow); }
+        .lang-shadow-heading { display: flex; flex-direction: column; gap: 2px; margin-bottom: 9px; }
+        .lang-shadow-heading strong { color: var(--purple); font-size: 0.95rem; }
+        .lang-shadow-heading span { font-size: 0.76rem; opacity: 0.75; }
+        .lang-shadow-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
+        .lang-shadow-control { display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: bold; }
+        .lang-shadow-control select { width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-color); color: var(--text-color); font-family: inherit; font-size: 0.82rem; }
+        .lang-shadow-auto { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: bold; }
+        .lang-shadow-auto input { accent-color: var(--purple); width: 17px; height: 17px; }
+        .lang-shadow-stop { grid-column: 1 / -1; width: 100%; padding: 8px 10px; border: 0; border-radius: 9px; background: var(--error); color: #fff; font-family: inherit; font-size: 0.84rem; font-weight: bold; cursor: pointer; }
+        .lang-shadow-stop:disabled { opacity: 0.4; cursor: not-allowed; }
 
         .lang-clip-card { background: var(--card-bg); width: 100%; max-width: 400px; padding: 15px; border-radius: 16px; border: 1.5px solid var(--border); box-shadow: var(--shadow); transition: all 0.25s; }
         .lang-clip-card.playing { border-color: var(--blue); box-shadow: 0 0 16px rgba(52,152,219,0.35); background: rgba(52,152,219,0.06); }
         .lang-clip-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
         .lang-clip-meta { font-size: 0.8rem; opacity: 0.8; font-weight: bold; }
-        .lang-play-btn { background: var(--blue); color: white; border: none; border-radius: 10px; padding: 6px 14px; font-size: 0.88rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+        .lang-clip-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; }
+        .lang-play-btn { background: var(--blue); color: white; border: none; border-radius: 10px; padding: 6px 12px; font-size: 0.86rem; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
         .lang-play-btn:active { transform: scale(0.95); }
+        .lang-shadow-btn { background: var(--purple); color: white; border: none; border-radius: 10px; padding: 6px 9px; font-size: 0.78rem; font-weight: bold; cursor: pointer; }
+        .lang-shadow-status { margin-top: 8px; padding: 7px 10px; border-radius: 9px; background: rgba(155, 89, 182, 0.12); color: var(--purple); text-align: center; font-size: 0.82rem; font-weight: bold; }
+        .lang-shadow-status[hidden] { display: none !important; }
 
         .lang-reveal-btn { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--blue); background: rgba(52,152,219,0.08); color: var(--blue); font-size: 0.85rem; font-weight: bold; cursor: pointer; text-align: center; }
         .lang-hidden-box { display: none; margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--bg-color); border: 1px solid var(--border); }
@@ -639,11 +654,28 @@
                 <button class="lang-mode-btn active" id="langLessonModeNormal" type="button" aria-pressed="true" onclick="setLangDisplayMode('normal')"><span>Normal Mode</span><small>مطالعه عادی</small></button>
                 <button class="lang-mode-btn" id="langLessonModeListening" type="button" aria-pressed="false" onclick="setLangDisplayMode('listening')"><span>Listening Mode</span><small>حالت شنیداری</small></button>
             </div>
+            <div class="lang-shadow-panel">
+                <div class="lang-shadow-heading"><strong>Smart Shadowing</strong><span>اختیاری • برای شروع، دکمه سایه‌خوانی هر دیالوگ را بزنید.</span></div>
+                <div class="lang-shadow-settings">
+                    <label class="lang-shadow-control">تعداد تکرار
+                        <select id="langShadowRepeatLesson" onchange="updateLangShadowSetting('repeatCount', this.value)">
+                            <option value="1">۱ بار</option><option value="2">۲ بار</option><option value="3" selected>۳ بار</option><option value="5">۵ بار</option>
+                        </select>
+                    </label>
+                    <label class="lang-shadow-control">فاصله بین تکرارها
+                        <select id="langShadowPauseLesson" onchange="updateLangShadowSetting('pauseMode', this.value)">
+                            <option value="smart" selected>مکث هوشمند</option><option value="fixed3">۳ ثانیه</option><option value="fixed5">۵ ثانیه</option>
+                        </select>
+                    </label>
+                    <label class="lang-shadow-auto"><input id="langShadowAutoLesson" type="checkbox" onchange="updateLangShadowSetting('autoAdvance', this.checked)"> پس از پایان، رفتن خودکار به دیالوگ بعدی</label>
+                    <button class="lang-shadow-stop" id="langShadowStopLesson" type="button" onclick="stopLangShadowing()" disabled>توقف فوری Smart Shadowing</button>
+                </div>
+            </div>
 
             <div class="phase-card" style="border-color: var(--blue);">
                 <div class="phase-title" style="color: var(--blue); margin-bottom: 4px;" id="langEpTitle">صوت کامل قسمت</div>
                 <div class="phase-desc" style="margin-bottom: 8px;" id="langEpSub">ابتدا به کل داستان گوش دهید.</div>
-                <audio id="langFullAudio" controls style="width:100%; outline:none; border-radius:8px;"></audio>
+                <audio id="langFullAudio" controls onplay="stopLangShadowing()" style="width:100%; outline:none; border-radius:8px;"></audio>
             </div>
 
             <div style="width:100%; max-width:400px; display:flex; justify-content:space-between; align-items:center;">
@@ -674,6 +706,23 @@
             <div class="lang-mode-switch" role="group" aria-label="حالت نمایش دیالوگ‌ها">
                 <button class="lang-mode-btn active" id="langReviewModeNormal" type="button" aria-pressed="true" onclick="setLangDisplayMode('normal')"><span>Normal Mode</span><small>مطالعه عادی</small></button>
                 <button class="lang-mode-btn" id="langReviewModeListening" type="button" aria-pressed="false" onclick="setLangDisplayMode('listening')"><span>Listening Mode</span><small>حالت شنیداری</small></button>
+            </div>
+            <div class="lang-shadow-panel">
+                <div class="lang-shadow-heading"><strong>Smart Shadowing</strong><span>اختیاری • برای شروع، دکمه سایه‌خوانی هر دیالوگ را بزنید.</span></div>
+                <div class="lang-shadow-settings">
+                    <label class="lang-shadow-control">تعداد تکرار
+                        <select id="langShadowRepeatReview" onchange="updateLangShadowSetting('repeatCount', this.value)">
+                            <option value="1">۱ بار</option><option value="2">۲ بار</option><option value="3" selected>۳ بار</option><option value="5">۵ بار</option>
+                        </select>
+                    </label>
+                    <label class="lang-shadow-control">فاصله بین تکرارها
+                        <select id="langShadowPauseReview" onchange="updateLangShadowSetting('pauseMode', this.value)">
+                            <option value="smart" selected>مکث هوشمند</option><option value="fixed3">۳ ثانیه</option><option value="fixed5">۵ ثانیه</option>
+                        </select>
+                    </label>
+                    <label class="lang-shadow-auto"><input id="langShadowAutoReview" type="checkbox" onchange="updateLangShadowSetting('autoAdvance', this.checked)"> پس از پایان، رفتن خودکار به دیالوگ بعدی</label>
+                    <button class="lang-shadow-stop" id="langShadowStopReview" type="button" onclick="stopLangShadowing()" disabled>توقف فوری Smart Shadowing</button>
+                </div>
             </div>
 
             <div style="width:100%; max-width:400px; display:flex; gap:10px;">
@@ -2532,6 +2581,10 @@ ${x} - ${nextTen} = ${x-nextTen}
         let langChainList = [];
         let langChainIdx = 0;
         let langChainMode = 'lesson';
+        let langShadowTimer = null;
+        let langShadowRun = null;
+        let langShadowStage = '';
+        const langShadowSettings = { repeatCount: 3, pauseMode: 'smart', autoAdvance: false };
         let activeLangDayObj = null;
         let activeReviewTopic = 'همه';
         let englishGuideCache = null;
@@ -2565,6 +2618,7 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function langInit() {
             ensureLangState();
+            updateLangShadowSettingsControls();
             renderLangSchedule();
             loadPeppaDb().then(() => renderLangSchedule());
             loadEnglishGuides();
@@ -2708,6 +2762,7 @@ ${x} - ${nextTen} = ${x-nextTen}
         function langStopAllAudio() {
             langChainRunning = false;
             if (langChainTimer) { clearTimeout(langChainTimer); langChainTimer = null; }
+            cancelLangShadowCycle(false);
             if (langClipAudio) {
                 try {
                     langClipAudio.onended = null;
@@ -2726,6 +2781,27 @@ ${x} - ${nextTen} = ${x-nextTen}
             const rStatus = document.getElementById('reviewChainStatus');
             if (lStatus) lStatus.style.display = 'none';
             if (rStatus) rStatus.style.display = 'none';
+            updateLangShadowUi();
+        }
+
+        function cancelLangShadowCycle(updateUi = true) {
+            const run = langShadowRun;
+            if (langShadowTimer !== null) { clearTimeout(langShadowTimer); langShadowTimer = null; }
+            langShadowRun = null;
+            langShadowStage = '';
+            if (run && langClipAudio === run.audio) {
+                run.audio.onended = null;
+                run.audio.onerror = null;
+                run.audio.pause();
+                run.audio.currentTime = 0;
+                langClipAudio = null;
+            }
+            if (run && langSingleClipId === run.clipId) langSingleClipId = null;
+            if (run) {
+                const card = document.getElementById(run.clipId);
+                if (card) card.classList.remove('playing');
+            }
+            if (updateUi) updateLangShadowUi();
         }
 
         function setLangSpeed(spd) {
@@ -2742,6 +2818,166 @@ ${x} - ${nextTen} = ${x-nextTen}
                 if (b1) b1.classList.toggle('active', map[spd] === k);
                 if (b2) b2.classList.toggle('active', map[spd] === k);
             });
+        }
+
+        function updateLangShadowSettingsControls() {
+            const controls = [
+                ['langShadowRepeatLesson', 'repeatCount'],
+                ['langShadowRepeatReview', 'repeatCount'],
+                ['langShadowPauseLesson', 'pauseMode'],
+                ['langShadowPauseReview', 'pauseMode'],
+                ['langShadowAutoLesson', 'autoAdvance'],
+                ['langShadowAutoReview', 'autoAdvance']
+            ];
+            controls.forEach(([id, setting]) => {
+                const control = document.getElementById(id);
+                if (!control) return;
+                control[setting === 'autoAdvance' ? 'checked' : 'value'] = langShadowSettings[setting];
+            });
+        }
+
+        function updateLangShadowSetting(setting, value) {
+            if (setting === 'repeatCount') {
+                const repeatCount = Number(value);
+                if (![1, 2, 3, 5].includes(repeatCount)) return;
+                langShadowSettings.repeatCount = repeatCount;
+            } else if (setting === 'pauseMode') {
+                if (!['smart', 'fixed3', 'fixed5'].includes(value)) return;
+                langShadowSettings.pauseMode = value;
+            } else if (setting === 'autoAdvance') {
+                if (typeof value !== 'boolean') return;
+                langShadowSettings.autoAdvance = value;
+            } else {
+                return;
+            }
+            updateLangShadowSettingsControls();
+        }
+
+        function updateLangShadowUi(stage) {
+            if (typeof stage === 'string') langShadowStage = stage;
+            document.querySelectorAll('.lang-shadow-btn').forEach(button => {
+                button.textContent = '▶ Smart Shadowing';
+            });
+            document.querySelectorAll('.lang-shadow-status').forEach(status => {
+                status.hidden = true;
+                status.textContent = '';
+            });
+
+            const isRunning = Boolean(langShadowRun);
+            ['langShadowStopLesson', 'langShadowStopReview'].forEach(id => {
+                const button = document.getElementById(id);
+                if (button) button.disabled = !isRunning;
+            });
+            if (!langShadowRun) return;
+
+            const startButton = document.getElementById(`${langShadowRun.clipId}-shadow-btn`);
+            if (startButton) startButton.textContent = '⏹ توقف';
+            const status = document.getElementById(`${langShadowRun.clipId}-shadow-status`);
+            if (status) {
+                status.hidden = false;
+                status.textContent = `${langShadowRun.repetition}/${langShadowRun.repeatCount} • ${langShadowStage}`;
+            }
+        }
+
+        function getLangShadowPauseMs(audio) {
+            if (langShadowSettings.pauseMode === 'fixed3') return 3000;
+            if (langShadowSettings.pauseMode === 'fixed5') return 5000;
+            const duration = audio.duration;
+            const playbackRate = audio.playbackRate;
+            if (!Number.isFinite(duration) || duration <= 0 || !Number.isFinite(playbackRate) || playbackRate <= 0) {
+                return 3000;
+            }
+            return Math.round(Math.max(2, duration / playbackRate * 1.25) * 1000);
+        }
+
+        function toggleLangShadowing(domId, audioFile) {
+            if (langShadowRun && langShadowRun.clipId === domId) {
+                stopLangShadowing();
+                return;
+            }
+            startLangShadowing(domId, audioFile);
+        }
+
+        function startLangShadowing(domId, audioFile) {
+            if (!audioFile) {
+                showPopup('خطا', 'برای این دیالوگ فایل صوتی ثبت نشده است.');
+                return;
+            }
+            langStopAllAudio();
+            const src = audioFile.startsWith('audio/') ? audioFile : `audio/${audioFile}`;
+            langShadowRun = {
+                clipId: domId,
+                audioFile: src,
+                repetition: 1,
+                repeatCount: langShadowSettings.repeatCount,
+                audio: null
+            };
+            playLangShadowRepetition(langShadowRun);
+        }
+
+        function playLangShadowRepetition(run) {
+            if (langShadowRun !== run) return;
+            document.querySelectorAll('.lang-clip-card.playing').forEach(el => el.classList.remove('playing'));
+            const card = document.getElementById(run.clipId);
+            if (card) card.classList.add('playing');
+
+            const audio = new Audio(run.audioFile);
+            run.audio = audio;
+            langClipAudio = audio;
+            langSingleClipId = run.clipId;
+            audio.playbackRate = langSpeed;
+            updateLangShadowUi('شنیدن');
+
+            audio.onended = () => {
+                if (langShadowRun !== run || langClipAudio !== audio) return;
+                updateLangShadowUi('فرصت تقلید');
+                langShadowTimer = setTimeout(() => {
+                    langShadowTimer = null;
+                    if (langShadowRun !== run) return;
+                    if (run.repetition < run.repeatCount) {
+                        run.repetition++;
+                        playLangShadowRepetition(run);
+                        return;
+                    }
+
+                    if (langShadowSettings.autoAdvance) {
+                        const currentIndex = langChainList.findIndex(item => item._domId === run.clipId);
+                        const nextClip = currentIndex >= 0 ? langChainList[currentIndex + 1] : null;
+                        if (nextClip && nextClip.audio) {
+                            startLangShadowing(nextClip._domId, nextClip.audio);
+                            return;
+                        }
+                    }
+                    finishLangShadowing(run);
+                }, getLangShadowPauseMs(audio));
+            };
+            audio.onerror = () => failLangShadowing(run, audio);
+            audio.play().catch(() => failLangShadowing(run, audio));
+        }
+
+        function failLangShadowing(run, audio) {
+            if (langShadowRun !== run || langClipAudio !== audio) return;
+            langStopAllAudio();
+            showPopup('خطا', 'پخش Smart Shadowing انجام نشد؛ فایل صوتی را بررسی کنید.');
+        }
+
+        function finishLangShadowing(run) {
+            if (langShadowRun !== run) return;
+            if (langClipAudio === run.audio) {
+                run.audio.onended = null;
+                run.audio.onerror = null;
+                langClipAudio = null;
+            }
+            langShadowRun = null;
+            langShadowStage = '';
+            langSingleClipId = null;
+            const card = document.getElementById(run.clipId);
+            if (card) card.classList.remove('playing');
+            updateLangShadowUi();
+        }
+
+        function stopLangShadowing() {
+            if (langShadowRun) cancelLangShadowCycle();
         }
 
         function updateLangDisplayModeControls() {
@@ -2780,6 +3016,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                 const playingCard = document.getElementById(langSingleClipId);
                 if (playingCard) playingCard.classList.add('playing');
             }
+            updateLangShadowUi();
         }
 
         async function openLangDay(item) {
@@ -2787,6 +3024,7 @@ ${x} - ${nextTen} = ${x-nextTen}
             langStopAllAudio();
             activeLangDayObj = item;
             updateLangDisplayModeControls();
+            updateLangShadowSettingsControls();
             const data = await loadPeppaDb();
             if (!data) {
                 showPopup("خطا", "فایل <b>peppa_db.json</b> در مخزن گیت‌هاب یافت نشد.");
@@ -2953,11 +3191,13 @@ ${x} - ${nextTen} = ${x-nextTen}
             card.innerHTML = `
                 <div class="lang-clip-top">
                     <div class="lang-clip-meta">${epBadge}${isListening ? '' : speaker}</div>
-                    <div style="display:flex; align-items:center; gap:6px;">
+                    <div class="lang-clip-actions">
                         ${patternBadge}
                         <button class="lang-play-btn" onclick="playSingleLangClip('${clip._domId}', '${clip.audio || ''}')">▶ پخش</button>
+                        <button class="lang-shadow-btn" id="${clip._domId}-shadow-btn" type="button" onclick="toggleLangShadowing('${clip._domId}', '${clip.audio || ''}')">▶ Smart Shadowing</button>
                     </div>
                 </div>
+                <div class="lang-shadow-status" id="${clip._domId}-shadow-status" role="status" aria-live="polite" hidden></div>
                 ${contentControls}
             `;
             return card;
