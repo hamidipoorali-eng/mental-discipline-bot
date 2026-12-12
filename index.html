@@ -1505,6 +1505,29 @@ ${x} - ${nextTen} = ${x-nextTen}
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
+        function generateStation7CrosswiseQuestion(first, second) {
+            const firstTens = Math.floor(first / 10);
+            const firstOnes = first % 10;
+            const secondTens = Math.floor(second / 10);
+            const secondOnes = second % 10;
+            const rightProduct = firstOnes * secondOnes;
+            const middleCrossProduct = firstTens * secondOnes + firstOnes * secondTens;
+            const middleTotal = middleCrossProduct + Math.floor(rightProduct / 10);
+            const leftProduct = firstTens * secondTens;
+            const leftTotal = leftProduct + Math.floor(middleTotal / 10);
+            return {
+                category: 'crosswise',
+                q: `${toPersianDigits(first)} × ${toPersianDigits(second)}`,
+                work: { rightProduct, middleCrossProduct, leftProduct },
+                steps: [
+                    { key: 'right', label: 'حاصل ضرب یکان‌ها', expected: rightProduct, entered: null },
+                    { key: 'middle', label: 'حاصل ضرب‌های متقاطع به‌علاوه انتقال راست', expected: middleTotal, entered: null },
+                    { key: 'left', label: 'حاصل ضرب دهگان‌ها به‌علاوه انتقال وسط', expected: leftTotal, entered: null },
+                    { key: 'final', label: 'ترکیب رقم‌های سه مرحله', expected: leftTotal * 100 + (middleTotal % 10) * 10 + (rightProduct % 10), entered: null }
+                ]
+            };
+        }
+
         function shuffleStation7Questions(items) {
             const shuffled = items.slice();
             for (let index = shuffled.length - 1; index > 0; index--) {
@@ -1526,8 +1549,8 @@ ${x} - ${nextTen} = ${x-nextTen}
             });
             const additionQuestions = [
                 { values: [randomInt(12, 89), randomInt(11, 79)] },
-                { values: [randomInt(15, 89), randomInt(12, 79)] },
-                { values: [randomInt(11, 59), randomInt(12, 49), randomInt(13, 39)] }
+                { values: [randomInt(11, 59), randomInt(12, 49), randomInt(13, 39)] },
+                { values: [randomInt(15, 89), randomInt(12, 59), randomInt(13, 49)] }
             ].map(({ values }) => ({
                 category: 'addition',
                 q: values.map(toPersianDigits).join(' + '),
@@ -1536,24 +1559,11 @@ ${x} - ${nextTen} = ${x-nextTen}
             const crosswiseOperands = [
                 [randomInt(12, 39), randomInt(12, 39)],
                 [randomInt(42, 78), randomInt(42, 78)],
-                [98, 97]
+                [randomInt(8, 9) * 10 + randomInt(7, 9), randomInt(8, 9) * 10 + randomInt(7, 9)]
             ];
-            const crosswiseQuestions = crosswiseOperands.map(([first, second]) => {
-                const firstTens = Math.floor(first / 10);
-                const firstOnes = first % 10;
-                const secondTens = Math.floor(second / 10);
-                const secondOnes = second % 10;
-                return {
-                    category: 'crosswise',
-                    q: `${toPersianDigits(first)} × ${toPersianDigits(second)}`,
-                    steps: [
-                        { key: 'right', label: 'حاصل خام یکان‌ها (بدون انتقال)', expected: firstOnes * secondOnes, entered: null },
-                        { key: 'middle', label: 'حاصل خام ضربدری (بدون انتقال)', expected: firstTens * secondOnes + firstOnes * secondTens, entered: null },
-                        { key: 'left', label: 'حاصل خام دهگان‌ها (بدون انتقال)', expected: firstTens * secondTens, entered: null },
-                        { key: 'final', label: 'حاصل نهایی با درنظرگرفتن انتقال‌ها', expected: first * second, entered: null }
-                    ]
-                };
-            });
+            const crosswiseQuestions = crosswiseOperands.map(([first, second]) =>
+                generateStation7CrosswiseQuestion(first, second)
+            );
             return [...tableQuestions, ...additionQuestions, ...crosswiseQuestions];
         }
 
@@ -2073,21 +2083,48 @@ ${x} - ${nextTen} = ${x-nextTen}
         function station7EnteredFinal(question) {
             const entered = Object.fromEntries(question.steps.map(step => [step.key, step.entered]));
             if (['right', 'middle', 'left'].some(key => !Number.isInteger(entered[key]))) return null;
-            const rightTotal = entered.right;
-            const middleTotal = entered.middle + Math.floor(rightTotal / 10);
-            const leftTotal = entered.left + Math.floor(middleTotal / 10);
-            return leftTotal * 100 + (middleTotal % 10) * 10 + (rightTotal % 10);
+            return entered.left * 100 + (entered.middle % 10) * 10 + (entered.right % 10);
+        }
+
+        function station7StageErrorSource(question, step) {
+            if (step.entered === step.expected) return 'درست';
+            if (!Number.isInteger(step.entered)) return 'منشأ نامشخص؛ پاسخ این مرحله ثبت نشده است';
+            if (step.key === 'right') return 'خطای مستقل در مرحله راست';
+
+            if (step.key === 'middle') {
+                const right = question.steps.find(item => item.key === 'right');
+                if (!right || !Number.isInteger(right.entered)) return 'منشأ نامشخص؛ مرحله راست ثبت نشده است';
+                const expectedFromEnteredRight = question.work.middleCrossProduct + Math.floor(right.entered / 10);
+                return step.entered === expectedFromEnteredRight
+                    ? 'خطای منتقل‌شده از انتقال مرحله راست'
+                    : 'خطای مستقل در مرحله وسط';
+            }
+
+            if (step.key === 'left') {
+                const middle = question.steps.find(item => item.key === 'middle');
+                if (!middle || !Number.isInteger(middle.entered)) return 'منشأ نامشخص؛ مرحله وسط ثبت نشده است';
+                const expectedFromEnteredMiddle = question.work.leftProduct + Math.floor(middle.entered / 10);
+                return step.entered === expectedFromEnteredMiddle
+                    ? 'خطای منتقل‌شده از انتقال مرحله وسط'
+                    : 'خطای مستقل در مرحله چپ';
+            }
+
+            if (step.key === 'final') {
+                const priorSteps = question.steps.filter(item => ['right', 'middle', 'left'].includes(item.key));
+                if (priorSteps.some(item => !Number.isInteger(item.entered))) {
+                    return 'منشأ نامشخص؛ یکی از مراحل قبلی ثبت نشده است';
+                }
+                const priorError = priorSteps.some(item => item.entered !== item.expected);
+                return priorError && station7EnteredFinal(question) === step.entered
+                    ? 'خطای منتقل‌شده از مراحل قبلی'
+                    : 'خطای مستقل در پاسخ نهایی';
+            }
+            return 'منشأ نامشخص';
         }
 
         function station7FinalErrorSource(question) {
             const finalStep = question.steps.find(step => step.key === 'final');
-            if (finalStep.entered === null) return 'نامشخص؛ پاسخ نهایی ثبت نشده است';
-            if (finalStep.entered === finalStep.expected) return 'پاسخ نهایی درست است';
-            const rawSteps = question.steps.filter(step => ['right', 'middle', 'left'].includes(step.key));
-            if (rawSteps.some(step => step.entered === null)) return 'نامشخص؛ یکی از گام‌های خام ثبت نشده است';
-            return station7EnteredFinal(question) === finalStep.entered
-                ? 'خطای منتقل‌شده از محاسبه خام مراحل قبلی'
-                : 'خطای مستقل در پاسخ نهایی';
+            return station7StageErrorSource(question, finalStep);
         }
 
         function station7DifficultyLabel(value) {
@@ -2125,11 +2162,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                 question.steps.forEach(step => {
                     const source = step.entered === step.expected
                         ? 'درست'
-                        : step.entered === null
-                            ? 'منشأ نامشخص؛ پاسخی ثبت نشده است'
-                            : step.key === 'final'
-                                ? station7FinalErrorSource(question)
-                                : 'خطای مستقل در این گام';
+                        : station7StageErrorSource(question, step);
                     lines.push(`  ${step.label}: شما ${station7AnswerText(step.entered)}؛ درست ${toPersianDigits(step.expected)}؛ ${source}`);
                 });
                 lines.push(`  منشأ خطای پاسخ نهایی: ${station7FinalErrorSource(question)}`);
@@ -2189,6 +2222,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                     category: question.category,
                     q: question.q,
                     correct: question.correct === true,
+                    work: question.work,
                     steps: question.steps.map(step => ({
                         key: step.key, label: step.label, expected: step.expected, entered: step.entered
                     }))
@@ -2234,11 +2268,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                         const correct = step.entered !== null && step.entered === step.expected;
                         const result = correct
                             ? 'درست'
-                            : step.entered === null
-                                ? 'بدون پاسخ؛ منشأ نامشخص'
-                                : step.key === 'final'
-                                    ? station7FinalErrorSource(question)
-                                    : 'خطای مستقل در این گام';
+                            : station7StageErrorSource(question, step);
                         return `<div>${escapeHtml(step.label)}: شما <b>${station7AnswerText(step.entered)}</b>؛ درست <b>${toPersianDigits(step.expected)}</b> — ${result}</div>`;
                     }).join('')}
                     <div><b>منشأ خطای پاسخ نهایی:</b> ${station7FinalErrorSource(question)}</div>
