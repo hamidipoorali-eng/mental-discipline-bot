@@ -276,6 +276,59 @@
         #popupOverlay.multiplication-popup.is-incorrect .multiplication-step-number {
             background: #fee2e2; color: #dc2626;
         }
+        #screen-training.station7-training .training-status-bar { justify-content: flex-start !important; }
+        #screen-training.station7-training #heartsContainer,
+        #screen-training.station7-training #timerText,
+        #screen-training.station7-training #answerBox,
+        #screen-training.station7-training #hintBtn { display: none !important; }
+        #screen-training.station7-training .multiplication-question-card { direction: rtl; }
+        #screen-training.station7-training #questionBox {
+            direction: ltr; unicode-bidi: isolate; overflow-wrap: anywhere;
+        }
+        #screen-training.station7-training #station7StepLabel {
+            display: block; margin: 0 0 14px; color: #047857; font-size: 1rem; font-weight: 800;
+        }
+        #screen-training.station7-training #station7KeyboardInput {
+            display: block; width: min(100%, 300px); min-height: 58px; margin: 0 auto;
+            padding: 8px 14px; border: 2px solid #059669; border-radius: 15px;
+            background: #ecfdf5; color: #047857; font-size: 1.8rem; font-weight: bold;
+            text-align: center; direction: ltr; unicode-bidi: isolate;
+        }
+        #screen-training.station7-training #station7InputError {
+            display: block; min-height: 1.4em; margin-top: 6px; color: #dc2626; font-size: 0.85rem;
+        }
+        #screen-training.station7-training .numpad button[data-val="-"],
+        #screen-training.station7-training .numpad button[data-val="."] { display: none; }
+        #screen-summary.station7-summary #sumTimeMetric,
+        #screen-summary.station7-summary #sumAvgMetric { display: none; }
+        #screen-summary.station7-summary #errorLogContainer { display: none !important; }
+        .station7-summary-section {
+            margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;
+            line-height: 1.8; text-align: right;
+        }
+        .station7-summary-section h3 { margin-bottom: 8px; color: #047857; font-size: 1rem; }
+        .station7-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .station7-summary-score {
+            padding: 10px 6px; border: 1px solid #a7f3d0; border-radius: 12px;
+            background: #ecfdf5; color: #047857; text-align: center; font-weight: 800;
+        }
+        .station7-stage-review, .station7-history-item {
+            margin: 8px 0; padding: 10px; border: 1px solid #e2e8f0; border-radius: 12px;
+            background: #f8fafc; overflow-wrap: anywhere;
+        }
+        #station7Difficulty {
+            width: 100%; padding: 10px; border: 1px solid #94a3b8; border-radius: 10px;
+            background: #fff; color: #0f172a; font: inherit;
+        }
+        #station7ReportText {
+            width: 100%; min-height: 170px; padding: 10px; border: 1px solid #cbd5e1;
+            border-radius: 10px; background: #fff; color: #0f172a; font: inherit;
+            line-height: 1.7; direction: rtl; user-select: text;
+        }
+        @media (max-width: 380px) {
+            .station7-summary-grid { grid-template-columns: 1fr; }
+            #screen-training.station7-training #questionBox { font-size: 1.9rem !important; }
+        }
         @media (max-height: 700px) {
             #screen-training.multiplication-training .arena { justify-content: flex-start; padding-top: 10px; }
             #screen-training.multiplication-training .multiplication-question-card { padding: 16px; }
@@ -437,6 +490,7 @@
             ></iframe>
         </div>
         <div class="guide-start-bar">
+            <a id="multiplicationGuideDirectLink" class="btn outline-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none; max-width:700px; margin:0 auto 10px; font-size:0.9rem;">اگر جزوه در این صفحه نمایش داده نشد، PDF را مستقیم باز کنید</a>
             <button class="btn primary-btn guide-start-button" onclick="startMultiplicationStationExam()">شروع آزمون ۱۰ سوالی این ایستگاه 🎯</button>
         </div>
     </div>
@@ -468,7 +522,10 @@
                 <div class="multiplication-technique" id="multiplicationTechniqueLabel" style="display:none;"></div>
                 <button id="hintBtn" onclick="showCurrentHint()" style="display:none; margin-bottom: 15px; font-size: 1rem; font-weight: bold; background: var(--card-bg); color: var(--gold); border: 1px solid var(--gold); border-radius: 8px; padding: 5px 15px; cursor: pointer; box-shadow: 0 0 10px rgba(241,196,15,0.3);">راهنما</button>
                 <div class="question-box" id="questionBox" style="font-size: 2.3rem;">--</div>
+                <div id="station7StepLabel" style="display:none;"></div>
                 <div class="answer-box" id="answerBox"></div>
+                <input id="station7KeyboardInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8" aria-label="پاسخ عددی" placeholder="پاسخ را وارد کنید" style="display:none;">
+                <div id="station7InputError" role="alert"></div>
             </div>
         </div>
         <div class="numpad-container">
@@ -575,12 +632,43 @@
                 <div class="metrics-grid">
                     <div class="metric-item"><div class="metric-val" id="sumCorrect" style="color:var(--success)">0</div><div class="metric-label">درست</div></div>
                     <div class="metric-item"><div class="metric-val" id="sumError" style="color:var(--error)">0</div><div class="metric-label">خطا / رد شده</div></div>
-                    <div class="metric-item"><div class="metric-val" id="sumTime">00:00</div><div class="metric-label">زمان کل</div></div>
-                    <div class="metric-item"><div class="metric-val" id="sumAvg">00:00</div><div class="metric-label">میانگین هر سوال</div></div>
+                    <div class="metric-item" id="sumTimeMetric"><div class="metric-val" id="sumTime">00:00</div><div class="metric-label">زمان کل</div></div>
+                    <div class="metric-item" id="sumAvgMetric"><div class="metric-val" id="sumAvg">00:00</div><div class="metric-label">میانگین هر سوال</div></div>
                 </div>
                 <div id="errorLogContainer" style="display:none; border-top:1px solid var(--border); padding-top:15px;">
                     <div style="font-weight:bold; margin-bottom:10px; color:var(--error);">کالبدشکافی خطاها:</div>
                     <div id="errorLog" style="font-size:0.95rem; max-height:300px; overflow-y:auto; padding-right:5px;"></div>
+                </div>
+                <div id="station7Summary" style="display:none;">
+                    <div class="station7-summary-section">
+                        <h3>امتیاز بخش‌ها</h3>
+                        <div id="station7CategoryScores" class="station7-summary-grid"></div>
+                        <div id="station7OtherErrors"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>بررسی گام‌های سه ضربدری</h3>
+                        <div id="station7CrosswiseReview"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>حس دشواری این جلسه</h3>
+                        <select id="station7Difficulty" aria-label="حس دشواری این جلسه">
+                            <option value="">انتخاب کنید</option>
+                            <option value="easy">آسان</option>
+                            <option value="focused">کمی تمرکز</option>
+                            <option value="difficult">دشوار</option>
+                        </select>
+                        <div id="station7SaveStatus" role="status" style="margin-top:6px; font-size:0.85rem;"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>گزارش قابل ارسال</h3>
+                        <button class="btn outline-btn" type="button" onclick="copyStation7Report()" style="margin-bottom:8px;">کپی گزارش متنی</button>
+                        <div id="station7CopyStatus" role="status" style="margin-bottom:6px; font-size:0.85rem;"></div>
+                        <textarea id="station7ReportText" readonly aria-label="گزارش متنی تمرین"></textarea>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>تاریخچه تمرین ایستگاه ۷</h3>
+                        <div id="station7HistoryList"></div>
+                    </div>
                 </div>
             </div>
             <div id="defaultSummaryActions" style="width:100%; max-width:400px; display:flex; flex-direction:column; gap:10px;">
@@ -722,6 +810,11 @@
                     { title: "تقارن و اتحاد مزدوج", text: "دو عدد هم‌فاصله از لنگر را به مربع لنگر منهای مربع فاصله تبدیل کن.", eg: "۲۷ × ۳۳: ۳۰² − ۳² = ۹۰۰ − ۹ = ۸۹۱" },
                     { title: "ترفند همسایگی", text: "برای مربع همسایهٔ یک‌واحدی، مربع لنگر را با جمع لنگر و عدد هدف افزایش یا کاهش بده؛ در همسایهٔ پایینی پلهٔ پایان‌یافته به ۹ را با گرد کردن و برگرداندن ۱ کم کن.", eg: "۳۱²: ۳۰² + (۳۰ + ۳۱) = ۹۶۱<br>۲۹²: ۹۰۰ − ۶۰ + ۱ = ۸۴۱" }
                 ]
+            },
+            station7: {
+                title: "ایستگاه ۷: ضرب ضربدری دو رقمی در دو رقمی",
+                guide: "station7_v1.0.pdf",
+                techs: []
             }
         };
 
@@ -733,7 +826,7 @@
             { key: 'station4', title: multiplicationStations.station4.title, active: true },
             { key: 'station5', title: multiplicationStations.station5.title, active: true },
             { key: 'station6', title: multiplicationStations.station6.title, active: true },
-            { key: 'station7', title: 'ایستگاه ۷: ضرب عمومی دو رقمی در دو رقمی', active: false }
+            { key: 'station7', title: multiplicationStations.station7.title, active: true }
         ];
 
         function saveDb() { try { localStorage.setItem('discipline_db_v13', JSON.stringify(db)); } catch(e){} }
@@ -767,6 +860,7 @@
             } catch(e){} 
             if (!db.multiplication) db.multiplication = { lastScore: 0, stations: {} };
             if (!db.multiplication.stations) db.multiplication.stations = {};
+            if (!Array.isArray(db.multiplication.station7History)) db.multiplication.station7History = [];
         }
         
         window.onload = () => { 
@@ -854,7 +948,7 @@
                 const card = document.createElement('div');
                 card.className = `mult-station-card ${station.active ? 'active' : 'locked'}`;
                 const status = station.active
-                    ? `✅ فعال • ${progress.passed ? 'تکمیل شده' : '۱۰ سؤال تمرینی'}${progress.bestScore !== undefined ? ` • بهترین نتیجه ${progress.bestScore}%` : ''}`
+                    ? `✅ فعال • ${station.key === 'station7' ? `${progress.attempts || 0} جلسه` : progress.passed ? 'تکمیل شده' : '۱۰ سؤال تمرینی'}${progress.bestScore !== undefined ? ` • بهترین نتیجه ${progress.bestScore}%` : ''}`
                     : '🔒 قفل / به‌زودی';
                 card.innerHTML = `
                     <div class="phase-header"><span class="mult-station-title">${station.title}</span><span>${station.active ? '✅' : '🔒'}</span></div>
@@ -875,27 +969,57 @@
             actionDay = 1;
             document.getElementById('multiplicationGuideTitle').textContent = station.title;
             nav('screen-multiplication-guide');
-            document.getElementById('multiplicationGuideFrame').src = `math_guides/${station.guide}`;
+            const guideUrl = `math_guides/${station.guide}`;
+            document.getElementById('multiplicationGuideFrame').src = guideUrl;
+            const directLink = document.getElementById('multiplicationGuideDirectLink');
+            directLink.href = guideUrl;
+            directLink.style.display = stationKey === 'station7' ? 'block' : 'none';
         }
 
         function restartMultiplicationStationExam() {
             actionMod = 'multiplication';
             actionPart = null;
             actionDay = 1;
+            if (actionPhase === 'station7') {
+                startStation7Practice();
+                return;
+            }
             startSession('multiplication', actionPhase, 'day', 1);
         }
 
         function hideGuidePrintToolbar() {
             const guideDocument = document.getElementById('multiplicationGuideFrame').contentDocument;
-            if (!guideDocument) return;
+            if (!guideDocument || typeof guideDocument.querySelectorAll !== 'function') return;
             guideDocument.querySelectorAll('.no-print').forEach(element => {
                 element.style.display = 'none';
             });
         }
 
         function startMultiplicationStationExam() {
+            if (actionPhase === 'station7') {
+                startStation7Practice();
+                return;
+            }
             document.getElementById('multiplicationGuideFrame').src = 'about:blank';
             startDayDrill();
+        }
+
+        function startStation7Practice() {
+            actionMod = 'multiplication';
+            actionPhase = 'station7';
+            actionPart = null;
+            actionDay = 1;
+            sesh = {
+                type: 'station7', mod: 'multiplication', phase: 'station7',
+                qs: generateStation7Questions(), qIndex: 0, errs: 0, errLog: [],
+                startT: Date.now(), tLeft: 0, maxErr: 10, isReview: false,
+                skips: 0, station7StepIndex: 0, station7Saved: false
+            };
+            currentMod = 'multiplication';
+            currentInput = '';
+            document.getElementById('trainingTitle').textContent = multiplicationStations.station7.title;
+            document.getElementById('multiplicationGuideFrame').src = 'about:blank';
+            initArena();
         }
 
         function backFromSlides() {
@@ -1381,6 +1505,68 @@ ${x} - ${nextTen} = ${x-nextTen}
             return Math.floor(Math.random() * (max - min + 1)) + min;
         }
 
+        function generateStation7CrosswiseQuestion(first, second) {
+            const firstTens = Math.floor(first / 10);
+            const firstOnes = first % 10;
+            const secondTens = Math.floor(second / 10);
+            const secondOnes = second % 10;
+            const rightProduct = firstOnes * secondOnes;
+            const middleCrossProduct = firstTens * secondOnes + firstOnes * secondTens;
+            const middleTotal = middleCrossProduct + Math.floor(rightProduct / 10);
+            const leftProduct = firstTens * secondTens;
+            const leftTotal = leftProduct + Math.floor(middleTotal / 10);
+            return {
+                category: 'crosswise',
+                q: `${toPersianDigits(first)} × ${toPersianDigits(second)}`,
+                work: { rightProduct, middleCrossProduct, leftProduct },
+                steps: [
+                    { key: 'right', label: 'حاصل ضرب یکان‌ها', expected: rightProduct, entered: null },
+                    { key: 'middle', label: 'حاصل ضرب‌های متقاطع به‌علاوه انتقال راست', expected: middleTotal, entered: null },
+                    { key: 'left', label: 'حاصل ضرب دهگان‌ها به‌علاوه انتقال وسط', expected: leftTotal, entered: null },
+                    { key: 'final', label: 'ترکیب رقم‌های سه مرحله', expected: leftTotal * 100 + (middleTotal % 10) * 10 + (rightProduct % 10), entered: null }
+                ]
+            };
+        }
+
+        function shuffleStation7Questions(items) {
+            const shuffled = items.slice();
+            for (let index = shuffled.length - 1; index > 0; index--) {
+                const swapIndex = randomInt(0, index);
+                [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+            }
+            return shuffled;
+        }
+
+        function generateStation7Questions() {
+            const tableFamilies = shuffleStation7Questions([6, 7, 8, 9]);
+            const tableQuestions = tableFamilies.map(family => {
+                const other = randomInt(2, 12);
+                return {
+                    category: 'table',
+                    q: `${toPersianDigits(family)} × ${toPersianDigits(other)}`,
+                    steps: [{ key: 'answer', label: 'پاسخ ضرب را وارد کنید', expected: family * other, entered: null }]
+                };
+            });
+            const additionQuestions = [
+                { values: [randomInt(12, 89), randomInt(11, 79)] },
+                { values: [randomInt(11, 59), randomInt(12, 49), randomInt(13, 39)] },
+                { values: [randomInt(15, 89), randomInt(12, 59), randomInt(13, 49)] }
+            ].map(({ values }) => ({
+                category: 'addition',
+                q: values.map(toPersianDigits).join(' + '),
+                steps: [{ key: 'answer', label: 'حاصل جمع را وارد کنید', expected: values.reduce((total, value) => total + value, 0), entered: null }]
+            }));
+            const crosswiseOperands = [
+                [randomInt(12, 39), randomInt(12, 39)],
+                [randomInt(42, 78), randomInt(42, 78)],
+                [randomInt(8, 9) * 10 + randomInt(7, 9), randomInt(8, 9) * 10 + randomInt(7, 9)]
+            ];
+            const crosswiseQuestions = crosswiseOperands.map(([first, second]) =>
+                generateStation7CrosswiseQuestion(first, second)
+            );
+            return [...tableQuestions, ...additionQuestions, ...crosswiseQuestions];
+        }
+
         function generateStation1Question(forceFifteen = false, basicOnly = false) {
             const kinds = forceFifteen ? ['fifteen'] : basicOnly ? ['five_even', 'five_odd', 'twentyfive'] : ['five_even', 'five_odd', 'fifteen', 'twentyfive'];
             const kind = kinds[randomInt(0, kinds.length - 1)];
@@ -1628,13 +1814,14 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function initArena() {
             document.getElementById('screen-training').classList.toggle('multiplication-training', currentMod === 'multiplication');
+            document.getElementById('screen-training').classList.toggle('station7-training', sesh.type === 'station7');
             nav('screen-training');
             sesh.startT = Date.now();
             clearInterval(sesh.tObj); clearTimeout(blurTimeout);
             let tt = document.getElementById('timerText');
             tt.classList.remove('timer-danger');
             let isRev = false;
-            if (sesh.type !== 'day') isRev = true; 
+            if (sesh.type !== 'day' && sesh.type !== 'station7') isRev = true;
             
             if (isRev) {
                 if (sesh.type === 'comp_final') sesh.tLeft = (sesh.mod === 'addsub') ? 120 : 90; 
@@ -1657,8 +1844,10 @@ ${x} - ${nextTen} = ${x-nextTen}
                         endSession(true, "تایم اوت شدی!");
                     }
                 }, 1000);
-            } else {
+            } else if (sesh.type !== 'station7') {
                 sesh.tObj = setInterval(() => { tt.textContent = formatTime(Math.floor((Date.now() - sesh.startT)/1000)); }, 1000);
+            } else {
+                tt.textContent = '';
             }
             loadQ();
         }
@@ -1667,30 +1856,105 @@ ${x} - ${nextTen} = ${x-nextTen}
             currentInput = "";
             let qb = document.getElementById('questionBox');
             document.getElementById('answerBox').textContent = "";
+            document.getElementById('station7KeyboardInput').value = '';
+            document.getElementById('station7InputError').textContent = '';
             qb.style.opacity = '1'; qb.classList.remove('blur-text');
             clearTimeout(blurTimeout);
             let qData = sesh.qs[sesh.qIndex];
             qb.textContent = qData.q;
+            const isStation7 = sesh.type === 'station7';
             document.getElementById('progressText').textContent = currentMod === 'multiplication'
                 ? `${toPersianDigits(sesh.qIndex + 1)} از ${toPersianDigits(sesh.qs.length)}`
                 : `${sesh.qIndex + 1}/${sesh.qs.length}`;
             const techniqueLabel = document.getElementById('multiplicationTechniqueLabel');
-            techniqueLabel.style.display = currentMod === 'multiplication' ? 'inline-flex' : 'none';
-            if (currentMod === 'multiplication') {
+            techniqueLabel.style.display = currentMod === 'multiplication' && !isStation7 ? 'inline-flex' : 'none';
+            if (currentMod === 'multiplication' && !isStation7) {
                 techniqueLabel.textContent = multiplicationStations[actionPhase]?.title || 'ضرب ذهنی';
             }
             let hintBtn = document.getElementById('hintBtn');
-            hintBtn.style.display = qData.hint ? 'block' : 'none';
+            hintBtn.style.display = !isStation7 && qData.hint ? 'block' : 'none';
+            const keyboardInput = document.getElementById('station7KeyboardInput');
+            keyboardInput.style.display = isStation7 ? 'block' : 'none';
+            const stepLabel = document.getElementById('station7StepLabel');
+            stepLabel.style.display = isStation7 ? 'block' : 'none';
+            if (isStation7) {
+                sesh.station7StepIndex = 0;
+                renderStation7Step();
+            } else {
+                stepLabel.textContent = '';
+            }
+        }
+
+        function normalizeStation7Digits(value) {
+            return String(value)
+                .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+                .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+                .trim();
+        }
+
+        function renderStation7Step() {
+            const question = sesh.qs[sesh.qIndex];
+            const step = question.steps[sesh.station7StepIndex];
+            document.getElementById('station7StepLabel').textContent =
+                `گام ${toPersianDigits(sesh.station7StepIndex + 1)} از ${toPersianDigits(question.steps.length)}: ${step.label}`;
+        }
+
+        function completeStation7Question() {
+            const question = sesh.qs[sesh.qIndex];
+            question.correct = question.steps.every(step => step.entered !== null && step.entered === step.expected);
+            sesh.errs = sesh.qs.slice(0, sesh.qIndex + 1).filter(item => item.correct === false).length;
+            sesh.qIndex++;
+            if (sesh.qIndex < sesh.qs.length) loadQ();
+            else endSession(false);
+        }
+
+        function recordStation7Step(value) {
+            const question = sesh.qs[sesh.qIndex];
+            const step = question.steps[sesh.station7StepIndex];
+            step.entered = value;
+            if (sesh.station7StepIndex + 1 < question.steps.length) {
+                sesh.station7StepIndex++;
+                currentInput = '';
+                document.getElementById('station7KeyboardInput').value = '';
+                document.getElementById('station7InputError').textContent = '';
+                renderStation7Step();
+                return;
+            }
+            completeStation7Question();
+        }
+
+        function submitStation7Step() {
+            const rawValue = normalizeStation7Digits(currentInput);
+            if (!/^\d+$/.test(rawValue)) {
+                document.getElementById('station7InputError').textContent = 'لطفاً یک عدد صحیح نامنفی وارد کنید یا «بعدی» را بزنید.';
+                return;
+            }
+            recordStation7Step(Number(rawValue));
         }
 
         document.querySelectorAll('.numpad button[data-val]').forEach(b => {
             b.addEventListener('click', (e) => { 
                 playClick(); let val = e.target.getAttribute('data-val');
+                if (sesh.type === 'station7' && !/^\d$/.test(val)) return;
                 if(val === '-' && currentInput !== "") return; if(val === '.' && currentInput.includes('.')) return; 
-                currentInput += val; document.getElementById('answerBox').textContent = currentInput; 
+                currentInput += val;
+                if (sesh.type === 'station7') document.getElementById('station7KeyboardInput').value = currentInput;
+                else document.getElementById('answerBox').textContent = currentInput;
             });
         });
-        function clearAnswer() { playClick(); currentInput = currentInput.slice(0,-1); document.getElementById('answerBox').textContent = currentInput; }
+        document.getElementById('station7KeyboardInput').addEventListener('input', event => {
+            if (sesh.type === 'station7') {
+                currentInput = event.target.value;
+                document.getElementById('station7InputError').textContent = '';
+            }
+        });
+        document.getElementById('station7Difficulty').addEventListener('change', saveStation7Difficulty);
+        function clearAnswer() {
+            playClick();
+            currentInput = currentInput.slice(0,-1);
+            if (sesh.type === 'station7') document.getElementById('station7KeyboardInput').value = currentInput;
+            else document.getElementById('answerBox').textContent = currentInput;
+        }
 
         function advanceQuestion() {
             sesh.qIndex++;
@@ -1739,6 +2003,11 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function skipQuestion() {
             playClick();
+            if (sesh.type === 'station7') {
+                sesh.skips++;
+                recordStation7Step(null);
+                return;
+            }
             let qData = sesh.qs[sesh.qIndex];
             if(qData.a === null) try { qData.a = eval(qData.q.replace('×','*').replace('÷','/').replace('٪ از','/100*')); } catch(e){ qData.a = 0; }
             sesh.skips++;
@@ -1767,6 +2036,10 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function submitAnswer() {
             playClick();
+            if (sesh.type === 'station7') {
+                submitStation7Step();
+                return;
+            }
             let userAns = parseFloat(currentInput);
             if (isNaN(userAns)) return;
             let qData = sesh.qs[sesh.qIndex];
@@ -1793,8 +2066,256 @@ ${x} - ${nextTen} = ${x-nextTen}
 
         function abortTraining() { clearInterval(sesh.tObj); clearTimeout(blurTimeout); returnFromSummary(); }
 
+        function station7Scores(questions) {
+            const scoreFor = category => questions.filter(question =>
+                question.category === category && question.correct === true
+            ).length;
+            const correct = questions.filter(question => question.correct === true).length;
+            return {
+                correct,
+                percent: Math.round(correct / 10 * 100),
+                table: scoreFor('table'),
+                addition: scoreFor('addition'),
+                crosswise: scoreFor('crosswise')
+            };
+        }
+
+        function station7EnteredFinal(question) {
+            const entered = Object.fromEntries(question.steps.map(step => [step.key, step.entered]));
+            if (['right', 'middle', 'left'].some(key => !Number.isInteger(entered[key]))) return null;
+            return entered.left * 100 + (entered.middle % 10) * 10 + (entered.right % 10);
+        }
+
+        function station7StageErrorSource(question, step) {
+            if (step.entered === step.expected) return 'درست';
+            if (!Number.isInteger(step.entered)) return 'منشأ نامشخص؛ پاسخ این مرحله ثبت نشده است';
+            if (step.key === 'right') return 'خطای مستقل در مرحله راست';
+
+            if (step.key === 'middle') {
+                const right = question.steps.find(item => item.key === 'right');
+                if (!right || !Number.isInteger(right.entered)) return 'منشأ نامشخص؛ مرحله راست ثبت نشده است';
+                const expectedFromEnteredRight = question.work.middleCrossProduct + Math.floor(right.entered / 10);
+                return step.entered === expectedFromEnteredRight
+                    ? 'خطای منتقل‌شده از انتقال مرحله راست'
+                    : 'خطای مستقل در مرحله وسط';
+            }
+
+            if (step.key === 'left') {
+                const middle = question.steps.find(item => item.key === 'middle');
+                if (!middle || !Number.isInteger(middle.entered)) return 'منشأ نامشخص؛ مرحله وسط ثبت نشده است';
+                const expectedFromEnteredMiddle = question.work.leftProduct + Math.floor(middle.entered / 10);
+                return step.entered === expectedFromEnteredMiddle
+                    ? 'خطای منتقل‌شده از انتقال مرحله وسط'
+                    : 'خطای مستقل در مرحله چپ';
+            }
+
+            if (step.key === 'final') {
+                const priorSteps = question.steps.filter(item => ['right', 'middle', 'left'].includes(item.key));
+                if (priorSteps.some(item => !Number.isInteger(item.entered))) {
+                    return 'منشأ نامشخص؛ یکی از مراحل قبلی ثبت نشده است';
+                }
+                const priorError = priorSteps.some(item => item.entered !== item.expected);
+                return priorError && station7EnteredFinal(question) === step.entered
+                    ? 'خطای منتقل‌شده از مراحل قبلی'
+                    : 'خطای مستقل در پاسخ نهایی';
+            }
+            return 'منشأ نامشخص';
+        }
+
+        function station7FinalErrorSource(question) {
+            const finalStep = question.steps.find(step => step.key === 'final');
+            return station7StageErrorSource(question, finalStep);
+        }
+
+        function station7DifficultyLabel(value) {
+            return ({ easy: 'آسان', focused: 'کمی تمرکز', difficult: 'دشوار' })[value] || 'ثبت نشده';
+        }
+
+        function station7AnswerText(value) {
+            return value === null ? 'بدون پاسخ' : toPersianDigits(value);
+        }
+
+        function station7Report(record) {
+            const scores = station7Scores(record.questions);
+            const lines = [
+                'گزارش تمرین ایستگاه ۷ — ضرب ضربدری',
+                `تاریخ: ${new Date(record.createdAt).toLocaleString('fa-IR')}`,
+                `نتیجه کلی: ${toPersianDigits(scores.correct)} از ۱۰ — دقت ${toPersianDigits(scores.percent)}٪`,
+                `جدول ضرب: ${toPersianDigits(scores.table)} از ۴`,
+                `جمع ذهنی: ${toPersianDigits(scores.addition)} از ۳`,
+                `ضربدری: ${toPersianDigits(scores.crosswise)} از ۳`,
+                `حس دشواری: ${station7DifficultyLabel(record.difficulty)}`,
+                '',
+                'پاسخ‌های نادرست:'
+            ];
+            record.questions.filter(question => question.correct !== true && question.category !== 'crosswise')
+                .forEach(question => {
+                    const step = question.steps[0];
+                    const source = step.entered === null
+                        ? 'منشأ نامشخص؛ پاسخی ثبت نشده است'
+                        : 'خطای مستقل در پاسخ تک‌مرحله‌ای';
+                    lines.push(`${question.q}: پاسخ شما ${station7AnswerText(step.entered)}؛ پاسخ درست ${toPersianDigits(step.expected)}؛ ${source}`);
+                });
+            lines.push('', 'ثبت گام‌های سه سؤال ضربدری:');
+            record.questions.filter(question => question.category === 'crosswise').forEach((question, index) => {
+                lines.push(`${toPersianDigits(index + 1)}. ${question.q}`);
+                question.steps.forEach(step => {
+                    const source = step.entered === step.expected
+                        ? 'درست'
+                        : station7StageErrorSource(question, step);
+                    lines.push(`  ${step.label}: شما ${station7AnswerText(step.entered)}؛ درست ${toPersianDigits(step.expected)}؛ ${source}`);
+                });
+                lines.push(`  منشأ خطای پاسخ نهایی: ${station7FinalErrorSource(question)}`);
+            });
+            return lines.join('\n');
+        }
+
+        function saveStation7Database() {
+            try {
+                localStorage.setItem('discipline_db_v13', JSON.stringify(db));
+                return true;
+            } catch (error) {
+                console.error('ایستگاه ۷: ذخیره تاریخچه تمرین ناموفق بود.', error);
+                return false;
+            }
+        }
+
+        function renderStation7History() {
+            const container = document.getElementById('station7HistoryList');
+            const history = db.multiplication.station7History || [];
+            container.innerHTML = history.slice().reverse().slice(0, 10).map(record => {
+                const scores = station7Scores(record.questions);
+                return `<div class="station7-history-item">
+                    <b>${escapeHtml(new Date(record.createdAt).toLocaleString('fa-IR'))}</b><br>
+                    نتیجه ${toPersianDigits(scores.correct)}/۱۰ (${toPersianDigits(scores.percent)}٪) •
+                    حس دشواری: ${escapeHtml(station7DifficultyLabel(record.difficulty))}
+                </div>`;
+            }).join('') || '<div class="station7-history-item">هنوز جلسه‌ای ذخیره نشده است.</div>';
+        }
+
+        function renderStation7Report() {
+            const record = db.multiplication.station7History.find(item => item.id === sesh.station7RecordId);
+            if (record) document.getElementById('station7ReportText').value = station7Report(record);
+            renderStation7History();
+        }
+
+        function saveStation7Difficulty() {
+            if (!sesh.station7RecordId) return;
+            const record = db.multiplication.station7History.find(item => item.id === sesh.station7RecordId);
+            if (!record) return;
+            record.difficulty = document.getElementById('station7Difficulty').value || null;
+            const saved = saveStation7Database();
+            document.getElementById('station7SaveStatus').textContent = saved
+                ? 'حس دشواری در تاریخچه ذخیره شد.'
+                : 'ذخیره‌سازی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.';
+            renderStation7Report();
+        }
+
+        function endStation7Session() {
+            const questions = sesh.qs;
+            const scores = station7Scores(questions);
+            const record = {
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+                createdAt: new Date().toISOString(),
+                difficulty: null,
+                questions: questions.map(question => ({
+                    category: question.category,
+                    q: question.q,
+                    correct: question.correct === true,
+                    work: question.work,
+                    steps: question.steps.map(step => ({
+                        key: step.key, label: step.label, expected: step.expected, entered: step.entered
+                    }))
+                }))
+            };
+            const stationProgress = db.multiplication.stations.station7 || (db.multiplication.stations.station7 = {});
+            stationProgress.attempts = (stationProgress.attempts || 0) + 1;
+            stationProgress.bestScore = Math.max(stationProgress.bestScore || 0, scores.percent);
+            db.multiplication.lastScore = scores.percent;
+            if (!Array.isArray(db.multiplication.station7History)) db.multiplication.station7History = [];
+            db.multiplication.station7History.push(record);
+            sesh.station7RecordId = record.id;
+
+            document.getElementById('sumCorrect').textContent = `${toPersianDigits(scores.correct)} / ۱۰`;
+            document.getElementById('sumError').textContent = toPersianDigits(10 - scores.correct);
+            document.getElementById('sumTime').textContent = '';
+            document.getElementById('sumAvg').textContent = '';
+            document.getElementById('aiFeedback').textContent = scores.correct === 10
+                ? 'آفرین! هر ۱۰ سؤال را درست پاسخ دادی.'
+                : 'کارنامه آماده است؛ گام‌های نیازمند تمرین را مرور کن.';
+            document.getElementById('progressChart').innerHTML = `دقت کلی: <b>${toPersianDigits(scores.percent)}٪</b> از ۱۰ سؤال`;
+            document.getElementById('station7CategoryScores').innerHTML = `
+                <div class="station7-summary-score">جدول ضرب<br>${toPersianDigits(scores.table)} از ۴</div>
+                <div class="station7-summary-score">جمع ذهنی<br>${toPersianDigits(scores.addition)} از ۳</div>
+                <div class="station7-summary-score">ضربدری<br>${toPersianDigits(scores.crosswise)} از ۳</div>`;
+            const otherErrors = questions.filter(question =>
+                question.category !== 'crosswise' && question.correct !== true
+            );
+            document.getElementById('station7OtherErrors').innerHTML = otherErrors.length
+                ? `<div style="margin-top:10px;"><b>پاسخ‌های نادرست:</b>${otherErrors.map(question => {
+                    const step = question.steps[0];
+                    return `<div class="station7-stage-review">
+                        <span style="direction:ltr; unicode-bidi:isolate;">${escapeHtml(question.q)}</span>:
+                        شما <b>${station7AnswerText(step.entered)}</b>؛ درست <b>${toPersianDigits(step.expected)}</b>
+                    </div>`;
+                }).join('')}</div>`
+                : '<div style="margin-top:10px;">در جدول ضرب و جمع ذهنی خطایی ثبت نشد.</div>';
+            document.getElementById('station7CrosswiseReview').innerHTML = questions
+                .filter(question => question.category === 'crosswise')
+                .map((question, index) => `<div class="station7-stage-review">
+                    <b>${toPersianDigits(index + 1)}. <span style="direction:ltr; unicode-bidi:isolate;">${escapeHtml(question.q)}</span></b>
+                    ${question.steps.map(step => {
+                        const correct = step.entered !== null && step.entered === step.expected;
+                        const result = correct
+                            ? 'درست'
+                            : station7StageErrorSource(question, step);
+                        return `<div>${escapeHtml(step.label)}: شما <b>${station7AnswerText(step.entered)}</b>؛ درست <b>${toPersianDigits(step.expected)}</b> — ${result}</div>`;
+                    }).join('')}
+                    <div><b>منشأ خطای پاسخ نهایی:</b> ${station7FinalErrorSource(question)}</div>
+                </div>`).join('');
+            document.getElementById('station7Difficulty').value = '';
+            document.getElementById('station7CopyStatus').textContent = '';
+            document.getElementById('station7SaveStatus').textContent = saveStation7Database()
+                ? 'جلسه در تاریخچه ذخیره شد؛ حس دشواری را هم ثبت کنید.'
+                : 'ذخیره‌سازی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.';
+            document.getElementById('station7Summary').style.display = 'block';
+            document.getElementById('errorLogContainer').style.display = 'none';
+            document.getElementById('screen-summary').classList.add('multiplication-summary', 'station7-summary');
+            document.getElementById('multiplicationSummaryActions').style.display = 'flex';
+            document.getElementById('defaultSummaryActions').style.display = 'none';
+            renderStation7Report();
+            nav('screen-summary');
+        }
+
+        async function copyStation7Report() {
+            const report = document.getElementById('station7ReportText');
+            const status = document.getElementById('station7CopyStatus');
+            try {
+                if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard API is unavailable');
+                await navigator.clipboard.writeText(report.value);
+                status.textContent = 'گزارش کپی شد.';
+            } catch (error) {
+                console.warn('کپی مستقیم گزارش در دسترس نبود؛ روش جایگزین فعال شد.', error);
+                report.focus();
+                report.select();
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (fallbackError) {
+                    console.warn('کپی جایگزین گزارش هم ناموفق بود.', fallbackError);
+                }
+                status.textContent = copied
+                    ? 'گزارش کپی شد.'
+                    : 'گزارش انتخاب شده است؛ آن را از منوی کپی دستگاه بردارید.';
+            }
+        }
+
         function endSession(isFailed, failMsg = null) {
             clearInterval(sesh.tObj); clearTimeout(blurTimeout);
+            if (sesh.type === 'station7') {
+                endStation7Session();
+                return;
+            }
             let totalSecs = Math.floor((Date.now() - sesh.startT)/1000);
             if (sesh.tLeft > 0) totalSecs = (sesh.qs.length * 6) - sesh.tLeft; 
             let avgSecs = totalSecs / sesh.qs.length;
@@ -1860,6 +2381,8 @@ ${x} - ${nextTen} = ${x-nextTen}
             } else if (currentMod === 'multiplication') {
                 saveDb();
             }
+            document.getElementById('station7Summary').style.display = 'none';
+            document.getElementById('screen-summary').classList.remove('station7-summary');
             document.getElementById('screen-summary').classList.toggle('multiplication-summary', currentMod === 'multiplication');
             document.getElementById('multiplicationSummaryActions').style.display = currentMod === 'multiplication' ? 'flex' : 'none';
             document.getElementById('defaultSummaryActions').style.display = currentMod === 'multiplication' ? 'none' : 'flex';
