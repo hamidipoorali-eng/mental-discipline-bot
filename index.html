@@ -301,6 +301,8 @@
         #screen-training.station7-training .numpad button[data-val="."] { display: none; }
         #screen-summary.station7-summary #sumTimeMetric,
         #screen-summary.station7-summary #sumAvgMetric { display: none; }
+        #screen-summary.station8-summary #sumTimeMetric,
+        #screen-summary.station8-summary #sumAvgMetric { display: none; }
         #screen-summary.station7-summary #errorLogContainer { display: none !important; }
         .station7-summary-section {
             margin-top: 16px; padding-top: 14px; border-top: 1px solid #e2e8f0;
@@ -325,9 +327,62 @@
             border-radius: 10px; background: #fff; color: #0f172a; font: inherit;
             line-height: 1.7; direction: rtl; user-select: text;
         }
+        #screen-training.station8-training .training-status-bar { justify-content: flex-start !important; }
+        #screen-training.station8-training #heartsContainer,
+        #screen-training.station8-training #timerText,
+        #screen-training.station8-training #answerBox,
+        #screen-training.station8-training #hintBtn,
+        #screen-training.station8-training #station7KeyboardInput,
+        #screen-training.station8-training #station7InputError,
+        #screen-training.station8-training .numpad-container { display: none !important; }
+        #screen-training.station8-training .multiplication-question-card { direction: rtl; }
+        #screen-training.station8-training #questionBox {
+            position: sticky; top: 0; z-index: 2; padding: 8px 0;
+            background: #fff; border-radius: 12px;
+            direction: rtl; unicode-bidi: plaintext; overflow-wrap: anywhere;
+            font-size: 1.45rem !important; line-height: 1.8;
+        }
+        #screen-training.station8-training #station8StepLabel {
+            display: block; margin: 0 0 12px; color: #047857; font-size: 1rem; font-weight: 800;
+        }
+        #screen-training.station8-training #station8StepEntry {
+            display: grid; gap: 12px; width: 100%; text-align: right;
+        }
+        .station8-step-prompt { color: #334155; font-size: 0.96rem; line-height: 1.8; }
+        .station8-step-error { min-height: 1.3em; color: #dc2626; font-size: 0.88rem; }
+        .station8-step-input, .station8-step-select {
+            width: 100%; min-height: 50px; padding: 9px 12px;
+            border: 1px solid #94a3b8; border-radius: 12px; background: #fff;
+            color: #0f172a; font: inherit; font-size: 1.15rem; text-align: center;
+        }
+        .station8-options { display: grid; gap: 8px; }
+        .station8-option {
+            display: flex; align-items: center; gap: 10px; min-height: 48px;
+            padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 12px;
+            background: #fff; color: #0f172a; direction: rtl;
+        }
+        .station8-option input { width: 20px; height: 20px; accent-color: #059669; }
+        .station8-next-button { min-height: 48px; }
+        .station8-menu-card { width: 100%; max-width: 520px; padding: 16px; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; }
+        .station8-menu-card h3 { margin-bottom: 8px; color: #047857; }
+        .station8-menu-card p { margin-bottom: 10px; font-size: 0.88rem; line-height: 1.7; color: #475569; }
+        .station8-menu-actions { display: grid; gap: 8px; }
+        .station8-menu-actions .btn { padding: 10px 12px; font-size: 0.92rem; }
+        .station8-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .station8-summary-score {
+            padding: 10px 6px; border: 1px solid #a7f3d0; border-radius: 12px;
+            background: #ecfdf5; color: #047857; text-align: center; font-weight: 800;
+        }
+        #station8ReportText {
+            width: 100%; min-height: 220px; padding: 10px; border: 1px solid #cbd5e1;
+            border-radius: 10px; background: #fff; color: #0f172a; font: inherit;
+            line-height: 1.7; direction: rtl; user-select: text;
+        }
         @media (max-width: 380px) {
             .station7-summary-grid { grid-template-columns: 1fr; }
+            .station8-summary-grid { grid-template-columns: 1fr; }
             #screen-training.station7-training #questionBox { font-size: 1.9rem !important; }
+            #screen-training.station8-training #questionBox { font-size: 1.2rem !important; }
         }
         @media (max-height: 700px) {
             #screen-training.multiplication-training .arena { justify-content: flex-start; padding-top: 10px; }
@@ -513,6 +568,35 @@
         <div class="container" id="multiplicationRoadmap"></div>
     </div>
 
+    <div id="screen-station8-menu" class="screen">
+        <div class="header">
+            <button onclick="nav('screen-multiplication-roadmap')" aria-label="بازگشت به مسیر ضرب">➔</button>
+            <div class="header-title">تمرین ایستگاه ۸</div>
+            <div style="width:45px"></div>
+        </div>
+        <div class="container">
+            <div class="station8-menu-card">
+                <h3>تمرین ترکیبی</h3>
+                <p>یک جلسهٔ بدون زمان‌سنج شامل دقیقاً ۵ سؤال عددی و ۵ مسئلهٔ کاربردی است.</p>
+                <div class="station8-menu-actions">
+                    <button class="btn primary-btn" type="button" onclick="beginStation8Practice('combined')">شروع جلسهٔ ۱۰ سؤالی</button>
+                    <button class="btn outline-btn" id="station8ResumeButton" type="button" onclick="resumeStation8Practice()" hidden>ادامهٔ جلسهٔ ناتمام</button>
+                </div>
+            </div>
+            <div class="station8-menu-card">
+                <h3>تمرین مستقل مهارت‌ها</h3>
+                <p>هر مهارت را جداگانه تمرین کنید. در تمرین کران هدایت‌شده، صورت ساخت کران‌ها نیز نمایش داده می‌شود.</p>
+                <div class="station8-menu-actions" id="station8SkillActions"></div>
+            </div>
+            <div class="station8-menu-card">
+                <h3>مسائل زندگی واقعی</h3>
+                <p>مسئله‌ها واحد یکسان و روشن دارند؛ می‌توانید همهٔ موضوع‌ها یا یک موضوع را انتخاب کنید.</p>
+                <div class="station8-menu-actions" id="station8ScenarioActions"></div>
+            </div>
+            <button class="btn outline-btn" type="button" onclick="openMultiplicationStation('station8')">مطالعهٔ جزوه</button>
+        </div>
+    </div>
+
     <div id="screen-phases" class="screen">
         <div class="header">
             <button onclick="nav('screen-math-menu')">➔</button>
@@ -572,6 +656,7 @@
         </div>
         <div class="guide-start-bar">
             <a id="multiplicationGuideDirectLink" class="btn outline-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none; max-width:700px; margin:0 auto 10px; font-size:0.9rem;">اگر جزوه در این صفحه نمایش داده نشد، PDF را مستقیم باز کنید</a>
+            <button class="btn outline-btn" id="station8PracticeMenuButton" type="button" onclick="openStation8Menu()" style="display:none; max-width:700px; margin:0 auto 10px;">انتخاب نوع تمرین</button>
             <button class="btn primary-btn guide-start-button" onclick="startMultiplicationStationExam()">شروع آزمون ۱۰ سوالی این ایستگاه 🎯</button>
         </div>
     </div>
@@ -607,6 +692,8 @@
                 <div class="answer-box" id="answerBox"></div>
                 <input id="station7KeyboardInput" type="text" inputmode="numeric" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="8" aria-label="پاسخ عددی" placeholder="پاسخ را وارد کنید" style="display:none;">
                 <div id="station7InputError" role="alert"></div>
+                <div id="station8StepLabel" style="display:none;"></div>
+                <div id="station8StepEntry" style="display:none;"></div>
             </div>
         </div>
         <div class="numpad-container">
@@ -869,6 +956,40 @@
                         <div id="station7HistoryList"></div>
                     </div>
                 </div>
+                <div id="station8Summary" style="display:none;">
+                    <div class="station7-summary-section">
+                        <h3>امتیاز شش مهارت اصلی</h3>
+                        <div id="station8SkillScores" class="station8-summary-grid"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>بررسی جداگانهٔ گام‌های ضرب ضربدری</h3>
+                        <div id="station8CrosswiseReview"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>بررسی پاسخ هر مرحله و منشأ احتمالی خطا</h3>
+                        <div id="station8StageReview"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>حس دشواری این جلسه</h3>
+                        <select id="station8Difficulty" aria-label="حس دشواری این جلسه">
+                            <option value="">انتخاب کنید</option>
+                            <option value="easy">آسان</option>
+                            <option value="focused">کمی تمرکز</option>
+                            <option value="difficult">دشوار</option>
+                        </select>
+                        <div id="station8SaveStatus" role="status" style="margin-top:6px; font-size:0.85rem;"></div>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>گزارش قابل ارسال</h3>
+                        <button class="btn outline-btn" type="button" onclick="copyStation8Report()" style="margin-bottom:8px;">کپی گزارش متنی</button>
+                        <div id="station8CopyStatus" role="status" style="margin-bottom:6px; font-size:0.85rem;"></div>
+                        <textarea id="station8ReportText" readonly aria-label="گزارش متنی تمرین"></textarea>
+                    </div>
+                    <div class="station7-summary-section">
+                        <h3>تاریخچهٔ ایستگاه ۸</h3>
+                        <div id="station8HistoryList"></div>
+                    </div>
+                </div>
             </div>
             <div id="defaultSummaryActions" style="width:100%; max-width:400px; display:flex; flex-direction:column; gap:10px;">
                 <button class="btn tg-btn" onclick="shareToTelegram()">اشتراک‌گذاری در تلگرام</button>
@@ -890,6 +1011,7 @@
         </div>
     </div>
 
+    <script src="station8_math.js"></script>
     <script>
         let tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
         function tgClose() { if(tg) tg.close(); }
@@ -1014,6 +1136,11 @@
                 title: "ایستگاه ۷: ضرب ضربدری دو رقمی در دو رقمی",
                 guide: "station7_v1.0.pdf",
                 techs: []
+            },
+            station8: {
+                title: "ایستگاه ۸: تخمین و خودسنجی",
+                guide: "station8_v1.0.pdf",
+                techs: []
             }
         };
 
@@ -1025,7 +1152,8 @@
             { key: 'station4', title: multiplicationStations.station4.title, active: true },
             { key: 'station5', title: multiplicationStations.station5.title, active: true },
             { key: 'station6', title: multiplicationStations.station6.title, active: true },
-            { key: 'station7', title: multiplicationStations.station7.title, active: true }
+            { key: 'station7', title: multiplicationStations.station7.title, active: true },
+            { key: 'station8', title: multiplicationStations.station8.title, active: true }
         ];
 
         function saveDb() { try { localStorage.setItem('discipline_db_v13', JSON.stringify(db)); } catch(e){} }
@@ -1060,6 +1188,7 @@
             if (!db.multiplication) db.multiplication = { lastScore: 0, stations: {} };
             if (!db.multiplication.stations) db.multiplication.stations = {};
             if (!Array.isArray(db.multiplication.station7History)) db.multiplication.station7History = [];
+            if (!Array.isArray(db.multiplication.station8History)) db.multiplication.station8History = [];
         }
         
         window.onload = () => { 
@@ -1146,16 +1275,59 @@
                 const progress = db.multiplication.stations[station.key] || {};
                 const card = document.createElement('div');
                 card.className = `mult-station-card ${station.active ? 'active' : 'locked'}`;
+                const isStation8 = station.key === 'station8';
                 const status = station.active
-                    ? `✅ فعال • ${station.key === 'station7' ? `${progress.attempts || 0} جلسه` : progress.passed ? 'تکمیل شده' : '۱۰ سؤال تمرینی'}${progress.bestScore !== undefined ? ` • بهترین نتیجه ${progress.bestScore}%` : ''}`
+                    ? `✅ فعال • ${['station7', 'station8'].includes(station.key) ? `${progress.attempts || 0} جلسه` : progress.passed ? 'تکمیل شده' : '۱۰ سؤال تمرینی'}${progress.bestScore !== undefined ? ` • بهترین نتیجه ${progress.bestScore}%` : ''}`
                     : '🔒 قفل / به‌زودی';
+                const actions = isStation8
+                    ? `<div class="mult-station-actions">
+                        <button class="btn primary-btn" onclick="openMultiplicationStation('station8')">جزوه</button>
+                        <button class="btn outline-btn" onclick="openStation8Menu()">انتخاب تمرین</button>
+                    </div>`
+                    : `<div class="mult-station-actions"><button class="btn primary-btn" onclick="openMultiplicationStation('${station.key}')">مشاهده جزوه</button></div>`;
                 card.innerHTML = `
                     <div class="phase-header"><span class="mult-station-title">${station.title}</span><span>${station.active ? '✅' : '🔒'}</span></div>
                     <div class="mult-station-meta">${status}</div>
-                    ${station.active ? `<div class="mult-station-actions"><button class="btn primary-btn" onclick="openMultiplicationStation('${station.key}')">مشاهده جزوه</button></div>` : ''}
+                    ${station.active ? actions : ''}
                 `;
                 container.appendChild(card);
             });
+        }
+
+        const station8SkillChoices = [
+            { key: 'rounding', label: 'گرد کردن به نزدیک‌ترین دهگان' },
+            { key: 'estimate', label: 'تخمین ضرب و صفرهای انتهایی' },
+            { key: 'direction', label: 'پیش‌بینی جهت اختلاف' },
+            { key: 'bounds-guided', label: 'تعیین کران‌ها با راهنمایی' },
+            { key: 'bounds-independent', label: 'تعیین کران‌ها به‌صورت مستقل' },
+            { key: 'ones', label: 'بررسی رقم یکان' },
+            { key: 'elimination', label: 'رد پاسخ‌های نامعتبر' }
+        ];
+
+        const station8Scenarios = [
+            { key: 'all', label: 'ترکیبی از همهٔ موضوع‌ها' },
+            { key: 'purchase', label: 'خرید' },
+            { key: 'bill', label: 'بررسی صورت‌حساب' },
+            { key: 'packages', label: 'شمارش اقلام و بسته‌ها' },
+            { key: 'measurement', label: 'اندازه‌گیری' }
+        ];
+
+        function openStation8Menu() {
+            currentMod = 'multiplication';
+            actionPhase = 'station8';
+            renderStation8Menu();
+            nav('screen-station8-menu');
+        }
+
+        function renderStation8Menu() {
+            const resumeButton = document.getElementById('station8ResumeButton');
+            resumeButton.hidden = !db.multiplication.station8Resume;
+            document.getElementById('station8SkillActions').innerHTML = station8SkillChoices.map(skill =>
+                `<button class="btn outline-btn" type="button" onclick="beginStation8Practice('skill','${skill.key}')">${escapeHtml(skill.label)}</button>`
+            ).join('');
+            document.getElementById('station8ScenarioActions').innerHTML = station8Scenarios.map(scenario =>
+                `<button class="btn outline-btn" type="button" onclick="beginStation8Practice('realworld',null,'${scenario.key}')">${escapeHtml(scenario.label)}</button>`
+            ).join('');
         }
 
         function openMultiplicationStation(stationKey) {
@@ -1172,7 +1344,10 @@
             document.getElementById('multiplicationGuideFrame').src = guideUrl;
             const directLink = document.getElementById('multiplicationGuideDirectLink');
             directLink.href = guideUrl;
-            directLink.style.display = stationKey === 'station7' ? 'block' : 'none';
+            directLink.style.display = ['station7', 'station8'].includes(stationKey) ? 'block' : 'none';
+            document.getElementById('station8PracticeMenuButton').style.display = stationKey === 'station8' ? 'block' : 'none';
+            document.querySelector('#screen-multiplication-guide .guide-start-button').textContent =
+                stationKey === 'station8' ? 'شروع تمرین ترکیبی ۱۰ سؤالی 🎯' : 'شروع آزمون ۱۰ سوالی این ایستگاه 🎯';
         }
 
         function restartMultiplicationStationExam() {
@@ -1181,6 +1356,10 @@
             actionDay = 1;
             if (actionPhase === 'station7') {
                 startStation7Practice();
+                return;
+            }
+            if (actionPhase === 'station8') {
+                beginStation8Practice(sesh.station8Mode || 'combined', sesh.station8Skill || null, sesh.station8Scenario || 'all');
                 return;
             }
             startSession('multiplication', actionPhase, 'day', 1);
@@ -1197,6 +1376,10 @@
         function startMultiplicationStationExam() {
             if (actionPhase === 'station7') {
                 startStation7Practice();
+                return;
+            }
+            if (actionPhase === 'station8') {
+                beginStation8Practice('combined');
                 return;
             }
             document.getElementById('multiplicationGuideFrame').src = 'about:blank';
@@ -1219,6 +1402,232 @@
             document.getElementById('trainingTitle').textContent = multiplicationStations.station7.title;
             document.getElementById('multiplicationGuideFrame').src = 'about:blank';
             initArena();
+        }
+
+        function station8StepsFor(question, mode, skill) {
+            const firstBounds = Station8Math.factorBounds(question.first);
+            const secondBounds = Station8Math.factorBounds(question.second);
+            const resultUnit = question.resultUnit ? ` (${question.resultUnit})` : '';
+            const allSteps = [
+                { key: 'roundFirst', skill: 'rounding', label: `گرد کردن ${toPersianDigits(question.first)} به نزدیک‌ترین دهگان`, type: 'number', expected: question.roundedFirst },
+                { key: 'roundSecond', skill: 'rounding', label: `گرد کردن ${toPersianDigits(question.second)} به نزدیک‌ترین دهگان`, type: 'number', expected: question.roundedSecond },
+                { key: 'estimate', skill: 'estimate', label: `حاصل تقریبی ${toPersianDigits(question.roundedFirst)} × ${toPersianDigits(question.roundedSecond)} را با صفرهای انتهایی بنویسید${resultUnit}`, type: 'number', expected: question.estimate },
+                {
+                    key: 'direction', skill: 'direction',
+                    label: 'حاصل واقعی نسبت به تخمین چه جهتی دارد؟',
+                    type: 'select', expected: question.direction,
+                    choices: [
+                        { value: 'higher', label: 'بیشتر از تخمین' },
+                        { value: 'lower', label: 'کمتر از تخمین' },
+                        { value: 'equal', label: 'برابر با تخمین' },
+                        { value: 'unknown', label: 'از جهت گرد کردن نامشخص' }
+                    ]
+                },
+                {
+                    key: 'lower', skill: 'bounds',
+                    label: mode === 'skill' && skill === 'bounds-guided'
+                        ? `با توجه به دهگان‌های پایین: ${toPersianDigits(firstBounds.lower)} × ${toPersianDigits(secondBounds.lower)}؛ کران پایین حاصل را بنویسید${resultUnit}`
+                        : `کران پایین حاصل را از دهگان‌های پایین دو عامل پیدا کنید${resultUnit}`,
+                    type: 'number', expected: question.bounds.lower
+                },
+                {
+                    key: 'upper', skill: 'bounds',
+                    label: mode === 'skill' && skill === 'bounds-guided'
+                        ? `با توجه به دهگان‌های بالا: ${toPersianDigits(firstBounds.upper)} × ${toPersianDigits(secondBounds.upper)}؛ کران بالای حاصل را بنویسید${resultUnit}`
+                        : `کران بالای حاصل را از دهگان‌های بالای دو عامل پیدا کنید${resultUnit}`,
+                    type: 'number', expected: question.bounds.upper
+                },
+                { key: 'ones', skill: 'ones', label: 'رقم یکان حاصل ضرب را پیدا کنید', type: 'number', expected: question.ones },
+                {
+                    key: 'elimination', skill: 'elimination',
+                    label: 'همهٔ گزینه‌هایی را علامت بزنید که با کران‌ها یا رقم یکان قابل رد هستند',
+                    type: 'multiple', expected: question.options.filter(option => option.rejectable).map(option => option.value)
+                },
+                { key: 'right', skill: 'crosswise', label: 'ضرب یکان‌ها را کامل بنویسید (برای انتقال راست)', type: 'number', expected: question.crosswise.rightProduct },
+                { key: 'middle', skill: 'crosswise', label: 'حاصل دو ضرب متقاطع به‌علاوهٔ انتقال مرحلهٔ راست', type: 'number', expected: question.crosswise.middleTotal },
+                { key: 'left', skill: 'crosswise', label: 'حاصل ضرب دهگان‌ها به‌علاوهٔ انتقال مرحلهٔ وسط', type: 'number', expected: question.crosswise.leftTotal },
+                { key: 'final', skill: 'crosswise', label: `نتیجهٔ نهایی ضرب را بنویسید${resultUnit}`, type: 'number', expected: question.crosswise.product }
+            ];
+            if (mode !== 'skill') return allSteps;
+            if (skill === 'rounding') return allSteps.filter(step => step.skill === 'rounding');
+            if (skill === 'estimate') return allSteps.filter(step => step.key === 'estimate');
+            if (skill === 'direction') return allSteps.filter(step => step.key === 'direction');
+            if (skill === 'bounds-guided' || skill === 'bounds-independent') return allSteps.filter(step => step.skill === 'bounds');
+            if (skill === 'ones') return allSteps.filter(step => step.skill === 'ones');
+            if (skill === 'elimination') return allSteps.filter(step => step.skill === 'elimination');
+            return allSteps;
+        }
+
+        function beginStation8Practice(mode = 'combined', skill = null, scenario = 'all') {
+            if (db.multiplication.station8Resume && !window.confirm('یک جلسهٔ ناتمام ذخیره شده است. با شروع تمرین تازه، این جلسهٔ ناتمام جایگزین می‌شود. ادامه می‌دهید؟')) {
+                return;
+            }
+            const questions = Station8Math.createQuestionSet(mode, scenario);
+            questions.forEach(question => {
+                question.steps = station8StepsFor(question, mode, skill);
+                question.steps.forEach(step => { step.entered = null; });
+            });
+            sesh = {
+                type: 'station8', mod: 'multiplication', phase: 'station8',
+                station8Mode: mode, station8Skill: skill, station8Scenario: scenario,
+                qs: questions, qIndex: 0, station8StepIndex: 0, station8Draft: null,
+                errs: 0, errLog: [], skips: 0, startT: Date.now(), tLeft: 0,
+                maxErr: 10, isReview: false
+            };
+            currentMod = 'multiplication';
+            actionMod = 'multiplication';
+            actionPhase = 'station8';
+            actionPart = null;
+            actionDay = 1;
+            document.getElementById('trainingTitle').textContent = multiplicationStations.station8.title;
+            document.getElementById('multiplicationGuideFrame').src = 'about:blank';
+            saveStation8Progress();
+            initArena();
+        }
+
+        function resumeStation8Practice() {
+            const saved = db.multiplication.station8Resume;
+            if (!saved || saved.version !== 1 || !Array.isArray(saved.qs) || saved.qs.length !== 10) {
+                console.error('ایستگاه ۸: جلسهٔ ذخیره‌شده معتبر نیست.', saved);
+                window.alert('جلسهٔ ناتمام قابل‌بازیابی نیست. لطفاً یک تمرین تازه شروع کنید.');
+                return;
+            }
+            sesh = {
+                ...saved,
+                type: 'station8', mod: 'multiplication', phase: 'station8',
+                errs: 0, errLog: [], skips: 0, startT: Date.now(), tLeft: 0,
+                maxErr: 10, isReview: false
+            };
+            currentMod = 'multiplication';
+            actionMod = 'multiplication';
+            actionPhase = 'station8';
+            document.getElementById('trainingTitle').textContent = multiplicationStations.station8.title;
+            initArena();
+        }
+
+        function saveStation8Progress() {
+            if (!sesh || sesh.type !== 'station8') return false;
+            db.multiplication.station8Resume = Station8Math.createResumeSnapshot(sesh);
+            const saved = saveStation8Database();
+            sesh.station8SaveFailed = !saved;
+            return saved;
+        }
+
+        function readStation8Draft(step) {
+            const container = document.getElementById('station8StepEntry');
+            if (step.type === 'multiple') {
+                return Array.from(container.querySelectorAll('input[type="checkbox"]:checked'))
+                    .map(input => Number(input.value));
+            }
+            const input = container.querySelector('[data-station8-answer]');
+            return input ? input.value : '';
+        }
+
+        function renderStation8Step() {
+            const question = sesh.qs[sesh.qIndex];
+            const step = question.steps[sesh.station8StepIndex];
+            const label = document.getElementById('station8StepLabel');
+            const container = document.getElementById('station8StepEntry');
+            label.textContent = `گام ${toPersianDigits(sesh.station8StepIndex + 1)} از ${toPersianDigits(question.steps.length)}: ${step.label}`;
+            let inputMarkup = '';
+            if (step.type === 'number') {
+                inputMarkup = `<input class="station8-step-input" data-station8-answer type="text" inputmode="numeric" autocomplete="off" maxlength="8" aria-label="${escapeHtml(step.label)}" placeholder="پاسخ عددی">`;
+            } else if (step.type === 'select') {
+                inputMarkup = `<select class="station8-step-select" data-station8-answer aria-label="${escapeHtml(step.label)}">
+                    <option value="">انتخاب کنید</option>
+                    ${step.choices.map(choice => `<option value="${choice.value}">${choice.label}</option>`).join('')}
+                </select>`;
+            } else {
+                inputMarkup = `<div class="station8-options">${question.options.map(option => `
+                    <label class="station8-option">
+                        <input type="checkbox" value="${option.value}">
+                        <span>${toPersianDigits(option.value)} ${question.resultUnit ? escapeHtml(question.resultUnit) : ''}</span>
+                    </label>`).join('')}</div>`;
+            }
+            container.innerHTML = `
+                <div class="station8-step-prompt">${step.type === 'multiple' ? 'گزینه‌های ردشدنی را انتخاب کنید؛ گزینه‌های دیگر «هنوز رد نشده‌اند» و لزوماً پاسخ درست نیستند.' : 'پاسخ این گام را وارد کنید؛ پاسخ درست تا پایان جلسه نمایش داده نمی‌شود.'}</div>
+                ${inputMarkup}
+                <div id="station8StepError" class="station8-step-error" role="alert"></div>
+                <button class="btn primary-btn station8-next-button" type="button" onclick="submitStation8Step()">ثبت گام و ادامه</button>
+                <button class="btn outline-btn station8-next-button" type="button" onclick="skipStation8Step()">بدون پاسخ از این گام بگذر</button>`;
+            if (sesh.station8SaveFailed) {
+                document.getElementById('station8StepError').textContent =
+                    'ذخیرهٔ خودکار در این دستگاه ناموفق شد؛ ادامهٔ جلسه ممکن است پس از بستن صفحه باقی نماند.';
+            }
+
+            if (sesh.station8Draft !== null && sesh.station8Draft !== undefined) {
+                if (step.type === 'multiple') {
+                    const selected = new Set(sesh.station8Draft);
+                    container.querySelectorAll('input[type="checkbox"]').forEach(input => {
+                        input.checked = selected.has(Number(input.value));
+                    });
+                } else {
+                    const input = container.querySelector('[data-station8-answer]');
+                    if (input) input.value = sesh.station8Draft;
+                }
+            }
+            container.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener(input.type === 'checkbox' || input.tagName === 'SELECT' ? 'change' : 'input', () => {
+                    sesh.station8Draft = readStation8Draft(step);
+                    const saved = saveStation8Progress();
+                    document.getElementById('station8StepError').textContent = saved
+                        ? ''
+                        : 'ذخیرهٔ خودکار ناموفق شد؛ ادامهٔ جلسه ممکن است پس از بستن صفحه باقی نماند.';
+                });
+            });
+        }
+
+        function recordStation8Step(value) {
+            const question = sesh.qs[sesh.qIndex];
+            question.steps[sesh.station8StepIndex].entered = value;
+            sesh.station8Draft = null;
+            sesh.station8StepIndex++;
+            if (sesh.station8StepIndex >= question.steps.length) {
+                question.correct = question.steps.every(step => station8StepCorrect(step));
+                sesh.errs = sesh.qs.slice(0, sesh.qIndex + 1).filter(item => item.correct === false).length;
+                sesh.qIndex++;
+                sesh.station8StepIndex = 0;
+                if (sesh.qIndex >= sesh.qs.length) {
+                    endSession(false);
+                    return;
+                }
+            }
+            saveStation8Progress();
+            loadQ();
+        }
+
+        function station8StepCorrect(step) {
+            return Station8Math.isStepCorrect(step);
+        }
+
+        function submitStation8Step() {
+            const question = sesh.qs[sesh.qIndex];
+            const step = question.steps[sesh.station8StepIndex];
+            const raw = readStation8Draft(step);
+            if (step.type === 'number') {
+                const normalized = Station8Math.normalizeDigits(raw);
+                if (!/^\d+$/.test(normalized)) {
+                    document.getElementById('station8StepError').textContent = 'یک عدد صحیح نامنفی وارد کنید.';
+                    return;
+                }
+                const numericAnswer = Number(normalized);
+                if (!Number.isSafeInteger(numericAnswer)) {
+                    document.getElementById('station8StepError').textContent = 'عدد واردشده خارج از محدودهٔ مجاز است.';
+                    return;
+                }
+                recordStation8Step(numericAnswer);
+                return;
+            }
+            if (step.type === 'select' && !raw) {
+                document.getElementById('station8StepError').textContent = 'یکی از گزینه‌ها را انتخاب کنید.';
+                return;
+            }
+            recordStation8Step(step.type === 'multiple' ? raw : raw);
+        }
+
+        function skipStation8Step() {
+            sesh.skips++;
+            recordStation8Step(null);
         }
 
         function backFromSlides() {
@@ -2014,13 +2423,17 @@ ${x} - ${nextTen} = ${x-nextTen}
         function initArena() {
             document.getElementById('screen-training').classList.toggle('multiplication-training', currentMod === 'multiplication');
             document.getElementById('screen-training').classList.toggle('station7-training', sesh.type === 'station7');
+            document.getElementById('screen-training').classList.toggle('station8-training', sesh.type === 'station8');
+            document.getElementById('station7Summary').style.display = 'none';
+            document.getElementById('station8Summary').style.display = 'none';
+            document.getElementById('screen-summary').classList.remove('station7-summary', 'station8-summary');
             nav('screen-training');
             sesh.startT = Date.now();
             clearInterval(sesh.tObj); clearTimeout(blurTimeout);
             let tt = document.getElementById('timerText');
             tt.classList.remove('timer-danger');
             let isRev = false;
-            if (sesh.type !== 'day' && sesh.type !== 'station7') isRev = true;
+            if (sesh.type !== 'day' && sesh.type !== 'station7' && sesh.type !== 'station8') isRev = true;
             
             if (isRev) {
                 if (sesh.type === 'comp_final') sesh.tLeft = (sesh.mod === 'addsub') ? 120 : 90; 
@@ -2043,7 +2456,7 @@ ${x} - ${nextTen} = ${x-nextTen}
                         endSession(true, "تایم اوت شدی!");
                     }
                 }, 1000);
-            } else if (sesh.type !== 'station7') {
+            } else if (sesh.type !== 'station7' && sesh.type !== 'station8') {
                 sesh.tObj = setInterval(() => { tt.textContent = formatTime(Math.floor((Date.now() - sesh.startT)/1000)); }, 1000);
             } else {
                 tt.textContent = '';
@@ -2060,14 +2473,22 @@ ${x} - ${nextTen} = ${x-nextTen}
             qb.style.opacity = '1'; qb.classList.remove('blur-text');
             clearTimeout(blurTimeout);
             let qData = sesh.qs[sesh.qIndex];
-            qb.textContent = qData.q;
+            qb.textContent = sesh.type === 'station8' ? toPersianDigits(qData.prompt) : qData.q;
             const isStation7 = sesh.type === 'station7';
+            const isStation8 = sesh.type === 'station8';
+            if (isStation8) {
+                qb.style.direction = qData.kind === 'numeric' ? 'ltr' : 'rtl';
+                qb.style.unicodeBidi = 'isolate';
+            } else {
+                qb.style.direction = 'ltr';
+                qb.style.unicodeBidi = 'isolate';
+            }
             document.getElementById('progressText').textContent = currentMod === 'multiplication'
                 ? `${toPersianDigits(sesh.qIndex + 1)} از ${toPersianDigits(sesh.qs.length)}`
                 : `${sesh.qIndex + 1}/${sesh.qs.length}`;
             const techniqueLabel = document.getElementById('multiplicationTechniqueLabel');
-            techniqueLabel.style.display = currentMod === 'multiplication' && !isStation7 ? 'inline-flex' : 'none';
-            if (currentMod === 'multiplication' && !isStation7) {
+            techniqueLabel.style.display = currentMod === 'multiplication' && !isStation7 && !isStation8 ? 'inline-flex' : 'none';
+            if (currentMod === 'multiplication' && !isStation7 && !isStation8) {
                 techniqueLabel.textContent = multiplicationStations[actionPhase]?.title || 'ضرب ذهنی';
             }
             let hintBtn = document.getElementById('hintBtn');
@@ -2076,9 +2497,13 @@ ${x} - ${nextTen} = ${x-nextTen}
             keyboardInput.style.display = isStation7 ? 'block' : 'none';
             const stepLabel = document.getElementById('station7StepLabel');
             stepLabel.style.display = isStation7 ? 'block' : 'none';
+            document.getElementById('station8StepLabel').style.display = isStation8 ? 'block' : 'none';
+            document.getElementById('station8StepEntry').style.display = isStation8 ? 'grid' : 'none';
             if (isStation7) {
                 sesh.station7StepIndex = 0;
                 renderStation7Step();
+            } else if (isStation8) {
+                renderStation8Step();
             } else {
                 stepLabel.textContent = '';
             }
@@ -2148,6 +2573,7 @@ ${x} - ${nextTen} = ${x-nextTen}
             }
         });
         document.getElementById('station7Difficulty').addEventListener('change', saveStation7Difficulty);
+        document.getElementById('station8Difficulty').addEventListener('change', saveStation8Difficulty);
         function clearAnswer() {
             playClick();
             currentInput = currentInput.slice(0,-1);
@@ -2207,6 +2633,10 @@ ${x} - ${nextTen} = ${x-nextTen}
                 recordStation7Step(null);
                 return;
             }
+            if (sesh.type === 'station8') {
+                skipStation8Step();
+                return;
+            }
             let qData = sesh.qs[sesh.qIndex];
             if(qData.a === null) try { qData.a = eval(qData.q.replace('×','*').replace('÷','/').replace('٪ از','/100*')); } catch(e){ qData.a = 0; }
             sesh.skips++;
@@ -2239,6 +2669,10 @@ ${x} - ${nextTen} = ${x-nextTen}
                 submitStation7Step();
                 return;
             }
+            if (sesh.type === 'station8') {
+                submitStation8Step();
+                return;
+            }
             let userAns = parseFloat(currentInput);
             if (isNaN(userAns)) return;
             let qData = sesh.qs[sesh.qIndex];
@@ -2263,7 +2697,283 @@ ${x} - ${nextTen} = ${x-nextTen}
             advanceQuestion();
         }
 
-        function abortTraining() { clearInterval(sesh.tObj); clearTimeout(blurTimeout); returnFromSummary(); }
+        function abortTraining() {
+            clearInterval(sesh.tObj); clearTimeout(blurTimeout);
+            if (sesh.type === 'station8') saveStation8Progress();
+            returnFromSummary();
+        }
+
+        function station8Scores(questions) {
+            return Station8Math.scoreQuestions(questions);
+        }
+
+        function station8StepSource(question, step) {
+            if (station8StepCorrect(step)) return 'درست';
+            if (step.entered === null || step.entered === undefined) return 'منشأ نامشخص؛ پاسخی ثبت نشده است';
+            if (step.key === 'estimate') {
+                const first = question.steps.find(item => item.key === 'roundFirst');
+                const second = question.steps.find(item => item.key === 'roundSecond');
+                if (!first || !second || !Number.isInteger(first.entered) || !Number.isInteger(second.entered)) {
+                    return 'منشأ نامشخص؛ گرد کردن هر دو عامل ثبت نشده است';
+                }
+                return step.entered === first.entered * second.entered
+                    ? 'احتمالاً منتقل‌شده از گرد کردن عامل‌ها'
+                    : 'خطای مستقل در تخمین حاصل';
+            }
+            if (step.key === 'direction') {
+                const first = question.steps.find(item => item.key === 'roundFirst');
+                const second = question.steps.find(item => item.key === 'roundSecond');
+                if (!first || !second || !Number.isInteger(first.entered) || !Number.isInteger(second.entered)) {
+                    return 'منشأ نامشخص؛ گرد کردن هر دو عامل ثبت نشده است';
+                }
+                return step.entered === Station8Math.expectedDirection(question.first, question.second, first.entered, second.entered)
+                    ? 'احتمالاً منتقل‌شده از جهت گرد کردن'
+                    : 'خطای مستقل در پیش‌بینی جهت';
+            }
+            if (step.key === 'elimination') {
+                const lower = question.steps.find(item => item.key === 'lower');
+                const upper = question.steps.find(item => item.key === 'upper');
+                const ones = question.steps.find(item => item.key === 'ones');
+                if (!lower || !upper || !ones || !Number.isInteger(lower.entered) || !Number.isInteger(upper.entered) || !Number.isInteger(ones.entered)) {
+                    return 'منشأ نامشخص؛ پاسخ کران‌ها یا رقم یکان ثبت نشده است';
+                }
+                const evidenceBased = question.options
+                    .filter(option => Station8Math.canRejectOption(option.value, { lower: lower.entered, upper: upper.entered }, ones.entered))
+                    .map(option => option.value).sort((a, b) => a - b);
+                const entered = Array.isArray(step.entered) ? step.entered.slice().sort((a, b) => a - b) : [];
+                const followsEvidence = entered.length === evidenceBased.length &&
+                    entered.every((value, index) => value === evidenceBased[index]);
+                return followsEvidence
+                    ? 'احتمالاً منتقل‌شده از کران‌ها یا رقم یکان'
+                    : 'خطای مستقل در بررسی گزینه‌ها';
+            }
+            if (['right', 'middle', 'left', 'final'].includes(step.key)) {
+                if (step.key === 'right') return 'خطای مستقل در ضرب یکان‌ها';
+                const right = question.steps.find(item => item.key === 'right');
+                const middle = question.steps.find(item => item.key === 'middle');
+                const left = question.steps.find(item => item.key === 'left');
+                if (step.key === 'middle') {
+                    if (!right || !Number.isInteger(right.entered)) return 'منشأ نامشخص؛ مرحلهٔ راست ثبت نشده است';
+                    return step.entered === question.crosswise.middleCrossProduct + Math.floor(right.entered / 10)
+                        ? 'خطای منتقل‌شده از انتقال مرحلهٔ راست'
+                        : 'خطای مستقل در ضرب‌های متقاطع';
+                }
+                if (step.key === 'left') {
+                    if (!middle || !Number.isInteger(middle.entered)) return 'منشأ نامشخص؛ مرحلهٔ وسط ثبت نشده است';
+                    return step.entered === question.crosswise.leftProduct + Math.floor(middle.entered / 10)
+                        ? 'خطای منتقل‌شده از انتقال مرحلهٔ وسط'
+                        : 'خطای مستقل در ضرب دهگان‌ها';
+                }
+                if (![right, middle, left].every(item => item && Number.isInteger(item.entered))) {
+                    return 'منشأ نامشخص؛ یکی از مراحل قبلی ثبت نشده است';
+                }
+                const composed = left.entered * 100 + (middle.entered % 10) * 10 + (right.entered % 10);
+                return composed === step.entered && [right, middle, left].some(item => !station8StepCorrect(item))
+                    ? 'خطای منتقل‌شده از مراحل قبلی'
+                    : 'خطای مستقل در پاسخ نهایی';
+            }
+            return 'خطای مستقل یا منشأ نامشخص';
+        }
+
+        function station8AnswerText(value) {
+            if (value === null || value === undefined) return 'بدون پاسخ';
+            if (Array.isArray(value)) return value.length ? value.map(toPersianDigits).join('، ') : 'هیچ گزینه‌ای انتخاب نشد';
+            return typeof value === 'string' && ['higher', 'lower', 'equal', 'unknown'].includes(value)
+                ? ({ higher: 'بیشتر از تخمین', lower: 'کمتر از تخمین', equal: 'برابر با تخمین', unknown: 'نامشخص' })[value]
+                : toPersianDigits(value);
+        }
+
+        function station8StepAnswerText(question, step, value) {
+            const text = station8AnswerText(value);
+            if (!question.resultUnit || value === null || value === undefined) return text;
+            if (Array.isArray(value)) {
+                return value.length
+                    ? value.map(item => `${toPersianDigits(item)} ${question.resultUnit}`).join('، ')
+                    : text;
+            }
+            if (['estimate', 'lower', 'upper', 'final'].includes(step.key)) return `${text} ${question.resultUnit}`;
+            return text;
+        }
+
+        function station8Report(record) {
+            const scores = station8Scores(record.questions);
+            const selectedSkill = station8SkillChoices.find(item => item.key === record.skill);
+            const scoreLabels = record.mode === 'skill'
+                ? [[
+                    selectedSkill && selectedSkill.key.startsWith('bounds-') ? 'کران‌ها' : (selectedSkill?.label || 'مهارت'),
+                    selectedSkill && selectedSkill.key.startsWith('bounds-') ? 'bounds' : selectedSkill?.key
+                ]]
+                : [
+                    ['گرد کردن', 'rounding'], ['تخمین و صفرها', 'estimate'], ['جهت اختلاف', 'direction'],
+                    ['کران‌ها', 'bounds'], ['رقم یکان', 'ones'], ['رد گزینه‌ها', 'elimination']
+                ];
+            const lines = [
+                'گزارش تمرین ایستگاه ۸ — تخمین و خودسنجی',
+                `تاریخ: ${new Date(record.createdAt).toLocaleString('fa-IR')}`,
+                `حالت تمرین: ${record.mode === 'combined' ? 'ترکیبی' : record.mode === 'realworld' ? 'مسائل کاربردی' : 'مهارت مستقل'}`,
+                `نتیجهٔ کلی: ${toPersianDigits(scores.correct)} از ${toPersianDigits(record.questions.length)}`,
+                ...scoreLabels.map(([label, key]) => `${label}: ${toPersianDigits(scores[key])} از ${toPersianDigits(record.questions.length)}`),
+                `حس دشواری: ${station7DifficultyLabel(record.difficulty)}`,
+                '',
+                'پاسخ هر مرحله:'
+            ];
+            record.questions.forEach((question, index) => {
+                lines.push(`${toPersianDigits(index + 1)}. ${toPersianDigits(question.prompt)}`);
+                question.steps.filter(step => step.skill !== 'crosswise').forEach(step => {
+                    lines.push(`  ${step.label}: شما ${station8StepAnswerText(question, step, step.entered)}؛ درست ${station8StepAnswerText(question, step, step.expected)}؛ ${station8StepSource(question, step)}`);
+                });
+            });
+            lines.push('', 'بررسی مستقل گام‌های ضرب ضربدری و انتقال‌ها:');
+            record.questions.forEach((question, index) => {
+                const crosswiseSteps = question.steps.filter(step => step.skill === 'crosswise');
+                if (!crosswiseSteps.length) return;
+                lines.push(`${toPersianDigits(index + 1)}. ${toPersianDigits(question.prompt)}`);
+                crosswiseSteps.forEach(step => {
+                    lines.push(`  ${step.label}: شما ${station8StepAnswerText(question, step, step.entered)}؛ درست ${station8StepAnswerText(question, step, step.expected)}؛ ${station8StepSource(question, step)}`);
+                });
+                lines.push(`  انتقال راست: ${toPersianDigits(question.crosswise.carries.right)}؛ انتقال وسط: ${toPersianDigits(question.crosswise.carries.middle)}`);
+            });
+            return lines.join('\n');
+        }
+
+        function saveStation8Database() {
+            try {
+                const result = Station8Math.writeDatabase(localStorage, 'discipline_db_v13', db);
+                if (!result.saved) throw result.error;
+                return result.saved;
+            } catch (error) {
+                console.error('ایستگاه ۸: ذخیرهٔ تاریخچه یا پیشرفت ناموفق بود.', error);
+                return false;
+            }
+        }
+
+        function renderStation8History() {
+            const container = document.getElementById('station8HistoryList');
+            const history = db.multiplication.station8History || [];
+            container.innerHTML = history.slice().reverse().slice(0, 10).map(record => {
+                const scores = station8Scores(record.questions);
+                return `<div class="station7-history-item">
+                    <b>${escapeHtml(new Date(record.createdAt).toLocaleString('fa-IR'))}</b><br>
+                    نتیجه ${toPersianDigits(scores.correct)}/۱۰ • حس دشواری:
+                    ${escapeHtml(station7DifficultyLabel(record.difficulty))}
+                </div>`;
+            }).join('') || '<div class="station7-history-item">هنوز جلسه‌ای ذخیره نشده است.</div>';
+        }
+
+        function renderStation8Report() {
+            const record = db.multiplication.station8History.find(item => item.id === sesh.station8RecordId);
+            if (record) document.getElementById('station8ReportText').value = station8Report(record);
+            renderStation8History();
+        }
+
+        function saveStation8Difficulty() {
+            if (!sesh.station8RecordId) return;
+            const record = db.multiplication.station8History.find(item => item.id === sesh.station8RecordId);
+            if (!record) return;
+            record.difficulty = document.getElementById('station8Difficulty').value || null;
+            document.getElementById('station8SaveStatus').textContent = saveStation8Database()
+                ? 'حس دشواری در تاریخچه ذخیره شد.'
+                : 'ذخیره‌سازی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.';
+            renderStation8Report();
+        }
+
+        function endStation8Session() {
+            const questions = sesh.qs;
+            const scores = station8Scores(questions);
+            const record = {
+                id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+                createdAt: new Date().toISOString(),
+                difficulty: null,
+                mode: sesh.station8Mode,
+                skill: sesh.station8Skill,
+                scenario: sesh.station8Scenario,
+                questions: questions.map(question => ({
+                    ...question,
+                    steps: question.steps.map(step => ({ ...step }))
+                }))
+            };
+            const progress = db.multiplication.stations.station8 || (db.multiplication.stations.station8 = {});
+            progress.attempts = (progress.attempts || 0) + 1;
+            progress.bestScore = Math.max(progress.bestScore || 0, Math.round(scores.correct / 10 * 100));
+            db.multiplication.lastScore = Math.round(scores.correct / 10 * 100);
+            db.multiplication.station8Resume = null;
+            if (!Array.isArray(db.multiplication.station8History)) db.multiplication.station8History = [];
+            db.multiplication.station8History.push(record);
+            sesh.station8RecordId = record.id;
+
+            document.getElementById('sumCorrect').textContent = `${toPersianDigits(scores.correct)} / ۱۰`;
+            document.getElementById('sumError').textContent = toPersianDigits(10 - scores.correct);
+            document.getElementById('sumTime').textContent = '';
+            document.getElementById('sumAvg').textContent = '';
+            document.getElementById('aiFeedback').textContent = scores.correct === 10
+                ? 'آفرین! هر ۱۰ سؤال را درست پاسخ دادی.'
+                : 'کارنامه آماده است؛ پاسخ هر مرحله و گام‌های انتقال را مرور کن.';
+            document.getElementById('progressChart').textContent = `نتیجهٔ کلی: ${toPersianDigits(scores.correct)} از ۱۰ سؤال`;
+            const selectedSkill = station8SkillChoices.find(item => item.key === sesh.station8Skill);
+            const scoreItems = sesh.station8Mode === 'skill'
+                ? [[selectedSkill ? (selectedSkill.key.startsWith('bounds-') ? 'کران‌ها' : selectedSkill.label) : 'مهارت', selectedSkill && selectedSkill.key.startsWith('bounds-') ? 'bounds' : selectedSkill?.key]]
+                : [
+                    ['گرد کردن', 'rounding'], ['تخمین و صفرهای انتهایی', 'estimate'],
+                    ['جهت اختلاف', 'direction'], ['کران‌ها', 'bounds'],
+                    ['رقم یکان', 'ones'], ['رد پاسخ‌های نامعتبر', 'elimination']
+                ];
+            document.getElementById('station8SkillScores').innerHTML = scoreItems.map(([label, key]) =>
+                `<div class="station8-summary-score">${escapeHtml(label)}<br>${toPersianDigits(scores[key] || 0)} از ۱۰</div>`
+            ).join('');
+            document.getElementById('station8StageReview').innerHTML = questions.map((question, index) => `
+                <div class="station7-stage-review">
+                    <b>${toPersianDigits(index + 1)}. ${escapeHtml(toPersianDigits(question.prompt))}</b>
+                    ${question.steps.filter(step => step.skill !== 'crosswise').map(step => `
+                        <div>${escapeHtml(step.label)}: شما <b>${escapeHtml(station8StepAnswerText(question, step, step.entered))}</b>؛ درست <b>${escapeHtml(station8StepAnswerText(question, step, step.expected))}</b> — ${escapeHtml(station8StepSource(question, step))}</div>
+                    `).join('')}
+                </div>`).join('');
+            document.getElementById('station8CrosswiseReview').innerHTML = questions
+                .filter(question => question.steps.some(step => step.skill === 'crosswise'))
+                .map((question, index) => `<div class="station7-stage-review">
+                    <b>${toPersianDigits(index + 1)}. ${escapeHtml(toPersianDigits(question.prompt))}</b>
+                    ${question.steps.filter(step => step.skill === 'crosswise').map(step => `
+                        <div>${escapeHtml(step.label)}: شما <b>${escapeHtml(station8StepAnswerText(question, step, step.entered))}</b>؛ درست <b>${escapeHtml(station8StepAnswerText(question, step, step.expected))}</b> — ${escapeHtml(station8StepSource(question, step))}</div>
+                    `).join('')}
+                    <div>انتقال راست: ${toPersianDigits(question.crosswise.carries.right)}؛ انتقال وسط: ${toPersianDigits(question.crosswise.carries.middle)}</div>
+                </div>`).join('') || '<div class="station7-stage-review">در این تمرین گام ضربدری وجود نداشت.</div>';
+            document.getElementById('station8Difficulty').value = '';
+            document.getElementById('station8CopyStatus').textContent = '';
+            document.getElementById('station8SaveStatus').textContent = saveStation8Database()
+                ? 'جلسه در تاریخچه ذخیره شد؛ حس دشواری را هم ثبت کنید.'
+                : 'ذخیره‌سازی ناموفق بود؛ فضای ذخیره‌سازی مرورگر را بررسی کنید.';
+            document.getElementById('station8Summary').style.display = 'block';
+            document.getElementById('station7Summary').style.display = 'none';
+            document.getElementById('screen-summary').classList.remove('station7-summary');
+            document.getElementById('errorLogContainer').style.display = 'none';
+            document.getElementById('screen-summary').classList.add('multiplication-summary', 'station8-summary');
+            document.getElementById('multiplicationSummaryActions').style.display = 'flex';
+            document.getElementById('defaultSummaryActions').style.display = 'none';
+            renderStation8Report();
+            nav('screen-summary');
+        }
+
+        async function copyStation8Report() {
+            const report = document.getElementById('station8ReportText');
+            const status = document.getElementById('station8CopyStatus');
+            try {
+                if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard API is unavailable');
+                await navigator.clipboard.writeText(report.value);
+                status.textContent = 'گزارش کپی شد.';
+            } catch (error) {
+                console.warn('کپی مستقیم گزارش ایستگاه ۸ در دسترس نبود؛ روش جایگزین فعال شد.', error);
+                report.focus();
+                report.select();
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (fallbackError) {
+                    console.warn('کپی جایگزین گزارش ایستگاه ۸ ناموفق بود.', fallbackError);
+                }
+                status.textContent = copied
+                    ? 'گزارش کپی شد.'
+                    : 'گزارش انتخاب شده است؛ آن را از منوی کپی دستگاه بردارید.';
+            }
+        }
 
         function station7Scores(questions) {
             const scoreFor = category => questions.filter(question =>
@@ -2515,6 +3225,10 @@ ${x} - ${nextTen} = ${x-nextTen}
                 endStation7Session();
                 return;
             }
+            if (sesh.type === 'station8') {
+                endStation8Session();
+                return;
+            }
             let totalSecs = Math.floor((Date.now() - sesh.startT)/1000);
             if (sesh.tLeft > 0) totalSecs = (sesh.qs.length * 6) - sesh.tLeft; 
             let avgSecs = totalSecs / sesh.qs.length;
@@ -2581,7 +3295,8 @@ ${x} - ${nextTen} = ${x-nextTen}
                 saveDb();
             }
             document.getElementById('station7Summary').style.display = 'none';
-            document.getElementById('screen-summary').classList.remove('station7-summary');
+            document.getElementById('station8Summary').style.display = 'none';
+            document.getElementById('screen-summary').classList.remove('station7-summary', 'station8-summary');
             document.getElementById('screen-summary').classList.toggle('multiplication-summary', currentMod === 'multiplication');
             document.getElementById('multiplicationSummaryActions').style.display = currentMod === 'multiplication' ? 'flex' : 'none';
             document.getElementById('defaultSummaryActions').style.display = currentMod === 'multiplication' ? 'none' : 'flex';
