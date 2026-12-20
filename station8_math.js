@@ -6,19 +6,19 @@
     const STORY_SCENARIOS = {
         purchase: {
             label: 'خرید',
-            firstUnit: 'تومان',
+            firstUnit: 'هزار تومان',
             secondUnit: 'عدد کالا',
-            resultUnit: 'تومان',
+            resultUnit: 'هزار تومان',
             prompt: (first, second) =>
-                `قیمت هر کالا ${first} تومان است. برای ${second} عدد کالا، هزینهٔ کل چند تومان می‌شود؟`
+                `قیمت هر کالا ${first} هزار تومان است. برای ${second} عدد کالا، هزینهٔ کل چند هزار تومان می‌شود؟`
         },
         bill: {
             label: 'بررسی صورت‌حساب',
-            firstUnit: 'تومان',
+            firstUnit: 'هزار تومان',
             secondUnit: 'نفر',
-            resultUnit: 'تومان',
+            resultUnit: 'هزار تومان',
             prompt: (first, second) =>
-                `سهم هر نفر در صورت‌حساب ${first} تومان است و ${second} نفر سهم یکسان دارند. جمع سهم‌ها چند تومان است؟`
+                `سهم هر نفر در صورت‌حساب ${first} هزار تومان است و ${second} نفر سهم یکسان دارند. جمع سهم‌ها چند هزار تومان است؟`
         },
         packages: {
             label: 'شمارش بسته‌ها',
@@ -100,11 +100,9 @@
     function expectedDirection(first, second, roundedFirst, roundedSecond) {
         const firstChange = Math.sign(roundedFirst - first);
         const secondChange = Math.sign(roundedSecond - second);
-        const product = first * second;
-        const estimate = roundedFirst * roundedSecond;
-        if (product === estimate) return 'equal';
+        if (firstChange === 0 && secondChange === 0) return 'equal';
         if (firstChange * secondChange < 0) return 'unknown';
-        return product > estimate ? 'higher' : 'lower';
+        return (firstChange || secondChange) > 0 ? 'lower' : 'higher';
     }
 
     function canRejectOption(value, bounds, digit) {
@@ -135,10 +133,15 @@
             addCandidate(() => true);
             if (selected.length < 4 && selected.length === candidates.length + 1) break;
         }
-        return selected.map(value => ({
+        const options = selected.map(value => ({
             value,
             rejectable: canRejectOption(value, bounds, digit)
         }));
+        for (let index = options.length - 1; index > 0; index--) {
+            const swapIndex = randomInt(random, 0, index);
+            [options[index], options[swapIndex]] = [options[swapIndex], options[index]];
+        }
+        return options;
     }
 
     function randomFactor(random) {
@@ -255,7 +258,8 @@
             direction: scoreFor('direction'),
             bounds: scoreFor('bounds'),
             ones: scoreFor('ones'),
-            elimination: scoreFor('elimination')
+            elimination: scoreFor('elimination'),
+            exact: scoreFor('crosswise')
         };
     }
 

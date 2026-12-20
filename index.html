@@ -1408,13 +1408,21 @@
             const firstBounds = Station8Math.factorBounds(question.first);
             const secondBounds = Station8Math.factorBounds(question.second);
             const resultUnit = question.resultUnit ? ` (${question.resultUnit})` : '';
+            const guidedBoundsSteps = mode === 'skill' && skill === 'bounds-guided'
+                ? [
+                    { key: 'lowerFirst', skill: 'bounds', label: `کران پایین عامل ${toPersianDigits(question.first)}${question.firstUnit ? ` (${question.firstUnit})` : ''} را بنویسید`, type: 'number', expected: firstBounds.lower },
+                    { key: 'upperFirst', skill: 'bounds', label: `کران بالای عامل ${toPersianDigits(question.first)}${question.firstUnit ? ` (${question.firstUnit})` : ''} را بنویسید`, type: 'number', expected: firstBounds.upper },
+                    { key: 'lowerSecond', skill: 'bounds', label: `کران پایین عامل ${toPersianDigits(question.second)}${question.secondUnit ? ` (${question.secondUnit})` : ''} را بنویسید`, type: 'number', expected: secondBounds.lower },
+                    { key: 'upperSecond', skill: 'bounds', label: `کران بالای عامل ${toPersianDigits(question.second)}${question.secondUnit ? ` (${question.secondUnit})` : ''} را بنویسید`, type: 'number', expected: secondBounds.upper }
+                ]
+                : [];
             const allSteps = [
                 { key: 'roundFirst', skill: 'rounding', label: `گرد کردن ${toPersianDigits(question.first)} به نزدیک‌ترین دهگان`, type: 'number', expected: question.roundedFirst },
                 { key: 'roundSecond', skill: 'rounding', label: `گرد کردن ${toPersianDigits(question.second)} به نزدیک‌ترین دهگان`, type: 'number', expected: question.roundedSecond },
-                { key: 'estimate', skill: 'estimate', label: `حاصل تقریبی ${toPersianDigits(question.roundedFirst)} × ${toPersianDigits(question.roundedSecond)} را با صفرهای انتهایی بنویسید${resultUnit}`, type: 'number', expected: question.estimate },
+                { key: 'estimate', skill: 'estimate', label: `حاصل تقریبی را با صفرهای انتهایی بنویسید${resultUnit}`, type: 'number', expected: question.estimate },
                 {
                     key: 'direction', skill: 'direction',
-                    label: 'حاصل واقعی نسبت به تخمین چه جهتی دارد؟',
+                    label: 'فقط بر اساس جهت گرد کردن عامل‌ها و بدون محاسبهٔ دقیق، حاصل واقعی نسبت به تخمین چه جهتی دارد؟',
                     type: 'select', expected: question.direction,
                     choices: [
                         { value: 'higher', label: 'بیشتر از تخمین' },
@@ -1423,17 +1431,18 @@
                         { value: 'unknown', label: 'از جهت گرد کردن نامشخص' }
                     ]
                 },
+                ...guidedBoundsSteps,
                 {
                     key: 'lower', skill: 'bounds',
                     label: mode === 'skill' && skill === 'bounds-guided'
-                        ? `با توجه به دهگان‌های پایین: ${toPersianDigits(firstBounds.lower)} × ${toPersianDigits(secondBounds.lower)}؛ کران پایین حاصل را بنویسید${resultUnit}`
+                        ? `حاصل کران‌های پایین دو عامل را محاسبه کنید${resultUnit}`
                         : `کران پایین حاصل را از دهگان‌های پایین دو عامل پیدا کنید${resultUnit}`,
                     type: 'number', expected: question.bounds.lower
                 },
                 {
                     key: 'upper', skill: 'bounds',
                     label: mode === 'skill' && skill === 'bounds-guided'
-                        ? `با توجه به دهگان‌های بالا: ${toPersianDigits(firstBounds.upper)} × ${toPersianDigits(secondBounds.upper)}؛ کران بالای حاصل را بنویسید${resultUnit}`
+                        ? `حاصل کران‌های بالای دو عامل را محاسبه کنید${resultUnit}`
                         : `کران بالای حاصل را از دهگان‌های بالای دو عامل پیدا کنید${resultUnit}`,
                     type: 'number', expected: question.bounds.upper
                 },
@@ -2791,6 +2800,8 @@ ${x} - ${nextTen} = ${x-nextTen}
                     ? value.map(item => `${toPersianDigits(item)} ${question.resultUnit}`).join('، ')
                     : text;
             }
+            if (step.key === 'lowerFirst' || step.key === 'upperFirst') return `${text} ${question.firstUnit}`;
+            if (step.key === 'lowerSecond' || step.key === 'upperSecond') return `${text} ${question.secondUnit}`;
             if (['estimate', 'lower', 'upper', 'final'].includes(step.key)) return `${text} ${question.resultUnit}`;
             return text;
         }
@@ -2804,8 +2815,8 @@ ${x} - ${nextTen} = ${x-nextTen}
                     selectedSkill && selectedSkill.key.startsWith('bounds-') ? 'bounds' : selectedSkill?.key
                 ]]
                 : [
-                    ['گرد کردن', 'rounding'], ['تخمین و صفرها', 'estimate'], ['جهت اختلاف', 'direction'],
-                    ['کران‌ها', 'bounds'], ['رقم یکان', 'ones'], ['رد گزینه‌ها', 'elimination']
+                    ['تخمین', 'estimate'], ['جهت اختلاف', 'direction'], ['کران‌ها', 'bounds'],
+                    ['رقم یکان', 'ones'], ['رد گزینه‌ها', 'elimination'], ['محاسبهٔ دقیق', 'exact']
                 ];
             const lines = [
                 'گزارش تمرین ایستگاه ۸ — تخمین و خودسنجی',
@@ -2913,9 +2924,8 @@ ${x} - ${nextTen} = ${x-nextTen}
             const scoreItems = sesh.station8Mode === 'skill'
                 ? [[selectedSkill ? (selectedSkill.key.startsWith('bounds-') ? 'کران‌ها' : selectedSkill.label) : 'مهارت', selectedSkill && selectedSkill.key.startsWith('bounds-') ? 'bounds' : selectedSkill?.key]]
                 : [
-                    ['گرد کردن', 'rounding'], ['تخمین و صفرهای انتهایی', 'estimate'],
-                    ['جهت اختلاف', 'direction'], ['کران‌ها', 'bounds'],
-                    ['رقم یکان', 'ones'], ['رد پاسخ‌های نامعتبر', 'elimination']
+                    ['تخمین', 'estimate'], ['جهت اختلاف', 'direction'], ['کران‌ها', 'bounds'],
+                    ['رقم یکان', 'ones'], ['رد پاسخ‌های نامعتبر', 'elimination'], ['محاسبهٔ دقیق', 'exact']
                 ];
             document.getElementById('station8SkillScores').innerHTML = scoreItems.map(([label, key]) =>
                 `<div class="station8-summary-score">${escapeHtml(label)}<br>${toPersianDigits(scores[key] || 0)} از ۱۰</div>`
